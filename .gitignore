@@ -1,0 +1,15 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code extension build output
+*.vsix
+vscode/node_modules/
+
+# Scratch
+*.log
+*.tmp
+
+# Keep the Hermes runtime cache out of the repo
+.hermes/

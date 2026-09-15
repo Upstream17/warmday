@@ -1,0 +1,123 @@
+# Antigravity — warm paper, slate ink, burnt orange.
+#
+# Anchors taken from the user's Google Antigravity light theme:
+#   Background #FAF4E5 · Foreground #435155 · Accent #CB4B16
+# Code-block tokens sampled from the same screenshot (exact rendered values):
+#   keyword #0077AA · string #669900 · number/type #EE9900 · comment #708090
+#   divider/border #E7E2D4 · secondary slate #708090
+#
+# Status/chrome text is darkened a notch where the sampled value fails WCAG AA
+# on cream (#EE9900 warn, #669900 ok, #DD4A68 error); code-block colors keep the
+# sampled values for fidelity. Code blocks and chrome are different jobs.
+#
+# Accent note: Antigravity's #CB4B16 scores only 4.13:1 on this cream, and the
+# desktop's token converter enforces 4.5:1 on the sidebar for the accent — feeding
+# it the raw hex gets snapped to #A23C12 (~20% darker). #BF4615 is 94% of the
+# original (imperceptible side by side) and clears the guard at 4.58:1, so all
+# three surfaces wear the same orange. Swap every "#BF4615" back to "#CB4B16" to
+# use the raw hex instead — expect a darker desktop accent.
+
+name: antigravity
+description: Antigravity — warm paper, slate ink, burnt orange
+
+colors:
+  # Base surface — GUIs and the TUI status bar derive their palette from this.
+  background: "#FAF4E5"
+  # Brand accent.
+  ui_accent: "#BF4615"
+  ui_primary: "#A63C10"
+  banner_accent: "#BF4615"
+  banner_title: "#2F3B3C"
+  # Text.
+  ui_text: "#435155"
+  banner_text: "#435155"
+  banner_dim: "#61737F"
+  # Structure.
+  ui_border: "#E7E2D4"
+  banner_border: "#E7E2D4"
+  # Semantic status.
+  ui_ok: "#578000"
+  ui_warn: "#A56300"
+  ui_error: "#C0304F"
+  ui_label: "#2F3B3C"
+  # Element-specific.
+  ui_tool: "#BF4615"
+  ui_thinking: "#61737F"
+  diff_added: "#578000"
+  diff_removed: "#C0304F"
+  diff_added_word: "#DCE9C0"
+  diff_removed_word: "#F7D6DB"
+  syntax_string: "#669900"
+  syntax_number: "#EE9900"
+  syntax_keyword: "#0077AA"
+  syntax_comment: "#708090"
+  # CLI / TUI chrome.
+  prompt: "#435155"
+  input_rule: "#BF4615"
+  response_border: "#BF4615"
+  shell_dollar: "#0077AA"
+  selection_bg: "#EFE3C9"
+  session_label: "#A63C10"
+  session_border: "#CBBFA4"
+  status_bar_bg: "#F2EAD6"
+  status_bar_text: "#435155"
+  status_bar_strong: "#BF4615"
+  status_bar_dim: "#5F7273"
+  status_bar_good: "#578000"
+  status_bar_warn: "#A56300"
+  status_bar_bad: "#BF4615"
+  status_bar_critical: "#C0304F"
+  voice_status_bg: "#F2EAD6"
+  completion_menu_bg: "#FFFBF2"
+  completion_menu_current_bg: "#EFE3C9"
+  completion_menu_meta_bg: "#F7F0DF"
+  completion_menu_meta_current_bg: "#E7D9BB"
+
+# Warm-charcoal twin for DARK terminals (same orange bloodline, Antigravity's
+# code palette brightened for a dark backdrop). The desktop ignores this — it
+# always paints the paper palette above.
+dark_colors:
+  background: "#1B1A17"
+  ui_accent: "#EE9900"
+  ui_primary: "#EE9900"
+  banner_accent: "#EE9900"
+  banner_title: "#EDE6D6"
+  ui_text: "#D8D2C6"
+  banner_text: "#D8D2C6"
+  banner_dim: "#8A9490"
+  ui_border: "#33312B"
+  banner_border: "#33312B"
+  ui_ok: "#A5C24F"
+  ui_warn: "#EE9900"
+  ui_error: "#DD4A68"
+  ui_label: "#EDE6D6"
+  ui_tool: "#EE9900"
+  ui_thinking: "#8A9490"
+  diff_added: "#A5C24F"
+  diff_removed: "#DD4A68"
+  diff_added_word: "#33401F"
+  diff_removed_word: "#4A2029"
+  syntax_string: "#A5C24F"
+  syntax_number: "#EE9900"
+  syntax_keyword: "#3B94B8"
+  syntax_comment: "#8A9490"
+  prompt: "#D8D2C6"
+  input_rule: "#EE9900"
+  response_border: "#EE9900"
+  shell_dollar: "#3B94B8"
+  selection_bg: "#3A362C"
+  session_label: "#EE9900"
+  session_border: "#4A463C"
+  status_bar_bg: "#23211D"
+  status_bar_text: "#D8D2C6"
+  status_bar_strong: "#EE9900"
+  status_bar_dim: "#8A9490"
+  status_bar_good: "#A5C24F"
+  status_bar_warn: "#EE9900"
+  status_bar_bad: "#E08A3C"
+  status_bar_critical: "#DD4A68"
+  voice_status_bg: "#23211D"
+  completion_menu_bg: "#23211D"
+  completion_menu_current_bg: "#3A362C"
+  completion_menu_meta_bg: "#201E1A"
+  completion_menu_meta_current_bg: "#33302A"
