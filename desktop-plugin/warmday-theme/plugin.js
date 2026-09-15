@@ -7,6 +7,9 @@
  * the `themes` registry area carries BOTH palettes, which is what makes one card in
  * the Appearance grid switch between a real light and a real dark look, in-app.
  *
+ * Naming: the slug is `warmday-dual` on purpose — a contributed theme whose name
+ * matches a backend-announced skin (`warmday`) is shadowed by it and never lists.
+ *
  * Values: the light palette is exactly what the `warmday` skin already renders (so
  * contributing it changes nothing visually); the dark palette is `warmday-dark`'s
  * canonical dark end (warm charcoal #1B1A17, orange #EE9900 highlight, no blue).
@@ -73,7 +76,10 @@ const DARK = {
 }
 
 const theme = {
-  name: 'warmday',
+  // NOT `warmday`: the backend-announced skin of that exact name shadows a
+  // contributed theme of the same name in listAllThemes(), so the card would
+  // never appear. Distinct slug, same human label.
+  name: 'warmday-dual',
   label: '暖日 WarmDay',
   description: '暖日 WarmDay — 米黄纸 / 暖木炭，同一支橙',
   colors: LIGHT,
@@ -86,6 +92,6 @@ export default {
   description: 'Adds the WarmDay theme: one card, light + dark modes.',
   defaultEnabled: true,
   register(ctx) {
-    ctx.register({ area: 'themes', id: 'warmday', data: theme })
+    ctx.register({ area: 'themes', id: 'warmday-dual', data: theme })
   }
 }
