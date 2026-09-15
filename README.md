@@ -11,9 +11,14 @@
 
 ## What you get
 
-- **Two Hermes skins** — `hermes/warmday.yaml` (light) and `hermes/warmday-dark.yaml`
-  (dark), 44 tokens each. One file repaints the CLI, the TUI **and** the desktop app at
-  once (the skin engine pushes a single palette to every surface).
+- **One theme, two modes, switched in-app** — `desktop-plugin/warmday-theme/plugin.js`
+  contributes a single Appearance card (暖日 WarmDay) carrying **both** the light and the
+  dark palette, so the panel's 明亮 / 暗色 / 跟随系统 switch works on it. This is the
+  desktop's supported door for a dual-mode theme: a YAML *skin* is single-mode (the
+  converter writes one palette into both of its slots), so the toggle is a no-op there.
+- **Two Hermes skins for the terminal** — `hermes/warmday.yaml` (light) and
+  `hermes/warmday-dark.yaml` (dark), 44 tokens each. One file repaints the CLI **and** the
+  TUI (and the desktop, for skins that do not need a second mode).
 - **VS Code theme extension** — `vscode/` (light + dark), installable as a `.vsix`
   into VS Code and into VS Code forks such as Google Antigravity.
 - **Documented palette** — `docs/palette.md` records where every color came from,
@@ -51,6 +56,10 @@ The script copies **both** skins into `$HERMES_HOME/skins/` and runs
 a second — no restart.
 
 ## Light / dark
+
+> Desktop: pick the **暖日 WarmDay** card and use the 明亮/暗色 switch above the grid.
+> Terminal: `hermes config set display.skin warmday` or `warmday-dark` (the two switches
+> are independent — see the Appearance-grid section below).
 
 | | background | text | highlight | icons |
 |---|---|---|---|---|

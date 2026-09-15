@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.0.5 — one theme, two modes (desktop plugin)
+
+- **Added `desktop-plugin/warmday-theme/plugin.js`**: contributes the `warmday` theme to
+  the desktop's `themes` registry area with **both** `colors` (light) and `darkColors`
+  (dark), so the Appearance panel shows ONE 暖日 WarmDay card whose 明亮/暗色/跟随系统
+  switch really repaints. A YAML skin cannot do this — the converter writes a single
+  palette into both slots, which is why the toggle was a no-op before.
+- Installers now copy the plugin into `$HERMES_HOME/desktop-plugins/warmday-theme/`.
+- The light palette contributed by the plugin is byte-identical to what the `warmday`
+  skin already renders; the dark palette is `warmday-dark`'s canonical dark end.
+
 ### 0.0.4 — dark theme
 
 - **Added `hermes/warmday-dark.yaml`** — "the same lamp, later hour": warm charcoal

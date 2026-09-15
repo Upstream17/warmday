@@ -16,6 +16,7 @@
 - ✅ Project scaffolded under `E:\HuJingwen\Project\Vibecoding\warmday` with the 4-doc schema, `.gitattributes`, `git init`.
 - ✅ Renamed to **暖日 WarmDay** (slug `warmday`) — repo dir, skin file, `display.skin`, docs and install scripts, in one move with git history preserved.
 - ❌ VS Code theme extension: not started (`vscode/` holds only the README skeleton).
+- ✅ **Desktop dual-mode theme shipped** as a plugin contribution (`desktop-plugin/warmday-theme/plugin.js`, contributed through the `themes` registry area) — ONE Appearance card carrying both palettes, so the in-app 明亮/暗色 switch works. Verified by loading the module in Node and running `register()` against a stub ctx (19 required keys present in both slots, slots distinct).
 - ✅ **Dark skin shipped** (`hermes/warmday-dark.yaml`, v0.0.4): warm charcoal `#1B1A17`, text `#D5CEBE` (11.1:1), orange highlight `#EE9900`, sage icons `#8FBFA0`; no pure black, no pure white, no blue token. The same palette is mirrored into `warmday.yaml` as `dark_colors`.
 - ✅ **Git rollback surface**: tags `v0.0.1` bootstrap · `v0.0.2` de-blue · `v0.0.3` orange restored · `v0.0.4` dark; README documents the rollback sequence (the only manual step is re-running `install.sh`, since live skins sit outside the repo).
 

@@ -30,6 +30,15 @@ foreach ($s in @('warmday', 'warmday-dark')) {
   Write-Host "installed -> $(Join-Path $destDir "$s.yaml")"
 }
 
+# The desktop "one theme, two modes" plugin (themes registry area).
+$pluginSrc = Join-Path $repoDir 'desktop-plugin\warmday-theme\plugin.js'
+if (Test-Path $pluginSrc) {
+  $pluginDir = Join-Path $h 'desktop-plugins\warmday-theme'
+  New-Item -ItemType Directory -Force -Path $pluginDir | Out-Null
+  Copy-Item $pluginSrc (Join-Path $pluginDir 'plugin.js') -Force
+  Write-Host "installed -> $(Join-Path $pluginDir 'plugin.js')  (desktop: one WarmDay card, light+dark)"
+}
+
 if (Get-Command hermes -ErrorAction SilentlyContinue) {
   hermes config set display.skin $SkinName
   Write-Host '--- verify ---'
