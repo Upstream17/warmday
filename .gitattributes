@@ -1,0 +1,9 @@
+# Normalize line endings so shell scripts keep working off-Windows.
+# A CRLF shebang/script breaks `bash install.sh` on Linux/macOS with
+# `\r: command not found`.
+* text=auto eol=lf
+*.sh  text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.ps1 text eol=crlf
+*.md  text eol=lf
