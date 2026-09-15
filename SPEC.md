@@ -86,20 +86,31 @@ antigravity-theme/
 
 ## §3. The palette contract
 
-- **Light** (primary identity): background `#FAF4E5`, foreground `#435155`, accent
-  `#BF4615` (94% of the sampled `#CB4B16`, chosen so the desktop's 4.5:1 sidebar guard
-  passes it through untouched). Borders `#E7E2D4`, sidebar `#F8F2E3`.
-- **Dark** (pending, see §6): the current build only carries a `dark_colors` twin for
-  **CLI/TUI use in a dark terminal** — warm charcoal `#1B1A17`. The desktop ignores it
-  (`skinToDesktopTheme` writes one palette into both `colors` and `darkColors`), so a
-  proper desktop dark theme needs either a second skin YAML or a desktop-side user
+- **Role split** (user's stated preference — 橙色 highlight, 墨绿色按键):
+  **墨绿 `#3F5548` drives structure** (`ui_accent` → desktop primary/secondary
+  buttons, focus rings, active pills, headings; `syntax_keyword`).
+  **橙 `#BF4615` drives highlight** (`ui_tool`, `input_rule`, `response_border`,
+  `selection_bg`, `completion_menu_current_bg`, `status_bar_strong/bad`).
+- **Light** (primary identity): background `#FAF4E5`, foreground `#435155`,
+  borders `#E7E2D4`, sidebar `#F8F2E3`. The accent is 墨绿 `#3F5548` — 7.22:1 on
+  the derived sidebar, so the desktop's 4.5:1 guard passes it through untouched.
+  (The original accent was 橙 `#CB4B16`; it survives as the highlight color, at
+  `#BF4615` = 94% of the source hex on cream.)
+- **No blue anywhere** ("少用蓝色调"): `syntax_keyword #0077AA→#3F5548`,
+  `shell_dollar #0077AA→#8A5A2B`, `syntax_comment #708090→#6F7A70`,
+  `banner_dim #61737F→#68736A`, `status_bar_dim #5F7273→#5F6B63`.
+- **Dark** (pending, see §6): the current build carries a `dark_colors` twin for
+  **CLI/TUI use in a dark terminal** — warm charcoal `#1B1A17` with light 墨绿
+  `#8FBFA0` structure and `#EE9900` highlight. The desktop ignores it
+  (`skinToDesktopTheme` writes one palette into both `colors` and `darkColors`), so
+  a proper desktop dark theme needs either a second skin YAML or a desktop-side user
   theme with real light/dark slots.
-- **Syntax**: `#0077AA` keyword, `#669900` string, `#EE9900` number/type, `#708090`
-  comment — sampled from the source screenshot and kept verbatim (code color fidelity
-  beats AA for syntax; comments are dim by design).
+- **Syntax**: 墨绿 `#3F5548` keyword, `#669900` string, `#EE9900` number/type,
+  `#6F7A70` comment — the string/number colors are verbatim samples from the source
+  screenshot; the keyword slot was the blue that got de-blued.
 - **Chrome/status** text is darkened where the sampled value fails AA on cream:
   warn `#EE9900→#A56300`, ok `#669900→#578000`, error `#DD4A68→#C0304F`,
-  muted `#708090→#61737F`.
+  muted `#708090→#68736A`.
 
 ---
 

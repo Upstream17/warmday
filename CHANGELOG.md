@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.0.2 — role split + de-blue (in progress)
+
+- **Inverted the accent roles** to match the user's preference (橙色 highlight,
+  墨绿色按键): `ui_accent` / `banner_accent` / `ui_primary` moved from orange to
+  墨绿 `#3F5548` (sampled from the dark in-app button `#4D5A5D`, de-blued); orange
+  `#BF4615` keeps every highlight slot (`ui_tool`, `input_rule`, `response_border`,
+  `status_bar_strong/bad`) and now also fills selections and the current completion row.
+- **Removed every blue token**: `syntax_keyword #0077AA→#3F5548`,
+  `shell_dollar #0077AA→#8A5A2B`, `syntax_comment #708090→#6F7A70`,
+  `banner_dim #61737F→#68736A`, `status_bar_dim #5F7273→#5F6B63`.
+- Dark twin re-tuned to the same role split (light 墨绿 `#8FBFA0` structure,
+  `#EE9900` highlight).
+
 ### Planned for 0.1.0
 
 - VS Code theme extension (`vscode/package.json` + `themes/antigravity-light.json`):

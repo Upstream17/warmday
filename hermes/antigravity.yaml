@@ -1,38 +1,52 @@
-# Antigravity — warm paper, slate ink, burnt orange.
+# Warm-paper palette — 墨绿 structure + burnt-orange highlight on cream.
 #
-# Anchors taken from the user's Google Antigravity light theme:
-#   Background #FAF4E5 · Foreground #435155 · Accent #CB4B16
-# Code-block tokens sampled from the same screenshot (exact rendered values):
-#   keyword #0077AA · string #669900 · number/type #EE9900 · comment #708090
-#   divider/border #E7E2D4 · secondary slate #708090
+# RENAME PENDING: this file is still named `antigravity` pending the user's name
+# choice (Antigravity is Google's product name; this is an independent palette).
+# Colors are name-independent — only `name:` and the filename change on rename.
 #
-# Status/chrome text is darkened a notch where the sampled value fails WCAG AA
-# on cream (#EE9900 warn, #669900 ok, #DD4A68 error); code-block colors keep the
-# sampled values for fidelity. Code blocks and chrome are different jobs.
+# Anchor colors:
+#   Background #FAF4E5 · Foreground #435155     (user, Antigravity Appearance panel)
+#   Highlight  #BF4615  = 94% of the user's #CB4B16 accent
+#   Structure  #3F5548  = the dark button the user pointed at in the app
+#                         (sampled #4D5A5D / #5F6B6C, de-blued into real 墨绿)
 #
-# Accent note: Antigravity's #CB4B16 scores only 4.13:1 on this cream, and the
-# desktop's token converter enforces 4.5:1 on the sidebar for the accent — feeding
-# it the raw hex gets snapped to #A23C12 (~20% darker). #BF4615 is 94% of the
-# original (imperceptible side by side) and clears the guard at 4.58:1, so all
-# three surfaces wear the same orange. Swap every "#BF4615" back to "#CB4B16" to
-# use the raw hex instead — expect a darker desktop accent.
+# ── Role split (user's stated preference: 橙色 highlight, 墨绿色按键) ──────────
+#   墨绿 drives STRUCTURE: ui_accent → desktop primary/secondary buttons, focus
+#     rings, active pills, headings; syntax_keyword.
+#   橙 drives HIGHLIGHT: tool markers, input rule, response border, selections,
+#     completion-menu current row, status emphasis.
+#   The desktop's accent guard (ACCENT_MIN_CONTRAST = 4.5, apps/desktop/src/
+#   themes/skin.ts) only inspects `ui_accent`; 墨绿 scores 7.22:1 on the derived
+#   sidebar, so it passes through untouched.
+#
+# ── De-blueing log ("少用蓝色调") ────────────────────────────────────────────
+#   syntax_keyword      #0077AA → #3F5548   (was the last real blue in the theme)
+#   shell_dollar        #0077AA → #8A5A2B   (warm brown)
+#   syntax_comment      #708090 → #6F7A70   (slate blue-grey → warm grey-green)
+#   banner_dim / muted  #61737F → #68736A   (4.50:1 on cream, keeps AA)
+#   status_bar_dim      #5F7273 → #5F6B63
+#   No token in this file is a blue any more.
+#
+# ── Kept from the screenshot sample (code fidelity) ──────────────────────────
+#   syntax_string #669900 · syntax_number #EE9900 · border #E7E2D4
+#   Chrome/status text was darkened where the sampled value failed AA on cream.
 
 name: antigravity
-description: Antigravity — warm paper, slate ink, burnt orange
+description: Warm paper — 墨绿 structure, burnt-orange highlight
 
 colors:
-  # Base surface — GUIs and the TUI status bar derive their palette from this.
+  # Base surface.
   background: "#FAF4E5"
-  # Brand accent.
-  ui_accent: "#BF4615"
-  ui_primary: "#A63C10"
-  banner_accent: "#BF4615"
+  # Structure — 墨绿: buttons, focus rings, active pills, headings.
+  ui_accent: "#3F5548"
+  ui_primary: "#33463B"
+  banner_accent: "#3F5548"
   banner_title: "#2F3B3C"
   # Text.
   ui_text: "#435155"
   banner_text: "#435155"
-  banner_dim: "#61737F"
-  # Structure.
+  banner_dim: "#68736A"
+  # Structure lines.
   ui_border: "#E7E2D4"
   banner_border: "#E7E2D4"
   # Semantic status.
@@ -42,49 +56,48 @@ colors:
   ui_label: "#2F3B3C"
   # Element-specific.
   ui_tool: "#BF4615"
-  ui_thinking: "#61737F"
+  ui_thinking: "#68736A"
   diff_added: "#578000"
   diff_removed: "#C0304F"
   diff_added_word: "#DCE9C0"
   diff_removed_word: "#F7D6DB"
   syntax_string: "#669900"
   syntax_number: "#EE9900"
-  syntax_keyword: "#0077AA"
-  syntax_comment: "#708090"
-  # CLI / TUI chrome.
+  syntax_keyword: "#3F5548"
+  syntax_comment: "#6F7A70"
+  # CLI / TUI chrome — 橙 highlight.
   prompt: "#435155"
   input_rule: "#BF4615"
   response_border: "#BF4615"
-  shell_dollar: "#0077AA"
-  selection_bg: "#EFE3C9"
+  shell_dollar: "#8A5A2B"
+  selection_bg: "#F3DFCC"
   session_label: "#A63C10"
   session_border: "#CBBFA4"
   status_bar_bg: "#F2EAD6"
   status_bar_text: "#435155"
-  status_bar_strong: "#BF4615"
-  status_bar_dim: "#5F7273"
+  status_bar_strong: "#A63C10"
+  status_bar_dim: "#5F6B63"
   status_bar_good: "#578000"
   status_bar_warn: "#A56300"
   status_bar_bad: "#BF4615"
   status_bar_critical: "#C0304F"
   voice_status_bg: "#F2EAD6"
   completion_menu_bg: "#FFFBF2"
-  completion_menu_current_bg: "#EFE3C9"
+  completion_menu_current_bg: "#F3DFCC"
   completion_menu_meta_bg: "#F7F0DF"
   completion_menu_meta_current_bg: "#E7D9BB"
 
-# Warm-charcoal twin for DARK terminals (same orange bloodline, Antigravity's
-# code palette brightened for a dark backdrop). The desktop ignores this — it
-# always paints the paper palette above.
+# Warm-charcoal twin for DARK terminals (same role split: light 墨绿 structure,
+# orange highlight). The desktop ignores this — it always paints `colors`.
 dark_colors:
   background: "#1B1A17"
-  ui_accent: "#EE9900"
-  ui_primary: "#EE9900"
-  banner_accent: "#EE9900"
+  ui_accent: "#8FBFA0"
+  ui_primary: "#8FBFA0"
+  banner_accent: "#8FBFA0"
   banner_title: "#EDE6D6"
   ui_text: "#D8D2C6"
   banner_text: "#D8D2C6"
-  banner_dim: "#8A9490"
+  banner_dim: "#93A096"
   ui_border: "#33312B"
   banner_border: "#33312B"
   ui_ok: "#A5C24F"
@@ -92,20 +105,20 @@ dark_colors:
   ui_error: "#DD4A68"
   ui_label: "#EDE6D6"
   ui_tool: "#EE9900"
-  ui_thinking: "#8A9490"
+  ui_thinking: "#93A096"
   diff_added: "#A5C24F"
   diff_removed: "#DD4A68"
   diff_added_word: "#33401F"
   diff_removed_word: "#4A2029"
   syntax_string: "#A5C24F"
   syntax_number: "#EE9900"
-  syntax_keyword: "#3B94B8"
-  syntax_comment: "#8A9490"
+  syntax_keyword: "#8FBFA0"
+  syntax_comment: "#93A096"
   prompt: "#D8D2C6"
   input_rule: "#EE9900"
   response_border: "#EE9900"
-  shell_dollar: "#3B94B8"
-  selection_bg: "#3A362C"
+  shell_dollar: "#C89A5E"
+  selection_bg: "#4A2A1E"
   session_label: "#EE9900"
   session_border: "#4A463C"
   status_bar_bg: "#23211D"
@@ -118,6 +131,6 @@ dark_colors:
   status_bar_critical: "#DD4A68"
   voice_status_bg: "#23211D"
   completion_menu_bg: "#23211D"
-  completion_menu_current_bg: "#3A362C"
+  completion_menu_current_bg: "#4A2A1E"
   completion_menu_meta_bg: "#201E1A"
   completion_menu_meta_current_bg: "#33302A"

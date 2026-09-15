@@ -7,35 +7,34 @@
 
 ## Current state
 
-> **Phase 1 — Palette + Hermes skin shipped, VS Code build not started.**
+> **Phase 1 — palette + Hermes skin shipped. v0.0.2 in progress: role split + de-blue.**
 
-- ✅ Palette derived and documented: `docs/palette.md` (anchors user-given; syntax colors pixel-sampled from the Antigravity screenshot; 4 chrome values darkened for WCAG AA; accent shipped at 94% so the desktop's 4.5:1 guard passes it through).
+- ✅ Palette v0.0.1 derived and documented: `docs/palette.md` (anchors user-given; syntax colors pixel-sampled; chrome values darkened for WCAG AA).
 - ✅ Hermes skin written and **live on this machine**: `hermes/antigravity.yaml` (44 tokens) installed to `%LOCALAPPDATA%\hermes\skins\antigravity.yaml`, `display.skin = antigravity`.
-- ✅ Verified three ways: engine loader reads 44 keys; `hermes skin list` shows it active; the desktop's Electron localStorage (`hermes-desktop-theme-v2`) contains the resolved palette.
-- ✅ Project scaffolded under `E:\HuJingwen\Project\Vibecoding\antigravity-theme` with the 4-doc schema + `git init`.
-- ❌ VS Code theme extension: not started (`vscode/` holds only the directory skeleton).
-- ❌ Real dark theme: not started. Only a CLI/TUI `dark_colors` twin exists.
+- ✅ v0.0.2 role split applied per the user's preference (**橙色 highlight / 墨绿色按键**): 墨绿 `#3F5548` now drives structure (`ui_accent`, `syntax_keyword`), 橙 `#BF4615` keeps the highlight slots; every blue token removed.
+- ✅ Live-app evidence from the user's own screenshot: chat `#F8F1E3`, sidebar `#F2EDDE`, clock ring exactly `#BF4615` — the skin is visibly rendering on their screen.
+- ✅ Project scaffolded under `E:\HuJingwen\Project\Vibecoding\antigravity-theme` with the 4-doc schema, `.gitattributes`, `git init`.
+- ❌ **Rename pending** (user asked for a non-Google name; waiting on the pick).
+- ❌ VS Code theme extension: not started (`vscode/` holds only the README skeleton).
+- ❌ Real dark theme: not started. Only a CLI/TUI `dark_colors` twin exists; default assumption is the warm-charcoal option (SPEC §6 #2 A) unless the user says otherwise.
 
 ## Next step (Phase 2)
 
-Build the VS Code theme extension in `vscode/` per `SPEC.md` §3 and §6: a `package.json`
-with `contributes.themes` plus `themes/antigravity-light.json` (workbench `colors` +
-`tokenColors` scope map). Then `npx @vscode/vsce package` and install the `.vsix`
-locally to confirm before anything public happens.
+1. Rename across dir / skin file / `display.skin` / extension id / all docs + install scripts (one `git mv` + one re-install), once the name is chosen.
+2. Build the VS Code theme extension in `vscode/` per `SPEC.md` §3 and §6: a `package.json`
+   with `contributes.themes` plus `themes/*.json` (workbench `colors` + `tokenColors`).
+   There the role split is explicit: `button.background` = 墨绿, find/match/selection
+   decorations = 橙.
+3. `npx @vscode/vsce package` and install the `.vsix` locally (VS Code + Antigravity)
+   before anything public happens.
 
-Exit criteria: `.vsix` builds, installs into VS Code **and** Antigravity, and the editor
-+ terminal + syntax tokens read correctly.
+Exit criteria: `.vsix` builds, installs in both clients, and editor + terminal + syntax tokens read correctly.
 
 ## Blocked / waiting on
 
-- **User decision (SPEC.md §6 #1/#2)**: what the dark theme should be — a separate dark
-  Hermes skin, or one artifact carrying both modes. Also whether the dark base should be
-  the warm charcoal `#1B1A17` already drafted or a deeper neutral.
-- **User decision (SPEC.md §6 #3)**: "墨绿色按键" — which element the user means. The
-  palette currently has no dark-green button anywhere (buttons/primary are orange, and
-  the only greens are `ui_ok #578000` and the code string `#669900`).
-- **Later, explicitly gated**: any public upload (GitHub visibility, VS Code Marketplace,
-  Open VSX). Needs the user's own publisher account and a go-ahead.
+- **User decision**: the project name (candidates proposed 2026-09-15: 暖日 WarmDay / 午后 Afternoon / 暖墨 WarmInk). Blocks the rename and therefore the extension id.
+- **User decision (SPEC.md §6 #1/#2)**: dark-theme form — separate dark Hermes skin vs one artifact carrying both modes; warm charcoal vs deeper neutral. Default assumption: warm charcoal twin.
+- **Later, explicitly gated**: any public upload (GitHub visibility, VS Code Marketplace, Open VSX). Needs the user's own publisher account and a go-ahead.
 
 ## Open risks
 

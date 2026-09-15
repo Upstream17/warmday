@@ -6,80 +6,101 @@ without being labelled.
 | Source | Meaning |
 |---|---|
 | **user** | Given by the user directly (Antigravity Appearance panel values). |
-| **sampled** | Pixel-sampled from the user's Antigravity screenshot (2026-09-15) — the exact rendered ink color of the most common non-background pixels in the code block. |
-| **derived** | Computed by Hermes's own converter (`mix` / `ensureContrast` in `apps/desktop/src/themes/skin.ts`) at runtime — listed so the result is predictable. |
-| **adjusted** | Sampled/user value moved for accessibility. The original is always shown. |
+| **sampled** | Pixel-sampled from a user screenshot — the exact rendered ink of the most common non-background pixels. |
+| **derived** | Computed by Hermes's own converter (`mix` / `ensureContrast`, `apps/desktop/src/themes/skin.ts`) at runtime. Listed so the result is predictable. |
+| **adjusted** | Moved for accessibility or by explicit user instruction. The original is always shown. |
 
-## 1. Anchors (user)
+## 1. Anchors
 
-| Role | Hex | Contrast on `#FAF4E5` |
+| Role | Hex | Source | Contrast on `#FAF4E5` |
+|---|---|---|---|
+| Background | `#FAF4E5` | user | — |
+| Foreground | `#435155` | user | 7.51:1 |
+| Highlight (橙) | `#BF4615` | user `#CB4B16`, adjusted to 94% | 4.66:1 |
+| Structure (墨绿) | `#3F5548` | sampled `#4D5A5D` / `#5F6B6C`, de-blued | 7.35:1 |
+
+**Why the orange moved 6%.** `skinToDesktopTheme` ends with
+`ensureContrast(accentSeed, sidebar, 4.5)`. With the orange as the accent seed, the raw
+`#CB4B16` scored 4.13:1 on the derived sidebar `#F8F2E3`, so the guard blended it toward
+black in 20% steps to `#A23C12` (~20% darker, plainly visible). `#BF4615` clears 4.58:1
+and passes through **unchanged**.
+
+**Why the green exists at all.** The user pointed at a dark in-app button and said *that*
+is the 墨绿 they meant. The button's fill samples as `#4D5A5D` (tooltip) / `#5F6B6C`
+(the circular button) — technically a blue-leaning slate teal. Because the user also said
+"少用蓝色调", it was de-blued into a true 墨绿 `#3F5548` (7.35:1 on cream, 7.22:1 on the
+sidebar, so it also clears the desktop's accent guard untouched).
+
+## 2. Role split (user's instruction: 橙色 highlight, 墨绿色按键)
+
+墨绿 drives **structure**; 橙 drives **highlight**.
+
+| Role | Token | Hex |
 |---|---|---|
-| Background | `#FAF4E5` | — |
-| Foreground | `#435155` | 7.51:1 |
-| Accent, as given | `#CB4B16` | 4.20:1 |
-| Accent, as shipped | `#BF4615` | 4.66:1 |
+| Buttons / focus rings / active pills / headings (desktop `primary`, `midground`, `composerRing`) | `ui_accent`, `banner_accent` | 墨绿 `#3F5548` |
+| Small structural labels | `ui_primary` | `#33463B` |
+| Tool markers | `ui_tool` | 橙 `#BF4615` |
+| Input rule, response border | `input_rule`, `response_border` | 橙 `#BF4615` |
+| Selections, current completion row | `selection_bg`, `completion_menu_current_bg` | 橙 tint `#F3DFCC` |
+| Status emphasis / trouble | `status_bar_strong`, `status_bar_bad` | `#A63C10` / `#BF4615` |
+| Code keyword | `syntax_keyword` | 墨绿 `#3F5548` |
 
-**Why the accent moved 6%.** `skinToDesktopTheme` ends with
-`ensureContrast(accentSeed, sidebar, 4.5)` — the accent labels the sidebar in small
-uppercase text. Sidebar resolves to `#F8F2E3`; `#CB4B16` scores 4.13:1 there, so the
-guard blends it toward black in 20% steps and lands on `#A23C12` (~20% darker, clearly
-visible). `#BF4615` is 94% of the original and scores 4.58:1, so it passes through
-**unchanged** and all three surfaces wear the same orange. VS Code has no such guard and
-can use the raw `#CB4B16`.
+⚠️ **Desktop coupling**: `skinToDesktopTheme` reads only `ui_accent` for the accent, and
+that single value feeds buttons **and** focus rings **and** active pills **and** the user
+bubble tint. So in the desktop app the green wins and the orange does not appear. The
+orange is fully alive in the CLI/TUI (separate tokens) and will be explicit in the VS Code
+build (`button.background` green, find/selection decorations orange). A desktop that shows
+**both** would need a hand-written localStorage user theme (per-token control) instead of
+the skin pipeline.
 
-## 2. Syntax colors (sampled, kept verbatim)
+## 3. Syntax colors
 
-| Token | Hex | Where it showed up |
-|---|---|---|
-| `syntax_keyword` | `#0077AA` | `const` |
-| `syntax_string` | `#669900` | the template literal |
-| `syntax_number` | `#EE9900` | the `string` type annotation |
-| `syntax_comment` | `#708090` | `// Greet a user by name` |
-| — (function name, no Hermes token) | `#DD4A68` | `greet` / `return` |
-| divider / border | `#E7E2D4` | section rules, code-block frame |
+| Token | Hex | Source | Note |
+|---|---|---|---|
+| `syntax_keyword` | `#3F5548` | adjusted | was the sampled blue `#0077AA`, de-blued |
+| `syntax_string` | `#669900` | sampled | verbatim |
+| `syntax_number` | `#EE9900` | sampled | verbatim (2.08:1 — code fidelity over AA) |
+| `syntax_comment` | `#6F7A70` | sampled `#708090`, de-blued | 4.08:1 |
 
-Comments are dim by design (3.69:1) and syntax colors are not AA-corrected — code color
-fidelity matters more than text contrast there.
+## 4. Chrome and status
 
-## 3. Chrome and status (adjusted for AA)
-
-The user-facing text roles were moved one notch because the sampled value is unusable as
-small text on cream:
-
-| Role | Sampled | Shipped | Contrast on `#FAF4E5` |
+| Role | Was | Now | Contrast on `#FAF4E5` |
 |---|---|---|---|
 | warn | `#EE9900` | `#A56300` | 2.08 → 4.36:1 |
 | ok / good | `#669900` | `#578000` | 3.13 → 4.26:1 |
 | error / destructive | `#DD4A68` | `#C0304F` | 3.64 → 5.07:1 |
-| muted / secondary text | `#708090` | `#61737F` | 3.69 → 4.48:1 |
+| muted / secondary | `#708090` → `#61737F` | `#68736A` | 4.50:1 |
+| status-bar dim | `#5F7273` | `#5F6B63` | 5.08:1 |
+| shell prompt | `#0077AA` | `#8A5A2B` | 5.35:1 (warm brown, no blue) |
 | label / heading ink | — | `#2F3B3C` | 10.56:1 |
-| small accent label | — | `#A63C10` | 5.84:1 |
 
-## 4. Derived by the desktop at runtime
+**No blue token remains in the file.**
 
-Fed `background #FAF4E5`, `foreground #435155`, accent `#BF4615`, border `#E7E2D4`,
-muted `#61737F`, destructive `#C0304F`, input `#FFFBF2`, the converter produces:
+## 5. Derived by the desktop at runtime
+
+Fed `background #FAF4E5`, `foreground #435155`, `ui_accent #3F5548`, `ui_border #E7E2D4`,
+`banner_dim #68736A`, `ui_error #C0304F`, `completion_menu_bg #FFFBF2`:
 
 | Token | Value | Note |
 |---|---|---|
-| `background` | `#FAF4E5` | seed |
-| `card` | `#F5F0E1` | mix 2.5% toward fg — **slightly darker than bg**, unlike Antigravity where cards are lighter |
+| `card` | `#F5F0E1` | mix 2.5% toward fg — slightly **darker** than bg (unlike Antigravity, where cards are lighter) |
 | `muted` | `#F3EDDF` | mix 4% |
 | `popover` | `#F1ECDE` | mix 5% |
 | `sidebarBackground` | `#F8F2E3` | mix 1.2% |
 | `border` | `#E7E2D4` | from `ui_border` |
 | `input` | `#FFFBF2` | from `completion_menu_bg` |
-| `primary` / `ring` / `midground` / `composerRing` | `#BF4615` | `primaryForeground` = `#FFFFFF` |
-| `secondary` | `#F2DCC8` | mix 86% toward bg |
-| `accent` | `#F3DFCC` | mix 88% toward bg (hover fills) |
-| `userBubble` | `#F3DFCC` | mix 12% toward accent |
+| `primary` | `#3F5548` / ink `#FFFFFF` | 墨绿 passes the 4.5:1 guard untouched (7.22:1) |
+| `midground`, `composerRing` | `#3F5548` | active pills, scrollbars, composer ring |
+| `secondary` | `#E0DECF` | mix 86% toward bg |
+| `accent` (hover fills) | `#E4E1D2` | mix 88% toward bg |
+| `userBubble` | `#E4E1D2` | mix 12% toward accent — **sage, not orange**, because the bubble follows `ui_accent` |
+| `mutedForeground` | `#68736A` | from `banner_dim` |
 | `destructive` | `#C0304F` | from `ui_error` |
-| `mutedForeground` | `#61737F` | from `banner_dim` |
 
-Wall-clock evidence that the desktop consumed this: `%APPDATA%\Hermes\Local Storage\leveldb\`
-holds `hermes-desktop-theme-v2 = "antigravity"` + the resolved palette above.
+Wall-clock evidence that the desktop consumed a build: `%APPDATA%\Hermes\Local Storage\leveldb\`
+holds `hermes-desktop-theme-v2 = "<skin name>"` plus the resolved palette above.
 
-## 5. Dark twin (CLI/TUI only, current build)
+## 6. Dark twin (CLI/TUI only, current build)
 
 Hermes picks `dark_colors` when it detects a dark terminal. The desktop ignores it — one
 palette goes into both of its slots — so this is **not** the desktop dark theme the user
@@ -89,24 +110,27 @@ asked for (see `SPEC.md` §6).
 |---|---|---|
 | background | `#1B1A17` | — |
 | text | `#D8D2C6` | 11.56:1 |
-| accent | `#EE9900` | 7.62:1 |
-| muted | `#8A9490` | 5.57:1 |
-| keyword | `#3B94B8` | 5.07:1 |
+| structure / 墨绿 | `#8FBFA0` | 8.39:1 |
+| highlight / 橙 | `#EE9900` | 7.62:1 |
+| muted | `#93A096` | 6.39:1 |
 | green / ok | `#A5C24F` | 8.64:1 |
 | red / error | `#DD4A68` | 4.35:1 |
+| selection | `#4A2A1E` | orange-tinted |
 
-## 6. Hermes token → VS Code key map (for the Phase 2 build)
+## 7. Hermes token → VS Code key map (for the Phase 2 build)
 
 | Hermes token | VS Code workbench key(s) |
 |---|---|
-| `background` | `editor.background`, `sideBar.background` (or `#F8F2E3`), `activityBar.background` |
+| `background` | `editor.background`, `activityBar.background` |
+| `sidebarBackground` (`#F8F2E3`) | `sideBar.background` |
 | `ui_text` / `banner_text` | `editor.foreground`, `foreground` |
-| `banner_dim` | `descriptionForeground`, `editorLineNumber.foreground`, `sideBarSectionHeader.foreground` |
-| `ui_accent` | `focusBorder`, `button.background`, `list.activeSelectionBackground`, `statusBar.background` |
+| `banner_dim` (`#68736A`) | `descriptionForeground`, `editorLineNumber.foreground` |
+| **`ui_accent` 墨绿** | `button.background`, `button.hoverBackground`, `focusBorder`, `activityBarBadge.background`, `list.activeSelectionBackground` |
+| **`ui_tool` / highlight 橙** | `editor.findMatchBackground`, `editor.selectionHighlightBackground`, `list.highlightForeground`, `editorLink.activeForeground` |
 | `ui_border` / `banner_border` | `panel.border`, `editorGroup.border`, `input.border` |
-| `selection_bg` | `editor.selectionBackground`, `list.hoverBackground` |
-| `input_rule` / `completion_menu_bg` | `input.background`, `editorWidget.background` |
+| `selection_bg` (`#F3DFCC`) | `editor.selectionBackground`, `list.hoverBackground` |
+| `completion_menu_bg` | `editorWidget.background`, `input.background` |
 | `status_bar_bg` / `status_bar_text` | `statusBar.background`, `statusBar.foreground` |
 | `ui_ok` / `ui_warn` / `ui_error` | `testing.iconPassed`, `editorWarning.foreground`, `errorForeground`, `editorError.foreground` |
 | `syntax_*` | `tokenColors` entries by TextMate scope (`.comment`, `.string`, `.constant.numeric`, `.keyword`, `.storage.type`) |
-| `terminal` palette (not yet set) | `terminal.ansi*` — still to be authored |
+| — not yet set | `terminal.ansi*`, git decoration colors, bracket-pair colors, diff editor |
