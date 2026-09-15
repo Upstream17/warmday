@@ -1,69 +1,67 @@
-# 暖日 WarmDay — dark. Same lamp, later hour.
+# 暖日 WarmDay — dark, v2 ("cool night, burnt orange").
 #
-# A warm dark theme, not a "lights-off" inversion: neither pure black nor pure
-# white is used anywhere, every surface carries a warm bias (R > G > B), and the
-# highlight stays the same burnt orange as the light theme so the two read as one
-# family. The 墨绿 appears only as the icon colour (tool marker, code keyword).
+# v1 was warm charcoal (#1B1A17) with cream ink and sage-green icons. The user's
+# verdict: the sepia/olive cast read as 暗黄 "腐败" — warm-dark + warm-cream text is a
+# trap. v2 changes the direction of the warmth:
 #
-# Eye-comfort rules applied here:
-#   · base #1B1A17 warm charcoal (never #000 — pure black makes warm text glare)
-#   · body text #D5CEBE warm off-white at 11.1:1 (not #FFF at 15:1 — that is the
-#     contrast that makes long night sessions sting)
-#   · headings #E8DFCB 13.1:1, muted #A39C8C 6.4:1 — a real hierarchy, no wall
-#   · zero blue tokens: nothing in the file is cool, so there is no blue light
-#     source in the palette at all
-#   · the orange is #EE9900 (7.6:1) rather than the light theme's #BF4615 — on a
-#     dark base the darker orange would go muddy; this is the same hue, lit for
-#     the dark end, so the "lamplight" feel survives
+#   · BASE is a COOL near-black with a faint blue cast (#15171C) instead of brown.
+#     Limited blue is allowed on the dark side — a cool base is what makes warm
+#     accents read as light instead of as rot.
+#   · WARMTH lives in the ACCENTS, pulled from amber toward ORANGE-RED (#F0603A),
+#     which is also the light theme's family.
+#   · TEXT is a neutral cool off-white (#D6D9DF, 12.7:1) — no cream, no yellow.
+#   · NO GREEN. Success/added move to a limited cool blue (#5CA9D6), the icon and
+#     keyword slots to a soft blue (#7FB0FF). The only warm-greens left in the
+#     system are gone entirely; the light theme keeps its 墨绿.
 #
-# This palette is also used verbatim as `dark_colors` in hermes/warmday.yaml, so a
-# dark terminal running the LIGHT skin and the DARK skin look identical.
+# Contrast (vs #15171C): text 12.7:1 · muted 5.8 · accent 5.5 · ok 6.9 · warn 8.3
+# · error 6.0 · comment 4.9 · text on selection 9.7
 
 name: warmday-dark
-description: Warm day (dark) — charcoal lamp glow, burnt-orange highlight, 墨绿 icons
+description: Warm day (dark) — cool night, burnt-orange highlight
 
 colors:
-  background: "#1B1A17"
-  ui_accent: "#EE9900"
-  ui_primary: "#E09A3C"
-  banner_accent: "#EE9900"
-  banner_title: "#E8DFCB"
-  ui_text: "#D5CEBE"
-  banner_text: "#D5CEBE"
-  banner_dim: "#A39C8C"
-  ui_border: "#3A362C"
-  banner_border: "#3A362C"
-  ui_ok: "#A5C24F"
-  ui_warn: "#EE9900"
-  ui_error: "#E06275"
-  ui_label: "#E8DFCB"
-  ui_tool: "#8FBFA0"
-  ui_thinking: "#A39C8C"
-  diff_added: "#A5C24F"
-  diff_removed: "#E06275"
-  diff_added_word: "#33401F"
-  diff_removed_word: "#4A2029"
-  syntax_string: "#A5C24F"
-  syntax_number: "#EE9900"
-  syntax_keyword: "#8FBFA0"
-  syntax_comment: "#93A096"
-  prompt: "#D5CEBE"
-  input_rule: "#EE9900"
-  response_border: "#EE9900"
-  shell_dollar: "#C89A5E"
-  selection_bg: "#4A2A1E"
-  session_label: "#EE9900"
-  session_border: "#4A463C"
-  status_bar_bg: "#23211D"
-  status_bar_text: "#D5CEBE"
-  status_bar_strong: "#EE9900"
-  status_bar_dim: "#8E8779"
-  status_bar_good: "#A5C24F"
-  status_bar_warn: "#EE9900"
-  status_bar_bad: "#E08A3C"
-  status_bar_critical: "#E06275"
-  voice_status_bg: "#23211D"
-  completion_menu_bg: "#23211D"
-  completion_menu_current_bg: "#4A2A1E"
-  completion_menu_meta_bg: "#1F1D19"
-  completion_menu_meta_current_bg: "#33302A"
+  background: "#15171C"
+  ui_accent: "#F0603A"
+  ui_primary: "#FF7A55"
+  banner_accent: "#F0603A"
+  banner_title: "#E8EBF1"
+  ui_text: "#D6D9DF"
+  banner_text: "#D6D9DF"
+  banner_dim: "#8B93A0"
+  ui_border: "#2C313A"
+  banner_border: "#2C313A"
+  ui_ok: "#5CA9D6"
+  ui_warn: "#E8A33D"
+  ui_error: "#FF5C6C"
+  ui_label: "#E8EBF1"
+  ui_tool: "#7FB0FF"
+  ui_thinking: "#8B93A0"
+  diff_added: "#5CA9D6"
+  diff_removed: "#FF5C6C"
+  diff_added_word: "#1E2C3A"
+  diff_removed_word: "#3A1F22"
+  syntax_string: "#E0B87A"
+  syntax_number: "#FF8A5B"
+  syntax_keyword: "#7FB0FF"
+  syntax_comment: "#7E8794"
+  prompt: "#D6D9DF"
+  input_rule: "#F0603A"
+  response_border: "#F0603A"
+  shell_dollar: "#E0B87A"
+  selection_bg: "#3A2A22"
+  session_label: "#FF7A55"
+  session_border: "#3A4048"
+  status_bar_bg: "#1B1E23"
+  status_bar_text: "#D6D9DF"
+  status_bar_strong: "#F0603A"
+  status_bar_dim: "#7E8794"
+  status_bar_good: "#5CA9D6"
+  status_bar_warn: "#E8A33D"
+  status_bar_bad: "#FF7A55"
+  status_bar_critical: "#FF5C6C"
+  voice_status_bg: "#1B1E23"
+  completion_menu_bg: "#1B1E23"
+  completion_menu_current_bg: "#3A2A22"
+  completion_menu_meta_bg: "#191B20"
+  completion_menu_meta_current_bg: "#2B2F36"

@@ -1,20 +1,16 @@
 /**
  * 暖日 WarmDay — one theme, two modes.
  *
- * Why a plugin and not a skin: a Hermes *skin* (YAML) is single-mode — the desktop
- * converter writes one palette into both `colors` and `darkColors`, so the
- * Appearance 明亮/暗色/跟随系统 switch is a no-op for skins. A theme contributed to
- * the `themes` registry area carries BOTH palettes, which is what makes one card in
- * the Appearance grid switch between a real light and a real dark look, in-app.
+ * Why a plugin and not a skin: a Hermes *skin* is single-mode (the desktop
+ * converter writes one palette into both slots), so the Appearance 明亮/暗色 switch
+ * is a no-op for skins. A theme contributed to the `themes` registry area carries
+ * BOTH palettes — one card, a real light/dark switch, in-app.
  *
- * Naming: the slug is `warmday-dual` on purpose — a contributed theme whose name
- * matches a backend-announced skin (`warmday`) is shadowed by it and never lists.
+ * Naming: slug `warmday-dual` on purpose — a contributed theme whose name matches a
+ * backend-announced skin is shadowed by it and never lists.
  *
- * Values: the light palette is exactly what the `warmday` skin already renders (so
- * contributing it changes nothing visually); the dark palette is `warmday-dark`'s
- * canonical dark end (warm charcoal #1B1A17, orange #EE9900 highlight, no blue).
- * Surfaces follow the desktop converter's own mix() rules so the hand-authored
- * values match what the app would have derived.
+ * Dark palette is v2 (cool near-black base + orange-red accents, no green); light is
+ * byte-identical to what the `warmday` skin renders.
  */
 
 const LIGHT = {
@@ -47,41 +43,56 @@ const LIGHT = {
 }
 
 const DARK = {
-  "background": "#1B1A17",
-  "foreground": "#D5CEBE",
-  "card": "#22211E",
-  "cardForeground": "#D5CEBE",
-  "muted": "#262521",
-  "mutedForeground": "#A39C8C",
-  "popover": "#2A2824",
-  "popoverForeground": "#D5CEBE",
-  "primary": "#EE9900",
-  "primaryForeground": "#1B1A17",
-  "secondary": "#563E11",
-  "secondaryForeground": "#D5CEBE",
-  "accent": "#413113",
-  "accentForeground": "#D5CEBE",
-  "border": "#3A362C",
-  "input": "#2E2C28",
-  "ring": "#EE9900",
-  "midground": "#EE9900",
-  "midgroundForeground": "#1B1A17",
-  "composerRing": "#EE9900",
-  "destructive": "#E06275",
-  "destructiveForeground": "#FFFFFF",
-  "sidebarBackground": "#1F1E1A",
-  "sidebarBorder": "#3A362C",
-  "userBubble": "#413113",
-  "userBubbleBorder": "#3A362C"
+  "background": "#15171C",
+  "ui_accent": "#F0603A",
+  "ui_primary": "#FF7A55",
+  "banner_accent": "#F0603A",
+  "banner_title": "#E8EBF1",
+  "ui_text": "#D6D9DF",
+  "banner_text": "#D6D9DF",
+  "banner_dim": "#8B93A0",
+  "ui_border": "#2C313A",
+  "banner_border": "#2C313A",
+  "ui_ok": "#5CA9D6",
+  "ui_warn": "#E8A33D",
+  "ui_error": "#FF5C6C",
+  "ui_label": "#E8EBF1",
+  "ui_tool": "#7FB0FF",
+  "ui_thinking": "#8B93A0",
+  "diff_added": "#5CA9D6",
+  "diff_removed": "#FF5C6C",
+  "diff_added_word": "#1E2C3A",
+  "diff_removed_word": "#3A1F22",
+  "syntax_string": "#E0B87A",
+  "syntax_number": "#FF8A5B",
+  "syntax_keyword": "#7FB0FF",
+  "syntax_comment": "#7E8794",
+  "prompt": "#D6D9DF",
+  "input_rule": "#F0603A",
+  "response_border": "#F0603A",
+  "shell_dollar": "#E0B87A",
+  "selection_bg": "#3A2A22",
+  "session_label": "#FF7A55",
+  "session_border": "#3A4048",
+  "status_bar_bg": "#1B1E23",
+  "status_bar_text": "#D6D9DF",
+  "status_bar_strong": "#F0603A",
+  "status_bar_dim": "#7E8794",
+  "status_bar_good": "#5CA9D6",
+  "status_bar_warn": "#E8A33D",
+  "status_bar_bad": "#FF7A55",
+  "status_bar_critical": "#FF5C6C",
+  "voice_status_bg": "#1B1E23",
+  "completion_menu_bg": "#1B1E23",
+  "completion_menu_current_bg": "#3A2A22",
+  "completion_menu_meta_bg": "#191B20",
+  "completion_menu_meta_current_bg": "#2B2F36"
 }
 
 const theme = {
-  // NOT `warmday`: the backend-announced skin of that exact name shadows a
-  // contributed theme of the same name in listAllThemes(), so the card would
-  // never appear. Distinct slug, same human label.
   name: 'warmday-dual',
   label: '暖日 WarmDay',
-  description: '暖日 WarmDay — 米黄纸 / 暖木炭，同一支橙',
+  description: '暖日 WarmDay — 米黄纸 / 冷夜 + 橘红，同一支橙',
   colors: LIGHT,
   darkColors: DARK
 }
