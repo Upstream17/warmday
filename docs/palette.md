@@ -103,20 +103,40 @@ holds `hermes-desktop-theme-v2 = "<skin name>"` plus the resolved palette above.
 
 ## 6. Dark — `hermes/warmday-dark.yaml` (the canonical dark palette)
 
-Hermes picks `dark_colors` when it detects a dark terminal. The desktop ignores it — one
-palette goes into both of its slots — so this is **not** the desktop dark theme the user
-asked for (see `SPEC.md` §6).
+A skin is single-mode: the desktop writes one palette into both of its slots and renders
+`.dark` from the background luminance, so the dark theme ships as its **own skin**, not as
+`dark_colors`. `warmday.yaml` carries this exact palette as its `dark_colors`, so a dark
+terminal running the light skin matches the dark skin byte for byte.
 
-| Role | Hex | Contrast on `#1B1A17` |
-|---|---|---|
-| background | `#1B1A17` | — |
-| text | `#D8D2C6` | 11.56:1 |
-| icon / 墨绿 (tool marker, keyword) | `#8FBFA0` | 8.39:1 |
-| accent / highlight 橙 | `#EE9900` | 7.62:1 |
-| muted | `#93A096` | 6.39:1 |
-| green / ok | `#A5C24F` | 8.64:1 |
-| red / error | `#DD4A68` | 4.35:1 |
-| selection | `#4A2A1E` | orange-tinted |
+Design rules (护眼 + 温暖 — "the same lamp, later hour"):
+
+- **No pure black and no pure white anywhere.** Base `#1B1A17` warm charcoal; body text
+  `#D5CEBE` at 11.1:1 rather than `#FFF` at 15:1 — the stark end is what makes long night
+  sessions sting.
+- **Every surface is warm-biased** (R > G > B on base, panels, borders), so it reads as
+  lamplight rather than a screen.
+- **Zero blue tokens** — nothing cool exists in the file, so the palette has no blue-light
+  source at all.
+- **The highlight stays orange, lit for the dark end**: `#EE9900` (7.6:1). The light
+  theme's `#BF4615` goes muddy on charcoal.
+
+| Role | Token(s) | Hex | Contrast on `#1B1A17` |
+|---|---|---|---|
+| background | `background` | `#1B1A17` | — |
+| panel / status bar / menu | `status_bar_bg`, `voice_status_bg`, `completion_menu_bg` | `#23211D` | — |
+| body text | `ui_text`, `banner_text`, `prompt`, `status_bar_text` | `#D5CEBE` | 11.11:1 |
+| headings / labels | `banner_title`, `ui_label` | `#E8DFCB` | 13.13:1 |
+| muted | `banner_dim`, `ui_thinking`, `status_bar_dim` | `#A39C8C` / `#8E8779` | 6.37:1 / 5.27:1 on panel |
+| borders | `ui_border`, `banner_border`, `session_border` | `#3A362C` / `#4A463C` | 1.45:1 (line, deliberately quiet) |
+| **highlight / accent 橙** | `ui_accent`, `banner_accent`, `input_rule`, `response_border`, `session_label`, `status_bar_strong`, `status_bar_warn` | `#EE9900` | 7.62:1 |
+| small accent labels | `ui_primary` | `#E09A3C` | 7.34:1 |
+| **icon 墨绿** | `ui_tool`, `syntax_keyword` | `#8FBFA0` | 8.39:1 |
+| ok | `ui_ok`, `status_bar_good`, `diff_added`, `syntax_string` | `#A5C24F` | 8.64:1 |
+| error | `ui_error`, `diff_removed`, `status_bar_critical` | `#E06275` | 5.12:1 — brightened from the light theme's `#C0304F`, which only reaches 4.35:1 on charcoal |
+| selection | `selection_bg`, `completion_menu_current_bg` | `#4A2A1E` | text on it 8.67:1 |
+| comment | `syntax_comment` | `#93A096` | 6.39:1 |
+| number / type | `syntax_number` | `#EE9900` | 7.62:1 |
+| shell prompt | `shell_dollar` | `#C89A5E` | 6.83:1 |
 
 ## 7. Hermes token → VS Code key map (for the Phase 2 build)
 
