@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.0.7 — fix: the dark slot took the whole desktop window down
+
+- **Fixed a renderer crash caused by v0.0.6's dark palette.** The v0.0.6 rewrite wrote the
+  **YAML skin's** 43-token vocabulary (`ui_text` / `ui_accent` / `banner_*` /
+  `status_bar_*` / `diff_*` / `syntax_*` / `completion_menu_*`) into the plugin's
+  `darkColors` slot. Those are two different vocabularies: a desktop palette uses
+  `DesktopThemeColors` names (`foreground` / `primary` / `card` / `muted` / `border` /
+  `ring` / `midground` / `popover` / `userBubble` …).
+- **Why it removed the whole UI and not just the theme**: in dark mode
+  `getBaseColors()` returns `seed.darkColors` **wholesale**, so `applyTheme()` read
+  `c.primary`, `c.midground`, `c.card`… as `undefined` and handed them to
+  `mix()` / `parseColor()`, which calls `.trim()` — `TypeError: Cannot read properties of
+  undefined (reading 'trim')` inside `ThemeProvider`, caught by the root error boundary →
+  *“Something broke in the interface”*. It reproduced on every boot, so the window was
+  unusable until the palette was fixed.
+- **Dark palette re-authored with the correct 26 `DesktopThemeColors` keys** (cool
+  near-black `#15171C` base, orange-red `#F0603A`, no green — the v0.0.6 intent, now in the
+  right vocabulary). Contrast vs background: text 12.7:1 · muted 5.8 · accent 5.5 ·
+  destructive 6.0; cards/popover stay lighter than the base.
+- **Added a regression harness**
+  (`scratch`-side `apply-theme-harness.mjs`, replaying `applyTheme()`'s reads through the
+  real `apps/shared/src/color.ts` math) and a comment block in `plugin.js` stating the two
+  vocabularies must never be mixed. Harness verdict: **the broken slot throws the exact
+  renderer TypeError; both fixed slots pass.**
+
+### 0.0.6 — dark v2 (cool night, burnt orange)
+
+- Dropped v1's warm-charcoal + cream-ink dark palette: the user read the sepia/olive cast
+  as 暗黄 “腐败”. v2 moves the warmth out of the base and into the accents — cool
+  near-black `#15171C` base, neutral off-white text `#D6D9DF`, accents pulled from amber
+  toward orange-red `#F0603A`, and **no green at all** (`ui_ok`/`diff_added` → cool blue
+  `#5CA9D6`, icon/keyword → `#7FB0FF`). Same 44 skin tokens in `warmday-dark.yaml`, and the
+  identical palette mirrored into `warmday.yaml` as `dark_colors`.
+- ⚠️ This release also rewrote the plugin's `darkColors` with the wrong key vocabulary —
+  see 0.0.7, which fixes it.
+
 ### 0.0.5 — one theme, two modes (desktop plugin)
 
 - **Added `desktop-plugin/warmday-theme/plugin.js`**: contributes the `warmday` theme to

@@ -20,6 +20,10 @@
 - ✅ **Dark skin shipped** (`hermes/warmday-dark.yaml`, v0.0.4): warm charcoal `#1B1A17`, text `#D5CEBE` (11.1:1), orange highlight `#EE9900`, sage icons `#8FBFA0`; no pure black, no pure white, no blue token. The same palette is mirrored into `warmday.yaml` as `dark_colors`.
 - ✅ **Git rollback surface**: tags `v0.0.1` bootstrap · `v0.0.2` de-blue · `v0.0.3` orange restored · `v0.0.4` dark; README documents the rollback sequence (the only manual step is re-running `install.sh`, since live skins sit outside the repo).
 
+- ✅ **v0.0.6 dark v2**: warm-charcoal + cream read as 暗黄 “腐败” to the user, so the warmth moved out of the base into the accents — cool near-black `#15171C`, off-white `#D6D9DF`, orange-red `#F0603A`, no green.
+- ⚠️ **Incident (fixed in v0.0.7): the desktop window died on dark mode.** v0.0.6's rewrite pasted the YAML skin's token names (`ui_text` / `ui_accent` / `banner_*`) into the plugin's `darkColors` slot instead of the 26 `DesktopThemeColors` keys. Dark mode returns `darkColors` wholesale, so `applyTheme()` fed `undefined` into `parseColor().trim()` → root error boundary, *“Something broke in the interface”*, on every boot. Fixed by re-authoring the dark slot in the correct vocabulary, plus a regression harness that replays `applyTheme()`'s reads through the real color math (broken slot throws the same TypeError; fixed slots pass).
+- ✅ **The two vocabularies are not interchangeable** — desktop `DesktopThemeColors` (`foreground`/`primary`/`card`/`ring`/`midground`/`userBubble`…) vs skin YAML's 43 tokens. Any future dark-slot edit must keep 26 keys and stay key-parity with the light slot.
+
 ## Next step (Phase 2)
 
 1. Build the VS Code theme extension in `vscode/` per `SPEC.md` §3 and §6: a `package.json`

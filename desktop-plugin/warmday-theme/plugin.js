@@ -11,6 +11,14 @@
  *
  * Dark palette is v2 (cool near-black base + orange-red accents, no green); light is
  * byte-identical to what the `warmday` skin renders.
+ *
+ * KEEP THE KEY VOCABULARY: a desktop palette uses DesktopThemeColors names
+ * (foreground / primary / card / muted / border / ring / midground / userBubble ...).
+ * The YAML skin's 43 tokens (ui_text / ui_accent / banner_* / status_bar_* ...) are a
+ * DIFFERENT vocabulary and must never be pasted into this slot: in dark mode
+ * getBaseColors() returns darkColors wholesale, so a single missing key reaches
+ * applyTheme() as undefined and mix()/parseColor() throws on `.trim()`, taking the
+ * whole window down to the 'Something broke in the interface' error boundary.
  */
 
 const LIGHT = {
@@ -44,49 +52,31 @@ const LIGHT = {
 
 const DARK = {
   "background": "#15171C",
-  "ui_accent": "#F0603A",
-  "ui_primary": "#FF7A55",
-  "banner_accent": "#F0603A",
-  "banner_title": "#E8EBF1",
-  "ui_text": "#D6D9DF",
-  "banner_text": "#D6D9DF",
-  "banner_dim": "#8B93A0",
-  "ui_border": "#2C313A",
-  "banner_border": "#2C313A",
-  "ui_ok": "#5CA9D6",
-  "ui_warn": "#E8A33D",
-  "ui_error": "#FF5C6C",
-  "ui_label": "#E8EBF1",
-  "ui_tool": "#7FB0FF",
-  "ui_thinking": "#8B93A0",
-  "diff_added": "#5CA9D6",
-  "diff_removed": "#FF5C6C",
-  "diff_added_word": "#1E2C3A",
-  "diff_removed_word": "#3A1F22",
-  "syntax_string": "#E0B87A",
-  "syntax_number": "#FF8A5B",
-  "syntax_keyword": "#7FB0FF",
-  "syntax_comment": "#7E8794",
-  "prompt": "#D6D9DF",
-  "input_rule": "#F0603A",
-  "response_border": "#F0603A",
-  "shell_dollar": "#E0B87A",
-  "selection_bg": "#3A2A22",
-  "session_label": "#FF7A55",
-  "session_border": "#3A4048",
-  "status_bar_bg": "#1B1E23",
-  "status_bar_text": "#D6D9DF",
-  "status_bar_strong": "#F0603A",
-  "status_bar_dim": "#7E8794",
-  "status_bar_good": "#5CA9D6",
-  "status_bar_warn": "#E8A33D",
-  "status_bar_bad": "#FF7A55",
-  "status_bar_critical": "#FF5C6C",
-  "voice_status_bg": "#1B1E23",
-  "completion_menu_bg": "#1B1E23",
-  "completion_menu_current_bg": "#3A2A22",
-  "completion_menu_meta_bg": "#191B20",
-  "completion_menu_meta_current_bg": "#2B2F36"
+  "foreground": "#D6D9DF",
+  "card": "#1E2025",
+  "cardForeground": "#D6D9DF",
+  "muted": "#23252A",
+  "mutedForeground": "#8B93A0",
+  "popover": "#27292F",
+  "popoverForeground": "#D6D9DF",
+  "primary": "#F0603A",
+  "primaryForeground": "#14161A",
+  "secondary": "#4E2A24",
+  "secondaryForeground": "#D6D9DF",
+  "accent": "#362220",
+  "accentForeground": "#D6D9DF",
+  "border": "#3C3E43",
+  "input": "#2C2E33",
+  "ring": "#F0603A",
+  "midground": "#F0603A",
+  "midgroundForeground": "#14161A",
+  "composerRing": "#F0603A",
+  "destructive": "#FF5C6C",
+  "destructiveForeground": "#14161A",
+  "sidebarBackground": "#191B20",
+  "sidebarBorder": "#3C3E43",
+  "userBubble": "#452723",
+  "userBubbleBorder": "#3C3E43"
 }
 
 const theme = {
