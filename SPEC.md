@@ -99,12 +99,15 @@ warmday/
 - **No blue anywhere** ("少用蓝色调"): `syntax_keyword #0077AA→#3F5548`,
   `shell_dollar #0077AA→#8A5A2B`, `syntax_comment #708090→#6F7A70`,
   `banner_dim #61737F→#68736A`, `status_bar_dim #5F7273→#5F6B63`.
-- **Dark** (pending, see §6): the current build carries a `dark_colors` twin for
-  **CLI/TUI use in a dark terminal** — warm charcoal `#1B1A17` with light 墨绿
-  `#8FBFA0` structure and `#EE9900` highlight. The desktop ignores it
-  (`skinToDesktopTheme` writes one palette into both `colors` and `darkColors`), so
-  a proper desktop dark theme needs either a second skin YAML or a desktop-side user
-  theme with real light/dark slots.
+- **Dark, shipped as its own skin** (`hermes/warmday-dark.yaml`, v0.0.4). A skin is
+  single-mode: `skinToDesktopTheme` writes one palette into both `colors` and
+  `darkColors` and renders `.dark` from the background luminance — so a dark desktop
+  theme **must** be a second skin. `warmday.yaml` carries the identical palette as its
+  `dark_colors`, so a dark terminal running the light skin matches it exactly.
+  Dark-end rules: no pure black, no pure white (base `#1B1A17` warm charcoal, text
+  `#D5CEBE` at 11.1:1 rather than `#FFF` at 15:1), every surface warm-biased
+  (R > G > B), zero blue tokens, and the highlight stays orange `#EE9900` (the light
+  theme orange `#BF4615` goes muddy on charcoal).
 - **Syntax**: 墨绿 `#3F5548` keyword, `#669900` string, `#EE9900` number/type,
   `#6F7A70` comment — the string/number colors are verbatim samples from the source
   screenshot; the keyword slot was the blue that got de-blued.
@@ -148,6 +151,6 @@ VS Code theme (once built):
 
 | # | Decision | Options |
 |---|---|---|
-| 1 | Where does the **dark** palette actually live? | (a) second Hermes skin `warmday-dark.yaml` + a dark `variant` in the VS Code theme; (b) one VS Code extension with light+dark themes (VS Code-native) and two Hermes skins |
-| 2 | Dark palette character | warm charcoal twin (`#1B1A17`, already drafted for CLI) vs a deeper neutral dark |
+| 1 | ~~Where does the dark palette live?~~ **RESOLVED** | Two Hermes skins (`warmday`, `warmday-dark`) + one VS Code extension carrying both themes (VS Code models light/dark natively via `uiTheme`). |
+| 2 | ~~Dark palette character~~ **RESOLVED** | Warm charcoal `#1B1A17`, orange highlight `#EE9900`, sage icons `#8FBFA0` — lamplight, not lights-off. |
 | 3 | ~~Public naming~~ **RESOLVED 2026-09-15** | Project named **暖日 WarmDay** (`warmday`). The palette derives from a screenshot of Google's app; that is stated in the provenance note, and the project carries its own name. |

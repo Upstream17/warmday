@@ -1,0 +1,69 @@
+# 暖日 WarmDay — dark. Same lamp, later hour.
+#
+# A warm dark theme, not a "lights-off" inversion: neither pure black nor pure
+# white is used anywhere, every surface carries a warm bias (R > G > B), and the
+# highlight stays the same burnt orange as the light theme so the two read as one
+# family. The 墨绿 appears only as the icon colour (tool marker, code keyword).
+#
+# Eye-comfort rules applied here:
+#   · base #1B1A17 warm charcoal (never #000 — pure black makes warm text glare)
+#   · body text #D5CEBE warm off-white at 11.1:1 (not #FFF at 15:1 — that is the
+#     contrast that makes long night sessions sting)
+#   · headings #E8DFCB 13.1:1, muted #A39C8C 6.4:1 — a real hierarchy, no wall
+#   · zero blue tokens: nothing in the file is cool, so there is no blue light
+#     source in the palette at all
+#   · the orange is #EE9900 (7.6:1) rather than the light theme's #BF4615 — on a
+#     dark base the darker orange would go muddy; this is the same hue, lit for
+#     the dark end, so the "lamplight" feel survives
+#
+# This palette is also used verbatim as `dark_colors` in hermes/warmday.yaml, so a
+# dark terminal running the LIGHT skin and the DARK skin look identical.
+
+name: warmday-dark
+description: Warm day (dark) — charcoal lamp glow, burnt-orange highlight, 墨绿 icons
+
+colors:
+  background: "#1B1A17"
+  ui_accent: "#EE9900"
+  ui_primary: "#E09A3C"
+  banner_accent: "#EE9900"
+  banner_title: "#E8DFCB"
+  ui_text: "#D5CEBE"
+  banner_text: "#D5CEBE"
+  banner_dim: "#A39C8C"
+  ui_border: "#3A362C"
+  banner_border: "#3A362C"
+  ui_ok: "#A5C24F"
+  ui_warn: "#EE9900"
+  ui_error: "#E06275"
+  ui_label: "#E8DFCB"
+  ui_tool: "#8FBFA0"
+  ui_thinking: "#A39C8C"
+  diff_added: "#A5C24F"
+  diff_removed: "#E06275"
+  diff_added_word: "#33401F"
+  diff_removed_word: "#4A2029"
+  syntax_string: "#A5C24F"
+  syntax_number: "#EE9900"
+  syntax_keyword: "#8FBFA0"
+  syntax_comment: "#93A096"
+  prompt: "#D5CEBE"
+  input_rule: "#EE9900"
+  response_border: "#EE9900"
+  shell_dollar: "#C89A5E"
+  selection_bg: "#4A2A1E"
+  session_label: "#EE9900"
+  session_border: "#4A463C"
+  status_bar_bg: "#23211D"
+  status_bar_text: "#D5CEBE"
+  status_bar_strong: "#EE9900"
+  status_bar_dim: "#8E8779"
+  status_bar_good: "#A5C24F"
+  status_bar_warn: "#EE9900"
+  status_bar_bad: "#E08A3C"
+  status_bar_critical: "#E06275"
+  voice_status_bg: "#23211D"
+  completion_menu_bg: "#23211D"
+  completion_menu_current_bg: "#4A2A1E"
+  completion_menu_meta_bg: "#1F1D19"
+  completion_menu_meta_current_bg: "#33302A"

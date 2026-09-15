@@ -1,7 +1,8 @@
 # WarmDay
 
-> One warm-paper palette, three surfaces: a Hermes skin (CLI + TUI + desktop) and a
-> VS Code theme extension (VS Code, Antigravity, Cursor, VSCodium, Windsurf).
+> One warm palette in two moods — light (cream paper, orange highlight) and dark
+> (charcoal lamplight, the same orange) — as two Hermes skins, and next a VS Code theme
+> extension carrying both.
 
 | | |
 |---|---|
@@ -10,9 +11,9 @@
 
 ## What you get
 
-- **Hermes skin** — `hermes/warmday.yaml`, 44 tokens, one file that repaints the
-  CLI, the TUI and the desktop app at once (the Hermes skin engine pushes a single
-  palette to every surface).
+- **Two Hermes skins** — `hermes/warmday.yaml` (light) and `hermes/warmday-dark.yaml`
+  (dark), 44 tokens each. One file repaints the CLI, the TUI **and** the desktop app at
+  once (the skin engine pushes a single palette to every surface).
 - **VS Code theme extension** — `vscode/` (light + dark), installable as a `.vsix`
   into VS Code and into VS Code forks such as Google Antigravity.
 - **Documented palette** — `docs/palette.md` records where every color came from,
@@ -26,7 +27,8 @@ Sampled from a Google Antigravity light theme (user screenshot, 2026-09-15):
 |---|---|---|
 | Background | `#FAF4E5` | user-specified |
 | Foreground | `#435155` | user-specified |
-| Accent | `#CB4B16` | user-specified (shipped as `#BF4615`, see below) |
+| Accent / highlight | `#CB4B16` | user-specified (shipped as `#BF4615`, see below) |
+| Icon (墨绿) | `#3F5548` | sampled from a dark in-app button, de-blued |
 | keyword / string / number / comment | `#0077AA` / `#669900` / `#EE9900` / `#708090` | pixel-sampled from the screenshot's code block |
 
 The accent ships one notch darker (`#BF4615`, 94% of the source hex): Hermes's desktop
@@ -39,12 +41,27 @@ VS Code build has no such guard and can use the raw hex.
 ```bash
 git clone https://github.com/<owner>/warmday.git
 cd warmday
-bash hermes/install.sh          # Windows PowerShell: .\hermes\install.ps1
+bash hermes/install.sh                 # light (default); installs both skins
+bash hermes/install.sh warmday-dark    # dark
+# Windows PowerShell: .\hermes\install.ps1 warmday-dark
 ```
 
-The script copies `hermes/warmday.yaml` into `$HERMES_HOME/skins/` and runs
-`hermes config set display.skin warmday`. The gateway repaints every surface
-within about a second.
+The script copies **both** skins into `$HERMES_HOME/skins/` and runs
+`hermes config set display.skin <name>`. The gateway repaints every surface within about
+a second — no restart.
+
+## Light / dark
+
+| | background | text | highlight | icons |
+|---|---|---|---|---|
+| **`warmday`** | `#FAF4E5` cream | `#435155` ink (7.5:1) | `#BF4615` orange | `#3F5548` 墨绿 |
+| **`warmday-dark`** | `#1B1A17` charcoal | `#D5CEBE` warm off-white (11.1:1) | `#EE9900` orange | `#8FBFA0` sage |
+
+Switch any time: `hermes config set display.skin warmday-dark` (or `/skin` in a chat).
+The dark end obeys three rules — no pure black, no pure white, no blue token — and every
+surface keeps a warm bias (R > G > B), so it reads as lamplight rather than lights-off.
+The light skin also carries the dark palette as its `dark_colors`, so a dark terminal
+running the light skin looks identical to the dark skin.
 
 ## Verify
 
@@ -54,6 +71,26 @@ hermes config get display.skin   # warmday
 ```
 
 Revert with `hermes config set display.skin default`.
+
+## Rollback
+
+Every version is a tagged commit, so any past state is one command away:
+
+```bash
+git tag -l          # v0.0.1 bootstrap · v0.0.2 de-blue · v0.0.3 orange restored · v0.0.4 dark
+git show v0.0.3 --stat
+
+git checkout v0.0.3 -- .     # pull an old palette into the working tree
+git revert <sha>             # undo one commit, recorded as a new commit
+git checkout v0.0.3          # read-only look at an old state (git switch main to return)
+```
+
+**One manual step:** the live skins sit outside the repo (`$HERMES_HOME/skins/`), so after
+checking out an older commit re-run the installer:
+
+```bash
+git checkout v0.0.3 -- . && bash hermes/install.sh
+```
 
 ## Editing rule (read this before changing a color)
 

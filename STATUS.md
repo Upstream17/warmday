@@ -7,7 +7,7 @@
 
 ## Current state
 
-> **Phase 1 — palette + Hermes skin shipped. v0.0.2 in progress: role split + de-blue.**
+> **Phase 1 done (v0.0.4): light + dark Hermes skins shipped. Phase 2 (VS Code extension) next.**
 
 - ✅ Palette v0.0.1 derived and documented: `docs/palette.md` (anchors user-given; syntax colors pixel-sampled; chrome values darkened for WCAG AA).
 - ✅ Hermes skin written and **live on this machine**: `hermes/warmday.yaml` (44 tokens) installed to `%LOCALAPPDATA%\hermes\skins\warmday.yaml`, `display.skin = warmday`.
@@ -16,7 +16,8 @@
 - ✅ Project scaffolded under `E:\HuJingwen\Project\Vibecoding\warmday` with the 4-doc schema, `.gitattributes`, `git init`.
 - ✅ Renamed to **暖日 WarmDay** (slug `warmday`) — repo dir, skin file, `display.skin`, docs and install scripts, in one move with git history preserved.
 - ❌ VS Code theme extension: not started (`vscode/` holds only the README skeleton).
-- ❌ Real dark theme: not started. Only a CLI/TUI `dark_colors` twin exists; default assumption is the warm-charcoal option (SPEC §6 #2 A) unless the user says otherwise.
+- ✅ **Dark skin shipped** (`hermes/warmday-dark.yaml`, v0.0.4): warm charcoal `#1B1A17`, text `#D5CEBE` (11.1:1), orange highlight `#EE9900`, sage icons `#8FBFA0`; no pure black, no pure white, no blue token. The same palette is mirrored into `warmday.yaml` as `dark_colors`.
+- ✅ **Git rollback surface**: tags `v0.0.1` bootstrap · `v0.0.2` de-blue · `v0.0.3` orange restored · `v0.0.4` dark; README documents the rollback sequence (the only manual step is re-running `install.sh`, since live skins sit outside the repo).
 
 ## Next step (Phase 2)
 
@@ -31,7 +32,6 @@ Exit criteria: `.vsix` builds, installs in both clients, and editor + terminal +
 
 ## Blocked / waiting on
 
-- **User decision (SPEC.md §6 #1/#2)**: dark-theme form — separate dark Hermes skin vs one artifact carrying both modes; warm charcoal vs deeper neutral. Default assumption: warm charcoal twin.
 - **Later, explicitly gated**: any public upload (GitHub visibility, VS Code Marketplace, Open VSX). Needs the user's own publisher account and a go-ahead.
 
 ## Open risks

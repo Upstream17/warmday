@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# Install the WarmDay skin into the Hermes home and activate it.
+# Install the WarmDay skins into the Hermes home and activate one of them.
 #
-# Repo copy is the source of truth; this script only copies it into place.
-# Re-run after editing hermes/warmday.yaml.
+#   bash hermes/install.sh              # install both, activate the light skin
+#   bash hermes/install.sh warmday-dark # install both, activate the dark skin
+#
+# The repo copy is the source of truth; this script only copies it into place.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SKIN_SRC="$REPO_DIR/hermes/warmday.yaml"
-SKIN_NAME="warmday"
-
-[ -f "$SKIN_SRC" ] || { echo "missing $SKIN_SRC" >&2; exit 1; }
+SKIN_NAME="${1:-warmday}"
+case "$SKIN_NAME" in
+  warmday|warmday-dark) ;;
+  *) echo "usage: install.sh [warmday|warmday-dark]" >&2; exit 2 ;;
+esac
 
 # Resolve the Hermes home: $HERMES_HOME, else the Windows default, else ~/.hermes.
 H="${HERMES_HOME:-}"
@@ -18,14 +21,18 @@ if [ -z "$H" ]; then
 fi
 DEST_DIR="$H/skins"
 mkdir -p "$DEST_DIR"
-cp "$SKIN_SRC" "$DEST_DIR/$SKIN_NAME.yaml"
-echo "installed -> $DEST_DIR/$SKIN_NAME.yaml"
+
+for s in warmday warmday-dark; do
+  [ -f "$REPO_DIR/hermes/$s.yaml" ] || { echo "missing $REPO_DIR/hermes/$s.yaml" >&2; exit 1; }
+  cp "$REPO_DIR/hermes/$s.yaml" "$DEST_DIR/$s.yaml"
+  echo "installed -> $DEST_DIR/$s.yaml"
+done
 
 if command -v hermes >/dev/null 2>&1; then
-  hermes config set "display.skin" "$SKIN_NAME"
+  hermes config set display.skin "$SKIN_NAME"
   echo "--- verify ---"
   hermes config get display.skin
-  hermes skin list | grep -F "$SKIN_NAME" || true
+  hermes skin list | grep -F warmday || true
 else
   echo "hermes CLI not on PATH — set display.skin: $SKIN_NAME in $H/config.yaml manually" >&2
 fi

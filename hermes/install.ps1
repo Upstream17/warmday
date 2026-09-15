@@ -1,14 +1,17 @@
-# Install the WarmDay skin into the Hermes home and activate it.
+# Install the WarmDay skins into the Hermes home and activate one of them.
 #
-# Repo copy is the source of truth; this script only copies it into place.
-# Re-run after editing hermes\warmday.yaml.
+#   .\hermes\install.ps1                  # install both, activate the light skin
+#   .\hermes\install.ps1 warmday-dark     # install both, activate the dark skin
+#
+# The repo copy is the source of truth; this script only copies it into place.
+param([string]$SkinName = 'warmday')
 $ErrorActionPreference = 'Stop'
 
-$repoDir = Split-Path -Parent $PSScriptRoot
-$skinSrc = Join-Path $repoDir 'hermes\warmday.yaml'
-$skinName = 'warmday'
+if ($SkinName -notin @('warmday', 'warmday-dark')) {
+  throw "usage: install.ps1 [warmday|warmday-dark]"
+}
 
-if (-not (Test-Path $skinSrc)) { throw "missing $skinSrc" }
+$repoDir = Split-Path -Parent $PSScriptRoot
 
 # Resolve the Hermes home: $env:HERMES_HOME, else the Windows default, else ~\.hermes.
 $h = $env:HERMES_HOME
@@ -19,15 +22,19 @@ if (-not $h) {
 
 $destDir = Join-Path $h 'skins'
 New-Item -ItemType Directory -Force -Path $destDir | Out-Null
-$dest = Join-Path $destDir "$skinName.yaml"
-Copy-Item $skinSrc $dest -Force
-Write-Host "installed -> $dest"
+
+foreach ($s in @('warmday', 'warmday-dark')) {
+  $src = Join-Path $repoDir "hermes\$s.yaml"
+  if (-not (Test-Path $src)) { throw "missing $src" }
+  Copy-Item $src (Join-Path $destDir "$s.yaml") -Force
+  Write-Host "installed -> $(Join-Path $destDir "$s.yaml")"
+}
 
 if (Get-Command hermes -ErrorAction SilentlyContinue) {
-  hermes config set display.skin $skinName
+  hermes config set display.skin $SkinName
   Write-Host '--- verify ---'
   hermes config get display.skin
-  hermes skin list | Select-String -SimpleMatch $skinName
+  hermes skin list | Select-String -SimpleMatch 'warmday'
 } else {
-  Write-Warning "hermes CLI not on PATH - set display.skin: $skinName in $(Join-Path $h 'config.yaml') manually"
+  Write-Warning "hermes CLI not on PATH - set display.skin: $SkinName in $(Join-Path $h 'config.yaml') manually"
 }

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.0.4 — dark theme
+
+- **Added `hermes/warmday-dark.yaml`** — "the same lamp, later hour": warm charcoal
+  `#1B1A17` base, `#D5CEBE` text (11.1:1), orange highlight `#EE9900`, sage icons
+  `#8FBFA0`, selections `#4A2A1E`. Neither pure black nor pure white anywhere; every
+  surface warm-biased (R > G > B); no blue token in the file.
+- **`warmday.yaml` now carries the identical dark palette as `dark_colors`**, so a dark
+  terminal running the light skin matches the dark skin exactly.
+- **Installers ship both skins** and activate the one you name:
+  `bash hermes/install.sh [warmday|warmday-dark]`.
+- Retroactive tags `v0.0.1` / `v0.0.2` / `v0.0.3`; README gained a Rollback section.
+
 ### 0.0.3 — orange restored as the main colour + project renamed
 
 - **Reverted the accent to orange** after the user reported the desktop going green.

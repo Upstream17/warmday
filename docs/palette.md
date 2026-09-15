@@ -101,7 +101,7 @@ Fed `background #FAF4E5`, `foreground #435155`, `ui_accent #3F5548`, `ui_border 
 Wall-clock evidence that the desktop consumed a build: `%APPDATA%\Hermes\Local Storage\leveldb\`
 holds `hermes-desktop-theme-v2 = "<skin name>"` plus the resolved palette above.
 
-## 6. Dark twin (CLI/TUI only, current build)
+## 6. Dark — `hermes/warmday-dark.yaml` (the canonical dark palette)
 
 Hermes picks `dark_colors` when it detects a dark terminal. The desktop ignores it — one
 palette goes into both of its slots — so this is **not** the desktop dark theme the user
