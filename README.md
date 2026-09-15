@@ -72,6 +72,33 @@ hermes config get display.skin   # warmday
 
 Revert with `hermes config set display.skin default`.
 
+## Why a skin may not show up in the desktop's Appearance grid
+
+The desktop **does not scan `$HERMES_HOME/skins/`**. Its theme list is: built-in themes +
+themes imported from the VS Code marketplace + **every skin the backend has announced**
+(`gateway.ready` / `skin.changed`, written into the `hermes-desktop-backend-themes-v1`
+localStorage cache and merged by `listAllThemes`). A skin that has never been activated is
+invisible there, even though `hermes skin list` shows it.
+
+So, to get a skin into that grid:
+
+1. Activate it once — `hermes config set display.skin warmday-dark` (or `/skin warmday-dark`).
+   The app registers it (and usually repaints within a second).
+2. If it does not appear, reload the desktop window (Ctrl+R) or reopen the app: on connect
+   it re-announces the active skin, and the cache keeps every name it has ever registered —
+   so both skins stay selectable from then on.
+
+**Two independent switches, and they can drift:**
+
+| What you touch | Effect |
+|---|---|
+| Appearance panel → click a skin card | **Desktop only.** Nothing is written back to `config.yaml`, so the CLI/TUI keep the old skin. |
+| `hermes config set display.skin <name>` / `/skin <name>` | The backend switch. Repaints every surface (CLI, TUI, desktop) and is what the desktop announces. |
+
+Pick the theme in the panel for the app, and use the command when you want the terminal to
+match. `hermes config get display.skin` is the source of truth for the backend side;
+`hermes-desktop-theme-v2` in the app's localStorage is the desktop's own pick.
+
 ## Rollback
 
 Every version is a tagged commit, so any past state is one command away:
