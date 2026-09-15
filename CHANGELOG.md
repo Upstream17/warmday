@@ -7,6 +7,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 0.0.10 — the terminal you actually use is now readable (it was never the skin's fault)
+
+**Report**: "我打开终端选中咱们的skin，发现根本看不清" — body text was unreadable in the
+classic CLI. Measured from the screenshot: ink `#435155` on a `#1B1B1B` terminal = **2.29:1**,
+with **zero** pixels of any dark-block colour on screen.
+
+- **Root cause: the classic CLI has no light/dark selection at all.** `display.interface`
+  defaults to `cli` (config default, and this machine's setting), which launches the
+  `prompt_toolkit` REPL. Python reads the skin's `colors` block and applies only the fixed
+  `_LIGHT_MODE_REMAP` table in `cli.py` — twelve hardcoded hexes, none of ours. The
+  `light_colors` / `dark_colors` pair is resolved **only** by the Ink TUI
+  (`skinIsLight` → `themeForSkin`). v0.0.9's dual-polarity work therefore did nothing for the
+  surface this user was looking at — it was TUI-only by construction, not by accident.
+- **Fix**: `colors` is now authored as the **dark** set (43 keys, still no `background:`),
+  because that is what every polarity-blind surface renders, and Hermes's own CLI assumes a
+  dark terminal (`_LIGHT_MODE_REMAP` only ever darkens bright colours for light terminals).
+  `light_colors` is now the complete 43-key **light** overlay for the TUI. `dark_colors` was
+  dropped — a dark host falls back to `colors`, which is already the dark set.
+- **Result**: the CLI paints `#D6D9DF` on `#1B1B1B` = **5.77:1** (was 2.29:1); the TUI still
+  flips to cream paper on a light terminal and back to the dark base on a dark one (2/2 probes
+  against the app's real `skinIsLight` + `fromSkin`).
+- **Accepted limit**: the classic CLI can only be right for ONE terminal polarity. On a light
+  terminal it will now be unreadable there; `display.interface: tui` is the only way to get
+  genuine adaptation, and that is a user-facing choice, not a palette fix.
+
+### 0.0.9 — one theme called `warmday`, dual-polarity, no leftovers
+
+**The requirement**: one name (`warmday`, no suffix), a desktop card that switches 明亮/暗色
+in-app, a terminal that adapts to its own background, and no side-effect cards anywhere.
+
+- **`warmday-dark.yaml` retired.** Two skins under one family was the entire reason `/skin`
+  listed two WarmDay entries — and the light one never actually went dark, so the second entry
+  was a manual switch, not a mode. Both copies (repo + `$HERMES_HOME/skins/`) are backed up in
+  `%LOCALAPPDATA%\hermes\scratch\warmday-collapse-20260915\`.
+- **The surviving skin is now genuinely dual-polarity**: `colors` = the light base and
+  **deliberately no `background:`**, `dark_colors` = the full 44-key dark overlay. The TUI picks
+  the block by the host terminal's background (`skinIsLight` → `detectLightMode`), so one entry
+  serves a light *and* a dark terminal.
+- **This fixes dead code, not just cosmetics.** With `background: "#FAF4E5"` authored,
+  `skinIsLight()` always answered "light" from the skin's own canvas, so the resolver read
+  `light_colors` (absent) and fell back to `colors` — the entire 43-line `dark_colors` block was
+  unreachable on every surface, and the file's promise ("a dark terminal running the light skin
+  matches the dark skin") was false. The built-in light skins (`daylight`, `warm-lightmode`)
+  author no `background` for exactly this reason.
+- **The desktop plugin is now an installer, not a theme contribution.** It writes a *user theme*
+  named `warmday` (both palettes, 26 `DesktopThemeColors` keys each) into
+  `hermes-desktop-user-themes-v1`, pins the active theme, and reloads once behind a one-shot
+  marker. Reason: `listAllThemes()` resolves a name collision **user theme > backend skin >
+  plugin contribution**. `display.skin = warmday` makes the backend announce a skin that converts
+  into its own single-mode card, and only a user theme of the same name can hide it — which is
+  precisely why v0.0.5 needed the distinct `warmday-dual` slug, and why that slug left two cards.
+  A migration step re-pins installs still pointing at `warmday-dual` / `warmday-dark`, and never
+  overrides a deliberate later pick such as `slate`.
+- **Verified**: the engine loads the skin as one dual-polarity skin (43 light keys /
+  `background` absent / 44 dark keys); `hermes skin list` shows a single `warmday`; three vitest
+  probes against the app's real `skinIsLight` + `fromSkin` with the installed skin show the
+  palette genuinely flipping between a dark and a light host; 20 installer checks pass
+  (idempotent, no reload loop, key parity, every colour a 6-digit hex, no theme card registered).
+  The desktop card itself needs one app restart to be observed.
+
 ### 0.0.7 — fix: the dark slot took the whole desktop window down
 
 - **Fixed a renderer crash caused by v0.0.6's dark palette.** The v0.0.6 rewrite wrote the

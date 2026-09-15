@@ -7,54 +7,99 @@
 
 ## Current state
 
-> **Phase 1 done (v0.0.4): light + dark Hermes skins shipped. Phase 2 (VS Code extension) next.**
+> **v0.0.10: ONE theme named `warmday` (no suffix), readable on each surface it actually serves. Phase 2 (VS Code extension) next.**
 
-- ✅ Palette v0.0.1 derived and documented: `docs/palette.md` (anchors user-given; syntax colors pixel-sampled; chrome values darkened for WCAG AA).
-- ✅ Hermes skin written and **live on this machine**: `hermes/warmday.yaml` (44 tokens) installed to `%LOCALAPPDATA%\hermes\skins\warmday.yaml`, `display.skin = warmday`.
-- ✅ v0.0.2 de-blued every token. v0.0.3 **reverted the accent to orange** after the user saw the desktop go green (plugins follow `--ui-accent`; the clock ring measured `#3F5548` in their screenshot). 墨绿 is now an **icon-only** colour: `ui_tool` + `syntax_keyword`.
-- ✅ Live-app evidence from the user's own screenshot: chat `#F8F1E3`, sidebar `#F2EDDE`, clock ring exactly `#BF4615` — the skin is visibly rendering on their screen.
-- ✅ Project scaffolded under `E:\HuJingwen\Project\Vibecoding\warmday` with the 4-doc schema, `.gitattributes`, `git init`.
-- ✅ Renamed to **暖日 WarmDay** (slug `warmday`) — repo dir, skin file, `display.skin`, docs and install scripts, in one move with git history preserved.
-- ❌ VS Code theme extension: not started (`vscode/` holds only the README skeleton).
-- ✅ **Desktop dual-mode theme shipped** as a plugin contribution (`desktop-plugin/warmday-theme/plugin.js`, contributed through the `themes` registry area) — ONE Appearance card carrying both palettes, so the in-app 明亮/暗色 switch works. Verified by loading the module in Node and running `register()` against a stub ctx (19 required keys present in both slots, slots distinct).
-- ✅ **Dark theme v2 shipped** (v0.0.6): the v1 warm-charcoal base read as 暗黄 "腐败" to the user, so the base went **cool** (`#15171C`) and the warmth moved into an **orange-red** accent (`#F0603A`); text is neutral cool off-white (`#D6D9DF`, 12.7:1); **no green anywhere** — success/icon/keyword slots are limited cool blues (`#5CA9D6` / `#7FB0FF`). Same palette in `hermes/warmday-dark.yaml`, `warmday.yaml`'s `dark_colors`, and the plugin's dark slot.
-- ✅ **Git rollback surface**: tags `v0.0.1` bootstrap · `v0.0.2` de-blue · `v0.0.3` orange restored · `v0.0.4` dark; README documents the rollback sequence (the only manual step is re-running `install.sh`, since live skins sit outside the repo).
+### The shape (user requirement: "统一叫 warmday，不要后缀，保留双极性")
 
-- ✅ **v0.0.6 dark v2**: warm-charcoal + cream read as 暗黄 “腐败” to the user, so the warmth moved out of the base into the accents — cool near-black `#15171C`, off-white `#D6D9DF`, orange-red `#F0603A`, no green.
-- ⚠️ **Incident (fixed in v0.0.7): the desktop window died on dark mode.** v0.0.6's rewrite pasted the YAML skin's token names (`ui_text` / `ui_accent` / `banner_*`) into the plugin's `darkColors` slot instead of the 26 `DesktopThemeColors` keys. Dark mode returns `darkColors` wholesale, so `applyTheme()` fed `undefined` into `parseColor().trim()` → root error boundary, *“Something broke in the interface”*, on every boot. Fixed by re-authoring the dark slot in the correct vocabulary, plus a regression harness that replays `applyTheme()`'s reads through the real color math (broken slot throws the same TypeError; fixed slots pass).
-- ✅ **The two vocabularies are not interchangeable** — desktop `DesktopThemeColors` (`foreground`/`primary`/`card`/`ring`/`midground`/`userBubble`…) vs skin YAML's 43 tokens. Any future dark-slot edit must keep 26 keys and stay key-parity with the light slot.
+```
+hermes/warmday.yaml                    ← colors (DARK base) + light_colors (LIGHT overlay)
+desktop-plugin/warmday-theme/          ← ONE installer (the desktop card, both modes)
+```
+
+**Two Hermes surfaces, and they behave differently — this is the thing that cost a day:**
+
+| | classic CLI (`prompt_toolkit`) | TUI (Ink) |
+|---|---|---|
+| which palette | **only `colors`**, always | `light_colors` on a light terminal, `colors` otherwise |
+| adapts to the terminal? | **no mechanism at all** (`display.interface: cli` is the config default) | yes, via `skinIsLight` → host polarity |
+| fills (status bar, menu) | painted raw from `colors` | flipped to match the host polarity |
+
+- ✅ **`colors` is authored DARK.** It is the polarity-blind surface's palette, and the
+  classic CLI is what this machine actually runs (`display.interface: cli`). Before this,
+  `colors` was the light set and the CLI painted `#435155` ink on a `#1B1B1B` terminal =
+  **2.29:1** — the "根本看不清" report. Now: `#D6D9DF` on `#1B1B1B` = **5.77:1**.
+- ✅ **`light_colors` is the complete 43-key light overlay**, so the TUI still adapts:
+  light terminal → cream paper, dark → the dark base. `dark_colors` is gone: a dark host
+  falls back to `colors`, which is already the dark set.
+- ✅ **Still no `background:` anywhere.** `skinIsLight()` reads the skin's *own* authored
+  background first, so authoring one pins the polarity and makes the other block
+  unreachable dead code (that was v0.0.9's bug). Omitting it also preserves terminal
+  transparency (this machine's profile is `#000000` + `useAcrylic: true, opacity: 70`).
+- ✅ **Desktop** — the plugin is an **installer**, not a contribution: it writes a *user
+  theme* named `warmday` (26 `DesktopThemeColors` keys + the dark twin) and pins the active
+  theme. Only a user theme can hide the single-mode card the backend skin occupies —
+  `listAllThemes()` precedence is user > backend skin > plugin contribution.
+- ❌ `warmday-dark.yaml` is retired (backed up under
+  `%LOCALAPPDATA%\hermes\scratch\warmday-collapse-20260915\`).
+
+### Verification status
+
+| Claim | Evidence |
+|---|---|
+| Engine loads the skin as 43 dark `colors` + 43 light `light_colors`, no `background` | `skin_engine.load_skin('warmday')` |
+| The classic CLI is now readable | `colors.ui_text #D6D9DF` on the measured terminal `#1B1B1B` → 5.77:1 (was 2.29:1). Status-bar fill `#1B1E23` (1.07:1 vs the terminal — a deliberately quiet strip), accent `#F0603A` 3.44:1 |
+| `/skin` shows exactly one WarmDay entry | `hermes skin list` → `* warmday user`; `display.skin = warmday` |
+| The TUI still adapts after the re-author | 2/2 vitest probes against the app's real `skinIsLight`/`fromSkin`: light env → `#435155` ink + `#BF4615` accent; dark env → `#D6D9DF` + `#F0603A`; both render clean |
+| Installer behaviour | 20/20 checks in `scratch/warmday-collapse-20260915/plugin-installer-harness.mjs` |
+| Desktop card after the change | **NOT YET OBSERVED** — the installer fires on the next desktop app start |
 
 ## Next step (Phase 2)
 
-1. Build the VS Code theme extension in `vscode/` per `SPEC.md` §3 and §6: a `package.json`
-   with `contributes.themes` plus `themes/*.json` (workbench `colors` + `tokenColors`).
-   There the role split is explicit: `button.background` = 墨绿, find/match/selection
-   decorations = 橙.
-3. `npx @vscode/vsce package` and install the `.vsix` locally (VS Code + Antigravity)
-   before anything public happens.
-
-Exit criteria: `.vsix` builds, installs in both clients, and editor + terminal + syntax tokens read correctly.
+1. Build the VS Code theme extension in `vscode/` per `SPEC.md` §3/§6: `package.json` with
+   `contributes.themes` + `themes/*.json` (workbench `colors` + `tokenColors` + `terminal.ansi*`).
+   Both polarities in ONE extension (`uiTheme: vs` / `vs-dark`) — VS Code knows which variant
+   is active, so the whole CLI-vs-TUI polarity mess does not exist there.
+2. `npx @vscode/vsce package`, install the `.vsix` in VS Code + Antigravity, check editor +
+   integrated terminal + `.py`/`.ts` tokens.
+3. Doc sweep: `SPEC.md` §1/§3/§6, `README.md`, `docs/palette.md` §5/§7 and `vscode/README.md`
+   still describe the two-skin (`warmday` + `warmday-dark`) setup.
 
 ## Blocked / waiting on
 
 - **Later, explicitly gated**: any public upload (GitHub visibility, VS Code Marketplace, Open VSX). Needs the user's own publisher account and a go-ahead.
 
+### Publishing recon (verified 2026-09-15, docs + live registry queries)
+
+- **One registry is not "everyone".** The MS Marketplace serves VS Code / vscode.dev / Codespaces; Cursor, Windsurf, VSCodium and Antigravity pull from **Open VSX** (Eclipse Foundation). Publish to **both**; Open VSX wants the same namespace + extension name.
+- **PAT deadline**: Azure DevOps **global PATs retire 2026-12-01**; after that, Entra ID (`vsce publish --azure-credential`). A PAT still works today.
+- **PAT gotchas**: Organization = *All accessible organizations*; scopes must include **Marketplace → Manage**.
+- **`vsce` rules**: icon must be a **PNG** (SVG rejected); README/CHANGELOG image URLs must be `https`; `keywords` capped at 30.
+- **Name check** (live Marketplace gallery API query): `warmday` → **0 extensions**. Free.
+- **Publisher ID is permanent** (it becomes `<publisher>.warmday`; renaming breaks updates for existing installs).
+- Theme extensions are JSON only — first-publish review is automated, usually hours.
+
 ## Open risks
 
 | Risk | If it materializes | Mitigation |
 |---|---|---|
-| Provenance wording: the palette came from a screenshot of Google's Antigravity app | A public listing could read as Google-endorsed | Our own name (暖日 WarmDay); "Antigravity" appears only in the provenance note and the LICENSE disclaimer |
-| Drift between repo copy and installed skin | A color edited via `hermes skin set` silently diverges from git | Documented rule: edit the repo file, re-run `hermes/install.sh` |
-| VS Code dark theme cannot be produced from one Hermes skin | Desktop ignores `dark_colors` (one palette in both slots) | Decide SPEC §6 #1 before writing the extension manifest |
-| `hermes update` does not touch `$HERMES_HOME/skins/` but *does* rewrite the app source | Any desktop source patch (e.g. backdrop image) is lost | This project stays outside the app source tree on purpose |
+| Provenance wording: the palette came from a screenshot of Google's Antigravity app | A public listing could read as Google-endorsed | Our own name (暖日 WarmDay); "Antigravity" appears only in provenance notes and the LICENSE disclaimer |
+| Drift between repo copy and installed skin | A colour edited via `hermes skin set` silently diverges from git | Documented rule: edit the repo file, re-run `hermes/install.sh` |
+| The desktop card lives in `localStorage`, not on disk | A wiped profile loses it, and the desktop falls back to a single-mode skin card | The installer plugin re-creates it on every app start (idempotent) |
+| `vscodeThemeSlug()` prefixes `vsc-` | A theme installed from the Marketplace *inside the desktop* lands as `vsc-warmday` and would NOT shadow the backend skin card (two cards again) | The desktop card comes from the installer; the published extension targets VS Code-family clients, not the Hermes desktop |
+| The classic CLI cannot adapt to a light terminal | Light text on a light terminal there | Accepted structural limit of that surface; `display.interface: tui` is the way to get real adaptation |
 
 ## Lesson notes for future sessions
 
-- Repo = source of truth. `$HERMES_HOME/skins/warmday.yaml` = install target.
-- The desktop enforces `ACCENT_MIN_CONTRAST = 4.5` in `apps/desktop/src/themes/skin.ts`;
-  any accent below it is snapped toward black in 20% steps — check a new accent against
-  the derived sidebar `#F8F2E3` before committing it.
-- Trigger words: 主题 / 皮肤 / skin / theme / warmday / 淡黄色 / 墨绿 / 暗色主题.
+- **Establish the surface before theming anything.** `display.interface: cli` (the config
+  default) = classic `prompt_toolkit` REPL, which reads `colors` only and adapts through a
+  fixed 12-hex remap table in `cli.py`. `tui` = Ink, which resolves the light/dark pair.
+  `ps -W | grep -E "node|tsx"` — no Node process means no TUI.
+- **Never author `background:` in a skin that should adapt** — it pins the polarity
+  (`skinIsLight`) and silently makes the other block dead code.
+- Repo = source of truth; `$HERMES_HOME/skins/warmday.yaml` = install target.
+- The desktop enforces `ACCENT_MIN_CONTRAST = 4.5` in `apps/desktop/src/themes/skin.ts`.
+- **Two vocabularies, never mix**: `DesktopThemeColors` (`foreground`/`primary`/`card`/`ring`/`userBubble`…) for desktop palettes vs the YAML skin's 43 tokens (`ui_text`/`ui_accent`/`banner_*`…). Pasting skin tokens into a desktop slot crashed the window in v0.0.7.
+- Trigger words: 主题 / 皮肤 / skin / theme / warmday / 淡黄色 / 墨绿 / 暗色主题 / 双极性 / 看不清.
 - Memory anchor: search mem0 for "暖日 WarmDay 主题 淡黄 橙 墨绿".
 
 ---
@@ -63,5 +108,7 @@ Exit criteria: `.vsix` builds, installs in both clients, and editor + terminal +
 
 | Date | Phase | Done | Notes |
 |---|---|---|---|
-| 2026-09-15 | 1 | Palette sampled, Hermes skin authored + activated + verified | file management set up under `Vibecoding\warmday` |
-| _next_ | 2 | _pending_ | vscode/ extension scaffold + dark mode decision |
+| 2026-09-15 | 1 | Palette sampled, skin authored + activated + verified | tags `v0.0.1`…`v0.0.8` |
+| 2026-09-15 | 1.5 | Collapsed to ONE `warmday`; `warmday-dark.yaml` retired; plugin became a user-theme installer | engine load + 3 vitest probes + 20 harness checks |
+| 2026-09-15 | 1.6 | **CLI readability fixed**: `colors` re-authored dark, complete `light_colors` added, `dark_colors` dropped; root cause = classic CLI never reads the polarity pair | measured 2.29:1 → 5.77:1; 2/2 TUI probes still pass; app tree left clean |
+| _next_ | 2 | _pending_ | `vscode/` extension + doc sweep |
