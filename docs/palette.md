@@ -17,7 +17,7 @@ without being labelled.
 | Background | `#FAF4E5` | user | — |
 | Foreground | `#435155` | user | 7.51:1 |
 | Highlight (橙) | `#BF4615` | user `#CB4B16`, adjusted to 94% | 4.66:1 |
-| Structure (墨绿) | `#3F5548` | sampled `#4D5A5D` / `#5F6B6C`, de-blued | 7.35:1 |
+| Icon (墨绿) | `#3F5548` | sampled `#4D5A5D` / `#5F6B6C`, de-blued | 7.35:1 |
 
 **Why the orange moved 6%.** `skinToDesktopTheme` ends with
 `ensureContrast(accentSeed, sidebar, 4.5)`. With the orange as the accent seed, the raw
@@ -31,27 +31,28 @@ is the 墨绿 they meant. The button's fill samples as `#4D5A5D` (tooltip) / `#5
 "少用蓝色调", it was de-blued into a true 墨绿 `#3F5548` (7.35:1 on cream, 7.22:1 on the
 sidebar, so it also clears the desktop's accent guard untouched).
 
-## 2. Role split (user's instruction: 橙色 highlight, 墨绿色按键)
+## 2. Role split (final: orange is the main colour, 墨绿 is icon-only)
 
-墨绿 drives **structure**; 橙 drives **highlight**.
+v0.0.2 briefly made 墨绿 the accent. The user saw the consequence immediately — desktop
+plugins follow `--ui-accent`, so the 24-hour clock ring in their own plugin measured
+exactly `#3F5548` — and asked for the orange "醒目" design back. Reverted in v0.0.3.
+**墨绿 is now an icon colour only, and it does not reach the desktop at all** (the desktop
+converter has no separate icon slot; `ui_accent` alone feeds buttons, rings, pills and the
+user bubble).
 
 | Role | Token | Hex |
 |---|---|---|
-| Buttons / focus rings / active pills / headings (desktop `primary`, `midground`, `composerRing`) | `ui_accent`, `banner_accent` | 墨绿 `#3F5548` |
-| Small structural labels | `ui_primary` | `#33463B` |
-| Tool markers | `ui_tool` | 橙 `#BF4615` |
-| Input rule, response border | `input_rule`, `response_border` | 橙 `#BF4615` |
+| Buttons / focus rings / active pills / headings (desktop `primary`, `midground`, `composerRing`) | `ui_accent`, `banner_accent` | **橙 `#BF4615`** |
+| Small structural labels | `ui_primary` | `#A63C10` |
+| Tool markers / input rule / response border (the "icon" slots) | `ui_tool`, `input_rule`, `response_border` | `ui_tool` = **墨绿 `#3F5548`**, the other two stay 橙 `#BF4615` |
 | Selections, current completion row | `selection_bg`, `completion_menu_current_bg` | 橙 tint `#F3DFCC` |
 | Status emphasis / trouble | `status_bar_strong`, `status_bar_bad` | `#A63C10` / `#BF4615` |
 | Code keyword | `syntax_keyword` | 墨绿 `#3F5548` |
 
-⚠️ **Desktop coupling**: `skinToDesktopTheme` reads only `ui_accent` for the accent, and
-that single value feeds buttons **and** focus rings **and** active pills **and** the user
-bubble tint. So in the desktop app the green wins and the orange does not appear. The
-orange is fully alive in the CLI/TUI (separate tokens) and will be explicit in the VS Code
-build (`button.background` green, find/selection decorations orange). A desktop that shows
-**both** would need a hand-written localStorage user theme (per-token control) instead of
-the skin pipeline.
+**Lesson (worth keeping):** `ui_accent` is a load-bearing token — it is the *only* colour
+the desktop derives buttons, focus rings, active pills **and** the user bubble from, and
+every desktop plugin that styles itself off `--ui-accent` inherits it too. Changing it
+changes the whole app's identity, not just one element. Change it once, look, then decide.
 
 ## 3. Syntax colors
 
@@ -89,11 +90,11 @@ Fed `background #FAF4E5`, `foreground #435155`, `ui_accent #3F5548`, `ui_border 
 | `sidebarBackground` | `#F8F2E3` | mix 1.2% |
 | `border` | `#E7E2D4` | from `ui_border` |
 | `input` | `#FFFBF2` | from `completion_menu_bg` |
-| `primary` | `#3F5548` / ink `#FFFFFF` | 墨绿 passes the 4.5:1 guard untouched (7.22:1) |
-| `midground`, `composerRing` | `#3F5548` | active pills, scrollbars, composer ring |
-| `secondary` | `#E0DECF` | mix 86% toward bg |
-| `accent` (hover fills) | `#E4E1D2` | mix 88% toward bg |
-| `userBubble` | `#E4E1D2` | mix 12% toward accent — **sage, not orange**, because the bubble follows `ui_accent` |
+| `primary` | `#BF4615` / ink `#FFFFFF` | 4.58:1 on the derived sidebar — passes the guard untouched |
+| `midground`, `composerRing` | `#BF4615` | active pills, scrollbars, composer ring |
+| `secondary` | `#F2DCC8` | mix 86% toward bg |
+| `accent` (hover fills) | `#F3DFCC` | mix 88% toward bg |
+| `userBubble` | `#F3DFCC` | mix 12% toward accent — warm orange tint again |
 | `mutedForeground` | `#68736A` | from `banner_dim` |
 | `destructive` | `#C0304F` | from `ui_error` |
 
@@ -110,8 +111,8 @@ asked for (see `SPEC.md` §6).
 |---|---|---|
 | background | `#1B1A17` | — |
 | text | `#D8D2C6` | 11.56:1 |
-| structure / 墨绿 | `#8FBFA0` | 8.39:1 |
-| highlight / 橙 | `#EE9900` | 7.62:1 |
+| icon / 墨绿 (tool marker, keyword) | `#8FBFA0` | 8.39:1 |
+| accent / highlight 橙 | `#EE9900` | 7.62:1 |
 | muted | `#93A096` | 6.39:1 |
 | green / ok | `#A5C24F` | 8.64:1 |
 | red / error | `#DD4A68` | 4.35:1 |
@@ -125,8 +126,9 @@ asked for (see `SPEC.md` §6).
 | `sidebarBackground` (`#F8F2E3`) | `sideBar.background` |
 | `ui_text` / `banner_text` | `editor.foreground`, `foreground` |
 | `banner_dim` (`#68736A`) | `descriptionForeground`, `editorLineNumber.foreground` |
-| **`ui_accent` 墨绿** | `button.background`, `button.hoverBackground`, `focusBorder`, `activityBarBadge.background`, `list.activeSelectionBackground` |
-| **`ui_tool` / highlight 橙** | `editor.findMatchBackground`, `editor.selectionHighlightBackground`, `list.highlightForeground`, `editorLink.activeForeground` |
+| **`ui_accent` 橙** | `button.background`, `button.hoverBackground`, `focusBorder`, `activityBarBadge.background`, `list.activeSelectionBackground` |
+| **墨绿 `#3F5548` (icon only)** | symbol icons (`symbolIcon.*Foreground`), activity-bar icon (`activityBar.foreground`), `gitDecoration.addedResourceForeground`, `terminal.ansiGreen` — VS Code is where an icon-only green actually works |
+| **橙 (highlight)** | `editor.findMatchBackground`, `editor.selectionHighlightBackground`, `list.highlightForeground`, `editorLink.activeForeground` |
 | `ui_border` / `banner_border` | `panel.border`, `editorGroup.border`, `input.border` |
 | `selection_bg` (`#F3DFCC`) | `editor.selectionBackground`, `list.hoverBackground` |
 | `completion_menu_bg` | `editorWidget.background`, `input.background` |
