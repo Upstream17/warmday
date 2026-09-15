@@ -1,6 +1,6 @@
-# SPEC — Antigravity Theme
+# SPEC — WarmDay
 
-> Technical specification for the Antigravity Theme project.
+> Technical specification for the WarmDay project.
 >
 > **Audience**: a fresh agent session that has never seen this project. Read
 > `STATUS.md` first for context and current state, then this file for the contract.
@@ -26,13 +26,13 @@
 ```
 docs/palette.md                     ← provenance: sampled hexes + AA adjustments
         │
-        ├── hermes/antigravity.yaml   ← 44 skin tokens (single source)
+        ├── hermes/warmday.yaml   ← 44 skin tokens (single source)
         │        │
         │        └─ install.sh / install.ps1
         │                │  copy
         │                ▼
-        │        $HERMES_HOME/skins/antigravity.yaml
-        │                │  config.yaml: display.skin = antigravity
+        │        $HERMES_HOME/skins/warmday.yaml
+        │                │  config.yaml: display.skin = warmday
         │                ▼
         │        gateway (skin watcher) ──JSON-RPC──┬── CLI   (prompt_toolkit / Rich)
         │                                           ├── TUI   (Ink, fromSkin)
@@ -41,7 +41,7 @@ docs/palette.md                     ← provenance: sampled hexes + AA adjustmen
         └── vscode/package.json + themes/*.json   ← NOT YET BUILT (see STATUS.md)
                  │  vsce package
                  ▼
-             antigravity-theme-<version>.vsix
+             warmday-<version>.vsix
                  │  install
                  ▼
              VS Code / Antigravity / Cursor / VSCodium / Windsurf
@@ -59,7 +59,7 @@ than converting between them.
 ### 2.1 Source of truth (this repo)
 
 ```
-antigravity-theme/
+warmday/
 ├── README.md                     # public 1-pager
 ├── SPEC.md                       # this file
 ├── STATUS.md                     # live handover baton
@@ -67,7 +67,7 @@ antigravity-theme/
 ├── LICENSE                       # MIT
 ├── docs/palette.md               # every color + provenance + AA notes + VS Code mapping
 ├── hermes/
-│   ├── antigravity.yaml          # the Hermes skin (44 tokens, light + dark twin)
+│   ├── warmday.yaml          # the Hermes skin (44 tokens, light + dark twin)
 │   ├── install.sh                # copy to $HERMES_HOME/skins/ + activate
 │   └── install.ps1               # PowerShell equivalent
 └── vscode/
@@ -79,8 +79,8 @@ antigravity-theme/
 
 | Artifact | Target | Activated by |
 |---|---|---|
-| Hermes skin | `$HERMES_HOME/skins/antigravity.yaml` (Windows: `%LOCALAPPDATA%\hermes\skins\`) | `hermes config set display.skin antigravity` |
-| VS Code theme | `<extensions-dir>/<publisher>.antigravity-theme-<version>/` via `.vsix` | Extensions panel → pick the theme |
+| Hermes skin | `$HERMES_HOME/skins/warmday.yaml` (Windows: `%LOCALAPPDATA%\hermes\skins\`) | `hermes config set display.skin warmday` |
+| VS Code theme | `<extensions-dir>/<publisher>.warmday-<version>/` via `.vsix` | Extensions panel → pick the theme |
 
 ---
 
@@ -117,12 +117,12 @@ antigravity-theme/
 ## §4. Verification checklist
 
 Hermes skin:
-1. `python -c "from hermes_cli import skin_engine as s; print(len(s.load_skin('antigravity').colors))"` → 44
-2. `hermes skin list` shows `* antigravity  user`
-3. `hermes config get display.skin` → `antigravity`
+1. `python -c "from hermes_cli import skin_engine as s; print(len(s.load_skin('warmday').colors))"` → 44
+2. `hermes skin list` shows `* warmday  user`
+3. `hermes config get display.skin` → `warmday`
 4. Desktop actually received it: the Electron localStorage leveldb
    (`%APPDATA%\Hermes\Local Storage\leveldb\`) contains key
-   `hermes-desktop-theme-v2 = "antigravity"` plus the resolved palette
+   `hermes-desktop-theme-v2 = "warmday"` plus the resolved palette
    (`background #faf4e5`, `primary #bf4615`).
 
 VS Code theme (once built):
@@ -148,6 +148,6 @@ VS Code theme (once built):
 
 | # | Decision | Options |
 |---|---|---|
-| 1 | Where does the **dark** palette actually live? | (a) second Hermes skin `antigravity-dark.yaml` + a dark `variant` in the VS Code theme; (b) one VS Code extension with light+dark themes (VS Code-native) and two Hermes skins |
+| 1 | Where does the **dark** palette actually live? | (a) second Hermes skin `warmday-dark.yaml` + a dark `variant` in the VS Code theme; (b) one VS Code extension with light+dark themes (VS Code-native) and two Hermes skins |
 | 2 | Dark palette character | warm charcoal twin (`#1B1A17`, already drafted for CLI) vs a deeper neutral dark |
-| 3 | Public naming | keep "Antigravity" (Google's product name — trademark risk on a public registry) vs a neutral display name with an "inspired by" note |
+| 3 | ~~Public naming~~ **RESOLVED 2026-09-15** | Project named **暖日 WarmDay** (`warmday`). The palette derives from a screenshot of Google's app; that is stated in the provenance note, and the project carries its own name. |

@@ -1,8 +1,8 @@
 # Warm-paper palette — 墨绿 structure + burnt-orange highlight on cream.
 #
-# RENAME PENDING: this file is still named `antigravity` pending the user's name
-# choice (Antigravity is Google's product name; this is an independent palette).
-# Colors are name-independent — only `name:` and the filename change on rename.
+# Project: 暖日 WarmDay (slug `warmday`). Named for the palette, not for any
+# product — the three anchor colours were sampled from the user's own screenshot
+# of a Google Antigravity window, and that is the only connection.
 #
 # Anchor colors:
 #   Background #FAF4E5 · Foreground #435155     (user, Antigravity Appearance panel)
@@ -10,14 +10,16 @@
 #   Structure  #3F5548  = the dark button the user pointed at in the app
 #                         (sampled #4D5A5D / #5F6B6C, de-blued into real 墨绿)
 #
-# ── Role split (user's stated preference: 橙色 highlight, 墨绿色按键) ──────────
-#   墨绿 drives STRUCTURE: ui_accent → desktop primary/secondary buttons, focus
-#     rings, active pills, headings; syntax_keyword.
-#   橙 drives HIGHLIGHT: tool markers, input rule, response border, selections,
-#     completion-menu current row, status emphasis.
-#   The desktop's accent guard (ACCENT_MIN_CONTRAST = 4.5, apps/desktop/src/
-#   themes/skin.ts) only inspects `ui_accent`; 墨绿 scores 7.22:1 on the derived
-#   sidebar, so it passes through untouched.
+# ── Role split (v0.0.3, after user correction) ──────────────────────────────
+#   橙 is the MAIN colour — buttons, focus rings, active pills, headings, tool
+#     markers, input rule, response border, selections. The user likes the orange
+#     being 醒目, so nothing structural moved off it.
+#   墨绿 is an ICON colour only: the CLI/TUI tool-call marker (`ui_tool`) and the
+#     code keyword slot. It is NOT the accent — in v0.0.2 it was, and the desktop
+#     + the desktop plugins (which follow --ui-accent) all went green. Reverted.
+#   Desktop note: `ui_accent` alone feeds buttons, rings, active pills AND the user
+#     bubble, so the desktop has no separate icon slot — 墨绿 simply does not appear
+#     in the desktop app. That is expected, not a bug.
 #
 # ── De-blueing log ("少用蓝色调") ────────────────────────────────────────────
 #   syntax_keyword      #0077AA → #3F5548   (was the last real blue in the theme)
@@ -31,16 +33,16 @@
 #   syntax_string #669900 · syntax_number #EE9900 · border #E7E2D4
 #   Chrome/status text was darkened where the sampled value failed AA on cream.
 
-name: antigravity
-description: Warm paper — 墨绿 structure, burnt-orange highlight
+name: warmday
+description: Warm day — cream paper, burnt-orange highlight, 墨绿 icons
 
 colors:
   # Base surface.
   background: "#FAF4E5"
   # Structure — 墨绿: buttons, focus rings, active pills, headings.
-  ui_accent: "#3F5548"
-  ui_primary: "#33463B"
-  banner_accent: "#3F5548"
+  ui_accent: "#BF4615"
+  ui_primary: "#A63C10"
+  banner_accent: "#BF4615"
   banner_title: "#2F3B3C"
   # Text.
   ui_text: "#435155"
@@ -55,7 +57,7 @@ colors:
   ui_error: "#C0304F"
   ui_label: "#2F3B3C"
   # Element-specific.
-  ui_tool: "#BF4615"
+  ui_tool: "#3F5548"
   ui_thinking: "#68736A"
   diff_added: "#578000"
   diff_removed: "#C0304F"
@@ -91,9 +93,9 @@ colors:
 # orange highlight). The desktop ignores this — it always paints `colors`.
 dark_colors:
   background: "#1B1A17"
-  ui_accent: "#8FBFA0"
-  ui_primary: "#8FBFA0"
-  banner_accent: "#8FBFA0"
+  ui_accent: "#EE9900"
+  ui_primary: "#EE9900"
+  banner_accent: "#EE9900"
   banner_title: "#EDE6D6"
   ui_text: "#D8D2C6"
   banner_text: "#D8D2C6"
@@ -104,7 +106,7 @@ dark_colors:
   ui_warn: "#EE9900"
   ui_error: "#DD4A68"
   ui_label: "#EDE6D6"
-  ui_tool: "#EE9900"
+  ui_tool: "#8FBFA0"
   ui_thinking: "#93A096"
   diff_added: "#A5C24F"
   diff_removed: "#DD4A68"

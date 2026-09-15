@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Install the Antigravity skin into the Hermes home and activate it.
+# Install the WarmDay skin into the Hermes home and activate it.
 #
 # Repo copy is the source of truth; this script only copies it into place.
-# Re-run after editing hermes/antigravity.yaml.
+# Re-run after editing hermes/warmday.yaml.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SKIN_SRC="$REPO_DIR/hermes/antigravity.yaml"
-SKIN_NAME="antigravity"
+SKIN_SRC="$REPO_DIR/hermes/warmday.yaml"
+SKIN_NAME="warmday"
 
 [ -f "$SKIN_SRC" ] || { echo "missing $SKIN_SRC" >&2; exit 1; }
 

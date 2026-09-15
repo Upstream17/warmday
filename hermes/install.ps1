@@ -1,12 +1,12 @@
-# Install the Antigravity skin into the Hermes home and activate it.
+# Install the WarmDay skin into the Hermes home and activate it.
 #
 # Repo copy is the source of truth; this script only copies it into place.
-# Re-run after editing hermes\antigravity.yaml.
+# Re-run after editing hermes\warmday.yaml.
 $ErrorActionPreference = 'Stop'
 
 $repoDir = Split-Path -Parent $PSScriptRoot
-$skinSrc = Join-Path $repoDir 'hermes\antigravity.yaml'
-$skinName = 'antigravity'
+$skinSrc = Join-Path $repoDir 'hermes\warmday.yaml'
+$skinName = 'warmday'
 
 if (-not (Test-Path $skinSrc)) { throw "missing $skinSrc" }
 

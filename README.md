@@ -1,4 +1,4 @@
-# Antigravity Theme
+# WarmDay
 
 > One warm-paper palette, three surfaces: a Hermes skin (CLI + TUI + desktop) and a
 > VS Code theme extension (VS Code, Antigravity, Cursor, VSCodium, Windsurf).
@@ -10,7 +10,7 @@
 
 ## What you get
 
-- **Hermes skin** — `hermes/antigravity.yaml`, 44 tokens, one file that repaints the
+- **Hermes skin** — `hermes/warmday.yaml`, 44 tokens, one file that repaints the
   CLI, the TUI and the desktop app at once (the Hermes skin engine pushes a single
   palette to every surface).
 - **VS Code theme extension** — `vscode/` (light + dark), installable as a `.vsix`
@@ -37,29 +37,29 @@ VS Code build has no such guard and can use the raw hex.
 ## Install — Hermes skin
 
 ```bash
-git clone https://github.com/<owner>/antigravity-theme.git
-cd antigravity-theme
+git clone https://github.com/<owner>/warmday.git
+cd warmday
 bash hermes/install.sh          # Windows PowerShell: .\hermes\install.ps1
 ```
 
-The script copies `hermes/antigravity.yaml` into `$HERMES_HOME/skins/` and runs
-`hermes config set display.skin antigravity`. The gateway repaints every surface
+The script copies `hermes/warmday.yaml` into `$HERMES_HOME/skins/` and runs
+`hermes config set display.skin warmday`. The gateway repaints every surface
 within about a second.
 
 ## Verify
 
 ```bash
-hermes skin list                 # * antigravity  user  Antigravity — warm paper, slate ink, burnt orange
-hermes config get display.skin   # antigravity
+hermes skin list                 # * warmday  user  Warm day — cream paper, burnt-orange highlight, 墨绿 icons
+hermes config get display.skin   # warmday
 ```
 
 Revert with `hermes config set display.skin default`.
 
 ## Editing rule (read this before changing a color)
 
-The repo copy is the source of truth; `$HERMES_HOME/skins/antigravity.yaml` is an
+The repo copy is the source of truth; `$HERMES_HOME/skins/warmday.yaml` is an
 install target. `hermes skin set <key> <hex>` edits the **installed** file, so it will
-drift from the repo. Change the color in `hermes/antigravity.yaml`, then re-run the
+drift from the repo. Change the color in `hermes/warmday.yaml`, then re-run the
 install script.
 
 ## Requirements

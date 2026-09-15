@@ -10,8 +10,8 @@ extension, so the palette works in VS Code **and** every VS Code fork that accep
 vscode/
 ├── package.json                     # extension manifest, contributes.themes[]
 └── themes/
-    ├── antigravity-light.json       # uiTheme: "vs"   — workbench colors + tokenColors
-    └── antigravity-dark.json        # uiTheme: "vs-dark" — pending the dark-mode decision
+    ├── warmday-light.json       # uiTheme: "vs"   — workbench colors + tokenColors
+    └── warmday-dark.json        # uiTheme: "vs-dark" — pending the dark-mode decision
 ```
 
 ## Why a VS Code extension is the right canonical form
@@ -26,7 +26,7 @@ vscode/
 
 ```bash
 cd vscode
-npx @vscode/vsce package          # → antigravity-theme-<version>.vsix
+npx @vscode/vsce package          # → warmday-<version>.vsix
 ```
 
 Then: Extensions panel → `…` → **Install from VSIX** (VS Code, or Antigravity).
