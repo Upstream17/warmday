@@ -101,42 +101,46 @@ Fed `background #FAF4E5`, `foreground #435155`, `ui_accent #3F5548`, `ui_border 
 Wall-clock evidence that the desktop consumed a build: `%APPDATA%\Hermes\Local Storage\leveldb\`
 holds `hermes-desktop-theme-v2 = "<skin name>"` plus the resolved palette above.
 
-## 6. Dark — `hermes/warmday-dark.yaml` (the canonical dark palette)
+## 6. Dark — `hermes/warmday-dark.yaml` (v2: cool night, burnt orange)
 
-A skin is single-mode: the desktop writes one palette into both of its slots and renders
-`.dark` from the background luminance, so the dark theme ships as its **own skin**, not as
-`dark_colors`. `warmday.yaml` carries this exact palette as its `dark_colors`, so a dark
-terminal running the light skin matches the dark skin byte for byte.
+**v1 failed on the user's eyes**: warm charcoal `#1B1A17` + cream ink + sage-green icons
+produced a sepia/olive cast that read as 暗黄 "腐败" — warm-dark with warm-cream text is a
+trap. v2 keeps the warmth but moves it from the *base* to the *accents*:
 
-Design rules (护眼 + 温暖 — "the same lamp, later hour"):
+- **Base is cool** — `#15171C`, a near-black with a faint blue cast. Limited blue **is**
+  allowed on the dark side; a cool base is what makes warm accents read as light rather
+  than as rot.
+- **Warmth is the accent**, pulled from amber toward **orange-red** `#F0603A` — the same
+  family as the light theme's accent.
+- **Text is neutral cool off-white** `#D6D9DF` (12.7:1) — no cream, no yellow anywhere.
+- **No green.** Success/added moved to a limited cool blue `#5CA9D6`; the icon and code
+  keyword slots to a soft blue `#7FB0FF`. (The light theme keeps its 墨绿 — it works there.)
 
-- **No pure black and no pure white anywhere.** Base `#1B1A17` warm charcoal; body text
-  `#D5CEBE` at 11.1:1 rather than `#FFF` at 15:1 — the stark end is what makes long night
-  sessions sting.
-- **Every surface is warm-biased** (R > G > B on base, panels, borders), so it reads as
-  lamplight rather than a screen.
-- **Zero blue tokens** — nothing cool exists in the file, so the palette has no blue-light
-  source at all.
-- **The highlight stays orange, lit for the dark end**: `#EE9900` (7.6:1). The light
-  theme's `#BF4615` goes muddy on charcoal.
-
-| Role | Token(s) | Hex | Contrast on `#1B1A17` |
+| Role | Token(s) | Hex | on `#15171C` |
 |---|---|---|---|
-| background | `background` | `#1B1A17` | — |
-| panel / status bar / menu | `status_bar_bg`, `voice_status_bg`, `completion_menu_bg` | `#23211D` | — |
-| body text | `ui_text`, `banner_text`, `prompt`, `status_bar_text` | `#D5CEBE` | 11.11:1 |
-| headings / labels | `banner_title`, `ui_label` | `#E8DFCB` | 13.13:1 |
-| muted | `banner_dim`, `ui_thinking`, `status_bar_dim` | `#A39C8C` / `#8E8779` | 6.37:1 / 5.27:1 on panel |
-| borders | `ui_border`, `banner_border`, `session_border` | `#3A362C` / `#4A463C` | 1.45:1 (line, deliberately quiet) |
-| **highlight / accent 橙** | `ui_accent`, `banner_accent`, `input_rule`, `response_border`, `session_label`, `status_bar_strong`, `status_bar_warn` | `#EE9900` | 7.62:1 |
-| small accent labels | `ui_primary` | `#E09A3C` | 7.34:1 |
-| **icon 墨绿** | `ui_tool`, `syntax_keyword` | `#8FBFA0` | 8.39:1 |
-| ok | `ui_ok`, `status_bar_good`, `diff_added`, `syntax_string` | `#A5C24F` | 8.64:1 |
-| error | `ui_error`, `diff_removed`, `status_bar_critical` | `#E06275` | 5.12:1 — brightened from the light theme's `#C0304F`, which only reaches 4.35:1 on charcoal |
-| selection | `selection_bg`, `completion_menu_current_bg` | `#4A2A1E` | text on it 8.67:1 |
-| comment | `syntax_comment` | `#93A096` | 6.39:1 |
-| number / type | `syntax_number` | `#EE9900` | 7.62:1 |
-| shell prompt | `shell_dollar` | `#C89A5E` | 6.83:1 |
+| background | `background` | `#15171C` | — |
+| panel / status bar / menu | `status_bar_bg`, `voice_status_bg`, `completion_menu_bg` | `#1B1E23` | — |
+| body text | `ui_text`, `banner_text`, `prompt`, `status_bar_text` | `#D6D9DF` | 12.7:1 |
+| headings / labels | `banner_title`, `ui_label` | `#E8EBF1` | 14.0:1 |
+| muted / comment | `banner_dim`, `ui_thinking`, `syntax_comment` | `#8B93A0` / `#7E8794` | 5.8:1 / 4.9:1 |
+| borders | `ui_border`, `banner_border`, `session_border` | `#2C313A` / `#3A4048` | 1.4:1 (quiet line) |
+| **highlight / accent 橙红** | `ui_accent`, `banner_accent`, `input_rule`, `response_border`, `status_bar_strong` | `#F0603A` | 5.5:1 |
+| small accent labels | `ui_primary`, `session_label`, `status_bar_bad` | `#FF7A55` | 7.5:1 |
+| **icons / keyword (blue, was 墨绿)** | `ui_tool`, `syntax_keyword` | `#7FB0FF` | 8.2:1 |
+| ok / added / status good | `ui_ok`, `diff_added`, `status_bar_good` | `#5CA9D6` | 6.9:1 |
+| warn / string | `ui_warn`, `syntax_string` | `#E8A33D` / `#E0B87A` | 8.3:1 / 9.7:1 |
+| error / removed | `ui_error`, `diff_removed`, `status_bar_critical` | `#FF5C6C` | 6.0:1 |
+| number / type | `syntax_number` | `#FF8A5B` | 7.7:1 |
+| selection | `selection_bg`, `completion_menu_current_bg` | `#3A2A22` | text on it 9.7:1 |
+
+Derived surfaces (converter rules, dark branch): `card` `#1D1F24`, `muted` `#212328`,
+`popover` `#24272C`, `input` `#282A30`, `sidebarBackground` `#191B20`, `secondary`
+`#522B24`, `accent` `#3C2421`, `userBubble` `#3C2421`. The plugin's dark slot carries these
+verbatim.
+
+**Lesson worth keeping**: "warm dark theme" does not mean a warm base. Warm base + warm
+light text collapses into sepia; keep the base cool/neutral and put warmth in the accent,
+then stop adding hues.
 
 ## 7. Hermes token → VS Code key map (for the Phase 2 build)
 

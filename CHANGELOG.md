@@ -43,6 +43,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ⚠️ This release also rewrote the plugin's `darkColors` with the wrong key vocabulary —
   see 0.0.7, which fixes it.
 
+### 0.0.6 — dark v2: cool base, orange-red accents, no green
+
+- User verdict on v0.0.4/v0.0.5 dark: the warm-charcoal base + cream ink + sage icons read
+  as 暗黄 "腐败". Rebuilt on the opposite principle: **cool near-black base** `#15171C`
+  (limited blue allowed on the dark side), **orange-red highlight** `#F0603A`, **neutral
+  cool off-white text** `#D6D9DF` (12.7:1), and **zero green** — ok/added `#5CA9D6`,
+  icons/keyword `#7FB0FF`, string `#E0B87A`, number `#FF8A5B`, error `#FF5C6C`.
+- Applied to all three carriers: `hermes/warmday-dark.yaml`, `warmday.yaml`'s
+  `dark_colors`, and the plugin's `darkColors` slot (which the interrupted first pass had
+  written with skin-token keys instead of `DesktopThemeColors` — fixed and re-verified).
+
 ### 0.0.5 — one theme, two modes (desktop plugin)
 
 - **Added `desktop-plugin/warmday-theme/plugin.js`**: contributes the `warmday` theme to
