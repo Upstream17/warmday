@@ -400,7 +400,7 @@
     "symbolIcon.functionForeground": "#BF4615",
     "symbolIcon.interfaceForeground": "#8A5A2B",
     "symbolIcon.keyForeground": "#435155",
-    "symbolIcon.keywordForeground": "#1C7A4A",
+    "symbolIcon.keywordForeground": "#9B3D8F",
     "symbolIcon.methodForeground": "#BF4615",
     "symbolIcon.moduleForeground": "#8A5A2B",
     "symbolIcon.namespaceForeground": "#8A5A2B",
@@ -510,7 +510,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#57755B",
+        "foreground": "#337A55",
         "fontStyle": "italic"
       }
     },
@@ -570,7 +570,7 @@
         "storage.type.function"
       ],
       "settings": {
-        "foreground": "#1C7A4A"
+        "foreground": "#9B3D8F"
       }
     },
     {
@@ -732,7 +732,7 @@
         "markup.quote"
       ],
       "settings": {
-        "foreground": "#57755B",
+        "foreground": "#337A55",
         "fontStyle": "italic"
       }
     },
@@ -817,10 +817,10 @@
     "property": "#435155",
     "variable.readonly": "#EE9900",
     "property.readonly": "#EE9900",
-    "keyword": "#1C7A4A",
-    "modifier": "#1C7A4A",
+    "keyword": "#9B3D8F",
+    "modifier": "#9B3D8F",
     "operator": "#68736A",
-    "comment": "#57755B",
+    "comment": "#337A55",
     "string": "#669900",
     "number": "#EE9900",
     "regexp": "#669900",

@@ -76,24 +76,33 @@ a parameter in what looked like the same colour, so the build now prints both ta
 | Role | Light | ΔE vs body ink | Dark | ΔE vs body ink |
 |---|---|---|---|---|
 | variable / parameter / property | `#435155` | — | `#D6D9DF` | — |
-| keyword / storage | `#1C7A4A` | **42.7** | `#7FB0FF` | 43.8 |
+| keyword / storage | `#9B3D8F` | **106.0** | `#7FB0FF` | 43.8 |
 | string / regexp | `#669900` | 75.9 | `#E0B87A` | 41.8 |
 | number / constant | `#EE9900` | 91.4 | `#D291C8` | 42.0 |
 | function / method | `#BF4615` | 76.3 | `#F0603A` | 79.7 |
-| type / class / interface | `#8A5A2B` | 44.3 | `#E8A33D` | 67.5 |
-| comment (italic) | `#57755B` | 23.2 | `#8FBFA0` | 29.4 |
+| type / class / interface | `#8A5A2B` | 35.8 | `#E8A33D` | 67.5 |
+| comment (italic) | `#337A55` | 34.8 | `#5FC98C` | 29.4 |
 
-**Every pair in both themes is ΔE ≥ 20** (CIE76). The weakest pairs are `var` vs `comment`
-in light (23.2) and `string` vs `type` in dark (26.2) — in both cases the two tokens are
-differentiated by saturation rather than hue, and italic or quoting context separates them
-in practice.
+**Every pair in both themes is ΔE ≥ 26** (CIE76). The weakest pairs are `var` vs
+`comment` in light (34.8) and `string` vs `type` in dark (26.2) — in both cases the two
+tokens are differentiated by saturation rather than hue, and italic or quoting context
+separates them in practice. The light theme's new keyword (`#9B3D8F` plum) and the dark
+theme's numeral (`#D291C8` plum) are within one hue degree of each other — the plum family
+now reads across both polarities.
 
-Two fixes worth naming, because they were the whole point of v0.1.1:
+Two fixes worth naming, because they were the whole point of the v0.1.1 + v0.1.2 cycle:
 
-- **Light keyword was `#3F5548`** — the same lightness *and* the same saturation as the body
-  ink, ΔE **11.5**. It is now `#1C7A4A`, a genuinely saturated green at ΔE 42.7, so the
-  palette keeps its original intent (that slot was always meant to be green) and gains
-  legibility.
+- **Light keyword went green and back out.** v0.1.0 had it as `#3F5548`, the project's
+  墨绿 — same lightness and saturation as the body ink (`#435155`), ΔE **11.5**, so `def`
+  and a parameter rendered as one block. v0.1.1 fixed the collision by going to a
+  saturated green (`#1C7A4A`), but you read it as the wrong family. v0.1.2 moves it
+  to `#9B3D8F` plum — same hue degree as the dark theme's numeral — ΔE **106** from the
+  comment, **44.6** from the error crimson.
+- **Comments stay green — and are now properly saturated.** The light comment was
+  `#57755B` (a grey-green, S 0.21) and the dark was `#8FBFA0` (S 0.28) — fine for a UI
+  panel, weak for the colour a reader's eye scans first. Both are now a deeper, properly
+  saturated green on the same hue (H149 light, H145 dark) as the project's 墨绿 brand.
+  Light `#337A55`, dark `#5FC98C`.
 - **Dark had two blues and two oranges.** `type` was `#5CA9D6` next to the `#7FB0FF` keyword
   (ΔE 21.9) and `num` was `#FF8A5B` next to the `#F0603A` function (ΔE 17.3), so a Python
   file rendered as blue + orange + white. `type` is now amber `#E8A33D` and `num` plum
@@ -108,9 +117,9 @@ Everything clears 4.5:1 except the one documented deviation below.
 | Body text | `#435155` | 7.51:1 | `#D6D9DF` | 12.68:1 |
 | Heading / strong | `#2F3B3C` | 10.56:1 | `#E8EBF1` | 15.01:1 |
 | Muted | `#68736A` | 4.50:1 | `#8B93A0` | 5.79:1 |
-| Comment | `#57755B` | 4.67:1 | `#8FBFA0` | 8.65:1 |
+| Comment | `#337A55` | 4.72:1 | `#5FC98C` | 8.73:1 |
 | Accent | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
-| Keyword | `#1C7A4A` | 4.87:1 | `#7FB0FF` | 8.16:1 |
+| Keyword | `#9B3D8F` | 5.53:1 | `#7FB0FF` | 8.16:1 |
 | String | `#669900` | 3.13:1 | `#E0B87A` | 9.65:1 |
 | Number | `#EE9900` | 2.08:1 ⚠ | `#D291C8` | 7.36:1 |
 | Function | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |

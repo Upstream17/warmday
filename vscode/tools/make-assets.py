@@ -194,6 +194,37 @@ def theme_syntax(path: str, kind: str) -> dict[str, str]:
     return pal
 
 
+# v0.1.2: the swatch strips used to be hand-written lists, and they silently went
+# stale when the palette moved (v0.1.1 shipped swatches still advertising the
+# v0.1.0 hexes). Build them from the generated JSON instead — same source as the
+# themes themselves, so they cannot drift again.
+SWATCH_KEYS = [
+    ("background", "editor.background"),
+    ("card", "sideBar.background"),
+    ("border", "panel.border"),
+    ("foreground", "editor.foreground"),
+    ("muted", "descriptionForeground"),
+    ("accent", "button.background"),
+    ("selection", "editor.selectionBackground"),
+    ("ok", "gitDecoration.addedResourceForeground"),
+    ("warn", "editorWarning.foreground"),
+    ("error", "editorError.foreground"),
+    ("icon", "symbolIcon.folderForeground"),
+]
+
+
+def theme_swatch(path: str, kind: str) -> list[tuple[str, str]]:
+    """(label, hex) pairs for the swatch strip, read from the theme JSON."""
+    d = json.load(open(path, encoding="utf-8"))
+    c = d["colors"]
+    pal = theme_syntax(path, kind)
+    pairs = [(label, c[key]) for label, key in SWATCH_KEYS[:7]]
+    pairs += [("keyword", pal["kw"]), ("string", pal["str"]), ("number", pal["num"]),
+              ("function", pal["func"]), ("type", pal["type"]), ("comment", pal["comment"])]
+    pairs += [(label, c[key]) for label, key in SWATCH_KEYS[7:]]
+    return pairs
+
+
 def tokenize_py(src: str) -> list[tuple[str, str]]:
     """Tiny Python tokenizer -> [(text, kind)]. kind: plain/comment/str/num/kw/func/type/var."""
     out: list[tuple[str, str]] = []
@@ -324,10 +355,10 @@ def make_preview(path: str) -> None:
     light_new = theme_syntax(os.path.join(EXT, "themes", "warmday-light.json"), "light")
     dark_new = theme_syntax(os.path.join(EXT, "themes", "warmday-dark.json"), "dark")
     cells = [
-        ("WarmDay Light", "v0.1.0 (before)", BEFORE["light"]),
-        ("WarmDay Light", "v0.1.1 (after)", light_new),
-        ("WarmDay Dark", "v0.1.0 (before)", BEFORE["dark"]),
-        ("WarmDay Dark", "v0.1.1 (after)", dark_new),
+        ("WarmDay Light", "v0.1.0 (what you first saw)", BEFORE["light"]),
+        ("WarmDay Light", "v0.1.2 (now)", light_new),
+        ("WarmDay Dark", "v0.1.0 (what you first saw)", BEFORE["dark"]),
+        ("WarmDay Dark", "v0.1.2 (now)", dark_new),
     ]
     panes = "".join(
         editor_pane(f"{name} · {tag}", pal, highlight(PY_SAMPLE, pal), tag)
@@ -368,8 +399,11 @@ def make_preview(path: str) -> None:
 <h1>WarmDay — syntax palette revision (same Python file, both polarities)</h1>
 <p class="cap">Mock editor, not a VS Code screenshot: each scope is painted with the
 hex the theme assigns to it, so the colours are the theme's. Compare the left column
-against the right — in the light theme <code>def</code> should stop looking like a
-parameter, and in the dark theme the file should stop being only blue + orange.</p>
+against the right. Light: <code>def</code> is now plum instead of green, and comments
+are a real saturated green. Dark: numbers are plum and types amber, and comments are
+no longer a grey sage. (v0.1.1, not shown, was the intermediate step that fixed the
+light keyword/ink collision with a green keyword — the user read it as the wrong
+colour family, which is what v0.1.2 answers.)</p>
 <div class="grid">{panes}</div>
 '''
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
@@ -381,24 +415,12 @@ def main() -> None:
     os.makedirs(os.path.join(EXT, "assets"), exist_ok=True)
     make_icon(os.path.join(EXT, "icon.png"))
 
-    make_swatch(
-        os.path.join(EXT, "assets", "swatches-light.png"), "#FAF4E5",
-        [("background", "#FAF4E5"), ("card", "#F5F0E1"), ("border", "#E7E2D4"),
-         ("foreground", "#435155"), ("muted", "#68736A"), ("accent", "#BF4615"),
-         ("keyword", "#1C7A4A"), ("icon 墨绿", "#3F5548"), ("selection", "#F3DFCC"),
-         ("string", "#669900"), ("number", "#EE9900"), ("type", "#8A5A2B"),
-         ("comment", "#4E7355"), ("ok", "#578000"), ("warn", "#A56300"),
-         ("error", "#C0304F")],
-    )
-    make_swatch(
-        os.path.join(EXT, "assets", "swatches-dark.png"), "#15171C",
-        [("background", "#15171C"), ("card", "#1D1F24"), ("border", "#2C313A"),
-         ("foreground", "#D6D9DF"), ("muted", "#8B93A0"), ("accent", "#F0603A"),
-         ("keyword", "#7FB0FF"), ("icon blue", "#7FB0FF"), ("selection", "#3A2A22"),
-         ("string", "#E0B87A"), ("number", "#C9A0E8"), ("type", "#4FC1B0"),
-         ("comment", "#8FBFA0"), ("ok", "#5CA9D6"), ("warn", "#E8A33D"),
-         ("error", "#FF5C6C")],
-    )
+    light_json = os.path.join(EXT, "themes", "warmday-light.json")
+    dark_json = os.path.join(EXT, "themes", "warmday-dark.json")
+    make_swatch(os.path.join(EXT, "assets", "swatches-light.png"), "#FAF4E5",
+                theme_swatch(light_json, "light"))
+    make_swatch(os.path.join(EXT, "assets", "swatches-dark.png"), "#15171C",
+                theme_swatch(dark_json, "dark"))
     make_preview(os.path.join(EXT, "assets", "preview.html"))
 
 

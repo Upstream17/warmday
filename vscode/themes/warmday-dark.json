@@ -487,7 +487,7 @@
     "editorStickyScroll.shadow": "#00000059",
     "terminal.ansiBlack": "#1B1E23",
     "terminal.ansiRed": "#FF5C6C",
-    "terminal.ansiGreen": "#8FBFA0",
+    "terminal.ansiGreen": "#5FC98C",
     "terminal.ansiYellow": "#E8A33D",
     "terminal.ansiBlue": "#7FB0FF",
     "terminal.ansiMagenta": "#FF7A55",
@@ -510,7 +510,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#8FBFA0",
+        "foreground": "#5FC98C",
         "fontStyle": "italic"
       }
     },
@@ -732,7 +732,7 @@
         "markup.quote"
       ],
       "settings": {
-        "foreground": "#8FBFA0",
+        "foreground": "#5FC98C",
         "fontStyle": "italic"
       }
     },
@@ -820,7 +820,7 @@
     "keyword": "#7FB0FF",
     "modifier": "#7FB0FF",
     "operator": "#8B93A0",
-    "comment": "#8FBFA0",
+    "comment": "#5FC98C",
     "string": "#E0B87A",
     "number": "#D291C8",
     "regexp": "#E0B87A",

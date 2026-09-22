@@ -27,27 +27,36 @@ deleted `hermes/warmday-dark.yaml`.
 
 ## Current state
 
-> **v0.1.1: VS Code theme extension, syntax palette revised after the user's own Python
-> screenshot.** `warmday-0.1.1.vsix` (57.6 KB) builds clean and is installed in VS Code and
-> Antigravity. Hermes skin + desktop plugin unchanged from v0.0.10.
+> **v0.1.2: VS Code theme extension, syntax palette revised after the user's feedback
+> on the v0.1.1 build.** `warmday-0.1.2.vsix` (57.3 KB) builds clean and is installed in
+> VS Code and Antigravity. Hermes skin + desktop plugin unchanged from v0.0.10.
 
-### v0.1.1 — what changed and why (the user's screenshot was the spec)
+### v0.1.2 — what changed and why (in the user's words)
 
-| Defect (measured by pixel-sampling the user's screenshots) | Fix |
+| v0.1.1 issue (user's words) | Fix |
 |---|---|
-| Light: `def` and a parameter looked like one colour. keyword `#3F5548` vs ink `#435155` = **ΔE 11.5** (same V, same S) | keyword → **`#1C7A4A`** (ΔE 42.7). Still green — the slot's original intent — just actually saturated |
-| Dark: the file was blue + orange + white. `type` vs `kw` ΔE 21.9; `num` vs `func` ΔE 17.3 | `type` → **`#E8A33D`** amber, `num` → **`#D291C8`** plum. Six hue families instead of two |
-| Comments were cool grey in dark, grey-green in light | Both **green** (user's call): light `#57755B`, dark `#8FBFA0`, italic |
+| "不如使用偏向紫色，粉色的配色？我常用 Dark 默认的主题就是这个风格" — keyword was still in the wrong family, even after the v0.1.1 fix | Light keyword → **`#9B3D8F`** (plum, sits one hue degree from the dark theme's plum numeral — plum now reads across both polarities). ΔE **106** from the comment, **44.6** from the error crimson |
+| "这个 # 注释颜色，有点太过灰了，能不能鲜艳一点" — both polarities' comments were grey-greens, not real greens | Light comment → **`#337A55`** (H149 S0.58 V0.48, 4.72:1); dark comment → **`#5FC98C`** (H145 S0.53 V0.79, 8.73:1). Both sit on the brand 墨绿 hue |
 
-**Process fix**: `tools/build-themes.py` now prints a **CIE76 ΔE separation table** next to
-the contrast table and names the weakest role pair. v0.1.0 passed every contrast check while
-shipping two tokens that rendered identically — contrast asks "can I read it", ΔE asks "can
-I tell it apart". Both themes now report **every pair ΔE ≥ 20** (weakest: light 23.2, dark
-26.2).
+**Effect on the weakest role pair**: light 23.2 → **34.8**, dark 26.2 (unchanged —
+amber/tan are project colours).
 
-Three hexes are new to the project (`#1C7A4A`, `#57755B`, `#D291C8`) and are labelled in the
-generator. Everything else is a user-given, sampled, or already-existing project hex.
-`#3F5548` 墨绿 remains the light **workbench icon** colour; only the token keyword slot moved.
+### Process fixes carried forward
+
+- **ΔE check, not just contrast.** `tools/build-themes.py` prints a CIE76 ΔE separation
+  table and names the weakest role pair on every build. Contrast alone would have shipped
+  v0.1.0 as "verified".
+- **No hand-written swatch lists.** `assets/swatches-{light,dark}.png` are now generated
+  from the theme JSON itself (`tools/make-assets.py::theme_swatch`), so they cannot go
+  stale when the palette moves — v0.1.1 had shipped swatches still advertising v0.1.0 hexes.
+
+### v0.1.1 (now superseded by v0.1.2)
+
+The intermediate build that fixed the v0.1.0 defects by going green: keyword `#3F5548` →
+`#1C7A4A`, comment `#6F7A70` → `#57755B`, dark `type` `#5CA9D6` → `#E8A33D`, dark `num`
+`#FF8A5B` → `#D291C8`. Distinguished the tokens (ΔE 42.7 on the light keyword), but the
+user read the green keyword as the wrong colour family. v0.1.2 keeps v0.1.1's dark
+revisions and replaces the green keyword + the grey-greens.
 
 ### What's in the repo
 

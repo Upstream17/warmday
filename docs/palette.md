@@ -163,15 +163,17 @@ then stop adding hues.
 
 ---
 
-## 8. VS Code extension — the syntax palette (v0.1.1, 2026-09-22)
+## 8. VS Code extension — the syntax palette (v0.1.2, 2026-09-22)
 
-The first build (v0.1.0) shipped the Hermes syntax hexes straight through and **failed on a
-real Python file**. Two defects, neither of which any contrast check could see:
+The first build (v0.1.0) shipped the Hermes syntax hexes straight through and **failed on
+a real Python file**. Three defects emerged across v0.1.0 → v0.1.1 → v0.1.2, none of which
+any contrast check could see:
 
 | Defect | Measured | Cause |
 |---|---|---|
-| Light `def` read as a parameter | keyword `#3F5548` vs body ink `#435155` = **ΔE 11.5** | Same lightness (V 0.33), same saturation (S 0.21 vs 0.26) — a hue difference alone at identical chroma is invisible at 13 px |
-| Dark file was blue + orange + white | `type #5CA9D6` vs `kw #7FB0FF` = ΔE 21.9; `num #FF8A5B` vs `func #F0603A` = ΔE 17.3 | Two blues and two oranges: only two hue families in the whole theme |
+| v0.1.0 Light: `def` read as a parameter | keyword `#3F5548` vs body ink `#435155` = **ΔE 11.5** | Same lightness (V 0.33), same saturation (S 0.21 / 0.26) — a hue difference alone at identical chroma is invisible at 13 px |
+| v0.1.0 Dark: file was blue + orange + white | `type #5CA9D6` vs `kw #7FB0FF` = ΔE 21.9; `num #FF8A5B` vs `func #F0603A` = ΔE 17.3 | Two blues and two oranges: only two hue families in the whole theme |
+| v0.1.1 Comments read as grey, not green (both polarities) | comment S = 0.21 light / 0.28 dark | Both were grey-greens — fine for a UI panel, weak for the colour a reader's eye scans first |
 
 **Legibility is a contrast question; distinguishability is a ΔE question.** The build now
 prints both, and `tools/build-themes.py` reports the weakest role pair on every run — a
@@ -179,35 +181,59 @@ contrast table alone would have shipped v0.1.0 as "verified".
 
 ### The revision
 
-Hexes chosen by maximising the **minimum** pairwise ΔE across the seven syntax roles, subject
-to each role clearing 4.5:1 on its own background.
+Hexes chosen by maximising the **minimum** pairwise ΔE across the seven syntax roles,
+subject to each role clearing 4.5:1 on its own background. After v0.1.2 the bottleneck is
+func `#BF4615` vs type `#8A5A2B` at 35.8 — two pre-existing user-given colours, i.e.
+nothing left to fix without changing what you told me to keep.
 
-| Role | Light | Dark |
-|---|---|---|
-| variable / parameter / property | `#435155` (unchanged, user-given) | `#D6D9DF` (unchanged) |
-| keyword / storage | `#3F5548` → **`#1C7A4A`** | `#7FB0FF` (unchanged) |
-| string / regexp | `#669900` (unchanged) | `#E0B87A` (unchanged) |
-| number / constant | `#EE9900` (unchanged) | `#FF8A5B` → **`#D291C8`** |
-| function / method | `#BF4615` (unchanged) | `#F0603A` (unchanged) |
-| type / class / interface | `#8A5A2B` (unchanged) | `#5CA9D6` → **`#E8A33D`** |
-| comment (italic) | `#6F7A70` → **`#57755B`** | `#7E8794` → **`#8FBFA0`** |
+| Role | v0.1.0 | v0.1.1 | v0.1.2 (now) |
+|---|---|---|---|
+| variable / parameter / property | `#435155` | `#435155` | `#435155` (unchanged, user-given) |
+| keyword / storage | `#3F5548` | `#1C7A4A` (green) | **`#9B3D8F`** (plum) |
+| string / regexp | `#669900` | `#669900` | `#669900` (unchanged) |
+| number / constant | `#EE9900` | `#EE9900` | `#EE9900` (unchanged) |
+| function / method | `#BF4615` | `#BF4615` | `#BF4615` (unchanged) |
+| type / class / interface | `#8A5A2B` | `#8A5A2B` | `#8A5A2B` (unchanged) |
+| comment (italic) | `#6F7A70` | `#57755B` | **`#337A55`** (vivid deep green) |
 
-Weakest pairs after the revision: light `var` vs `comment` **23.2**, dark `string` vs `type`
-**26.2**; every other pair is above those. Contrast: keyword 4.87:1, comment 4.67:1 (light);
-8.16 / 8.65 / 7.36 / 8.31:1 (dark).
+Dark theme:
 
-Three hexes are new to this project — `#1C7A4A`, `#57755B`, `#D291C8` — and are labelled as
-such in `vscode/tools/build-themes.py`. Every other value above is either the user's own
-colour, a sampled value, or an existing project hex that moved slot (`#E8A33D` was already
-`ui_warn` on the dark side; `#8FBFA0` was dark v1's icon sage).
+| Role | v0.1.0 | v0.1.1 | v0.1.2 (now) |
+|---|---|---|---|
+| variable / parameter / property | `#D6D9DF` | `#D6D9DF` | `#D6D9DF` (unchanged) |
+| keyword / storage | `#7FB0FF` | `#7FB0FF` | `#7FB0FF` (unchanged) |
+| string / regexp | `#E0B87A` | `#E0B87A` | `#E0B87A` (unchanged) |
+| number / constant | `#FF8A5B` | `#D291C8` | `#D291C8` (plum, unchanged from v0.1.1) |
+| function / method | `#F0603A` | `#F0603A` | `#F0603A` (unchanged) |
+| type / class / interface | `#5CA9D6` | `#E8A33D` | `#E8A33D` (amber, unchanged from v0.1.1) |
+| comment (italic) | `#7E8794` | `#8FBFA0` | **`#5FC98C`** (vivid green) |
+
+Weakest pairs: light `var` vs `comment` **34.8**, dark `string` vs `type` **26.2**; every
+other pair is above those. Contrast: keyword 5.53:1, comment 4.72:1 (light); 8.16 /
+8.73 / 7.36 / 8.31:1 (dark).
+
+Hexes new to this project (cumulative): `#1C7A4A` (v0.1.1, superseded in v0.1.2),
+`#57755B` (v0.1.1, superseded), `#D291C8` (v0.1.1, kept), `#9B3D8F` (v0.1.2), `#337A55`
+(v0.1.2), `#5FC98C` (v0.1.2). Every other value is either the user's own colour, a
+sampled value, or an existing project hex that moved slot (`#E8A33D` was already `ui_warn`
+on the dark side).
+
+### Why the keyword went green and back out
+
+v0.1.1's `#1C7A4A` fixed the ΔE 11.5 collision — the keyword was distinguishable from the
+parameter. But the user read it as the wrong colour family ("不如使用偏向紫色，粉色的
+配色？我常用 Dark 默认的主题就是这个风格" — VS Code's own dark theme puts control keywords
+on `#C586C0`). v0.1.2 moves it to `#9B3D8F`, which sits one hue degree away from the dark
+theme's plum numeral `#D291C8` — the plum family now reads across both polarities.
 
 ### Notes carried forward
 
 - The light theme's keyword slot was **always** meant to be green (`syntax_keyword:
-  #3F5548`). v0.1.1 does not change that intent — it makes the green actually saturated
-  enough to separate from the ink.
+  #3F5548`). v0.1.1 honoured that intent and got the saturation right; v0.1.2 is the user's
+  call that "right green" is "still wrong family".
 - `#3F5548` 墨绿 is still the light **workbench icon** colour (symbol icons, folder icons,
   git-untracked decoration, ANSI blue). Only the *token* keyword slot moved.
-- "Comments stay green" is the user's call, applied to both polarities.
+- "Comments stay green" is the user's call, applied to both polarities. The v0.1.2 colours
+  are both on the brand 墨绿 hue (H149 light, H145 dark) at 2.2× the saturation.
 - These changes are **VS Code-only**. `hermes/warmday.yaml` still carries the v0.0.10
   palette; syncing the skin is a separate, not-yet-approved change (see STATUS.md).

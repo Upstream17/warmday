@@ -65,22 +65,31 @@ PALETTE = {
         "warn": "#A56300",        # adjusted — 4.36:1
         "error": "#C0304F",       # adjusted — 5.07:1
         # syntax
-        #  NOTE (v0.1.1) — three fixes, chosen by maximising the WORST CIE76 dE
-        #  across the seven syntax roles, not by eye:
-        #   * `kw` left the muted 墨绿 #3F5548. It measured H145 S0.26 V0.33 against
-        #     body ink #435155 at H193 S0.21 V0.33 — same lightness, same
-        #     saturation — and the pair scored dE 11.5, which is why `def` and a
-        #     parameter read as one block. #1C7A4A keeps the green (the original
-        #     intent) at dE 42.7 from the ink. The 墨绿 #3F5548 stays as the
-        #     workbench ICON colour, which is what it was always for.
-        #   * `comment` is now a muted green (the user's call: comments read green
-        #     in both polarities). #57755B beats #4E7355 by lifting the weakest
-        #     pair from dE 19.7 to 23.2. Italic does the rest.
-        #   New hexes for this artifact: #1C7A4A, #57755B.
+        #  NOTE (v0.1.2) — the keyword leaves the green family entirely, on the
+        #  user's call: "不如使用偏向紫色，粉色的配色？我常用 Dark 默认的主题
+        #  就是这个风格" (VS Code's own dark theme puts control keywords on
+        #  #C586C0). v0.1.1's green keyword had fixed the dE 11.5 collision
+        #  against the body ink, but the user still read it as the wrong family.
+        #   * `kw` -> #9B3D8F. H308 S0.61 V0.61, 5.53:1 on the paper. dE 44.6
+        #     from the error crimson (a keyword must not resemble an error) and
+        #     dE 106 from the comment. Its hue 308 is within one degree of the
+        #     dark theme's plum numeral #D291C8 (H309), so the plum family now
+        #     reads across BOTH polarities.
+        #   * `comment` -> #337A55. With the keyword out of the green family the
+        #     comment no longer had to be a grey-green: H149 S0.58 V0.48 is the
+        #     SAME hue as the project's 墨绿 #3F5548 (H145) at 2.2x the
+        #     saturation — the identical "keep the hue, raise the saturation"
+        #     move the keyword needed in v0.1.1, now applied to the comment.
+        #     4.72:1, italic. The user's "comments read green" call still holds.
+        #  Effect: the light theme's weakest pair goes 23.2 -> 34.8, and the new
+        #  bottleneck is func #BF4615 vs type #8A5A2B at 35.8 — two pre-existing
+        #  user-given colours, i.e. nothing left to fix.
+        #  (v0.1.1 had moved `kw` to #1C7A4A and `comment` to #57755B.)
+        #  New hexes for this artifact: #9B3D8F, #337A55.
         "str": "#669900",         # sampled, verbatim
         "num": "#EE9900",         # sampled, verbatim — 2.08:1 (fidelity over AA)
-        "kw": "#1C7A4A",          # deep saturated green — dE 42.7 from body ink
-        "comment": "#57755B",     # muted green, italic
+        "kw": "#9B3D8F",          # plum — was #1C7A4A (green); dE 106 from comment
+        "comment": "#337A55",     # vivid deep green — H149 = the 墨绿 hue, italic
         "func": "#BF4615",        # accent — functions carry the brand colour
         "type": "#8A5A2B",        # shell_dollar — warm brown, 5.35:1
         "shell": "#8A5A2B",
@@ -137,25 +146,25 @@ PALETTE = {
         "warn": "#E8A33D",
         "error": "#FF5C6C",
         # syntax
-        #  NOTE (v0.1.1): dark carried only TWO hues — keyword #7FB0FF and type
-        #  #5CA9D6 were both blue (dE 21.9); function #F0603A and number #FF8A5B
-        #  were both orange (dE 17.3). Sampled from the user's Python screenshot
-        #  the file rendered as blue + orange + white and nothing else.
-        #  Fixes, picked by maximising the WORST pair over all seven roles:
-        #   * `type` -> #E8A33D amber, an EXISTING project hex (ui_warn). Moving it
-        #     to teal scored the same worst-pair but cost an extra new hex and
-        #     collided with the green comment, so amber wins.
-        #   * `num` -> #D291C8 plum, off the function orange (dE 84.5 -> was 17.3,
-        #     now 71.1) and off the keyword blue (dE 38.2).
-        #   * `comment` -> #8FBFA0, the project's own dark-side sage, italic —
-        #     the user's "comments stay green" call, and it now holds in both
-        #     polarities.
-        #  New hex for this artifact: #D291C8. Worst pair overall: 26.2
-        #  (type amber vs string tan — same hue, separated by chroma).
+        #  NOTE (v0.1.2): `comment` -> #5FC98C, a genuinely vivid green. The
+        #  user's note was that the sage #8FBFA0 read "太过灰" — correctly: S0.28
+        #  is a muted grey-green, acceptable for a UI panel but weak for the one
+        #  colour a reader's eye scans first. H145 S0.53 V0.79 at 8.73:1 sits on
+        #  the same hue as the light theme's new comment #337A55 (H149) and the
+        #  project's 墨绿 (H145), so both polarities now name the same brand
+        #  green. dE 53.4 from the string tan, 72.6 from the type amber.
+        #  Dark's weakest pair stays str #E0B87A vs type #E8A33D at 26.2
+        #  (hue-identical, chroma-separated); no comment candidate moves it, so
+        #  the comment was picked on vividness, not on the metric.
+        #  (v0.1.1 was the hue-spread fix: the theme carried only TWO families —
+        #  kw #7FB0FF and type #5CA9D6 both blue at dE 21.9; func #F0603A and
+        #  num #FF8A5B both orange at dE 17.3. `type` -> #E8A33D amber, an
+        #  EXISTING project hex; `num` -> #D291C8 plum, dE 84.5 from func. The
+        #  file went from blue + orange + white to six hue families.)
         "str": "#E0B87A",
         "num": "#D291C8",          # plum — was #FF8A5B (dE 17.3 from func)
         "kw": "#7FB0FF",
-        "comment": "#8FBFA0",      # project sage, italic
+        "comment": "#5FC98C",      # vivid green — H145, italic; was #8FBFA0
         "func": "#F0603A",
         "type": "#E8A33D",         # amber (existing hex) — was #5CA9D6 (blue pair)
         "shell": "#E0B87A",
@@ -167,7 +176,7 @@ PALETTE = {
         # ansi
         "ansi_black": "#1B1E23",
         "ansi_red": "#FF5C6C",
-        "ansi_green": "#8FBFA0",   # terminal-only sage; the dark UI has no green
+        "ansi_green": "#5FC98C",   # terminal-only; follows the new comment green
         "ansi_yellow": "#E8A33D",
         "ansi_blue": "#7FB0FF",
         "ansi_magenta": "#FF7A55",

@@ -5,6 +5,62 @@ All notable changes to the **WarmDay** VS Code theme extension.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] — 2026-09-22
+
+Light keyword leaves the green family; both themes' comments are now real, saturated green.
+
+### What changed, in the user's own words
+
+- **Light keyword is no longer green.** v0.1.1 had moved it to a saturated green to fix a
+  ΔE 11.5 collision with body ink — it was distinguishable, but the user read it as the
+  wrong family ("不如使用偏向紫色，粉色的配色？我常用 Dark 默认的主题就是这个风格").
+  Now `#9B3D8F` plum, sitting one hue degree away from the dark theme's plum numeral, so
+  the plum family now reads across both polarities. dE **106** from the comment, **44.6**
+  from the error crimson (a keyword must not resemble an error).
+- **Comments are vivid green in both themes** ("这个 # 注释颜色，有点太过灰了，能不能
+  鲜艳一点"). v0.1.1's `#57755B` light and `#8FBFA0` dark were grey-greens — fine for a
+  UI panel, weak for the colour a reader's eye scans first. Both are now a deeper, properly
+  saturated green on the same hue (H149 light, H145 dark) as the project's 墨绿 brand.
+  - Light: `#57755B` → **`#337A55`** (H149 S0.58 V0.48, 4.72:1, italic)
+  - Dark: `#8FBFA0` → **`#5FC98C`** (H145 S0.53 V0.79, 8.73:1, italic)
+- **Dark terminal's ANSI green** follows the new comment green (`#5FC98C`) — the dark UI
+  has no green for success / additions (those are a cool blue), but the terminal's green is
+  a semantic slot, so it now names the same brand hue as the comment.
+
+### Measured effect
+
+| Pair | v0.1.0 | v0.1.1 | v0.1.2 |
+|---|---|---|---|
+| light `def` vs parameter | ΔE 11.5 | ΔE 42.7 | ΔE 106.0 |
+| light weakest role pair | ΔE 11.5 | ΔE 23.2 (var vs comment) | **ΔE 34.8** (var vs comment) |
+| dark `type` vs `keyword` | ΔE 21.9 | ΔE 59.7 | ΔE 59.7 (unchanged) |
+| dark `num` vs `func` | ΔE 17.3 | ΔE 71.1 | ΔE 71.1 (unchanged) |
+| dark weakest role pair | ΔE 17.3 | ΔE 26.2 (str vs type) | ΔE 26.2 (unchanged) |
+
+Light's weakest pair has now risen to **34.8**, and the new bottleneck is func `#BF4615`
+vs type `#8A5A2B` at 35.8 — two pre-existing user-given colours, i.e. nothing left to fix
+without changing what you told me to keep.
+
+### Process fix
+
+The colour-strip swatches in `assets/swatches-{light,dark}.png` were hand-written lists,
+and they silently went stale when the palette moved (v0.1.1 shipped swatches that still
+advertised the v0.1.0 hexes). They are now generated from the theme JSON itself
+(`tools/make-assets.py::theme_swatch`), reading the same keys that ship in the extension,
+so they cannot drift again.
+
+### Files
+
+- `vscode/tools/build-themes.py` — palette table updated
+- `vscode/tools/make-assets.py` — swatches now JSON-derived; preview shows v0.1.0 → v0.1.2
+- `vscode/assets/compare-v0.1.0-to-v0.1.2.png` — the four-pane side-by-side
+- `warmday-0.1.2.vsix` (57.3 KB) — installed in VS Code and Antigravity
+
+### Not changed
+
+- Hermes skin (`hermes/warmday.yaml`) and the desktop plugin — still v0.0.10 palette.
+  Syncing the new syntax palette to the skin is a separate, not-yet-approved change.
+
 ## [0.1.1] — 2026-09-22
 
 Syntax palette revision, driven by the user's own Python screenshot.
