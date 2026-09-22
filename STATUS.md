@@ -27,7 +27,56 @@ deleted `hermes/warmday-dark.yaml`.
 
 ## Current state
 
-> **v0.0.10: ONE theme named `warmday` (no suffix), readable on each surface it actually serves. Phase 2 (VS Code extension) next.**
+> **v0.1.0: VS Code theme extension shipped. `warmday-0.1.0.vsix` (50 KB) builds clean,
+> installs into VS Code and Antigravity, and renders both polarities correctly.**
+> Hermes skin + desktop plugin unchanged from v0.0.10.
+
+### What's in the repo
+
+```
+warmday/
+├── hermes/                              ← unchanged from v0.0.10
+│   ├── warmday.yaml
+│   ├── install.sh / install.ps1
+├── desktop-plugin/warmday-theme/        ← unchanged from v0.0.10
+│
+└── vscode/                              ← NEW (this version)
+    ├── package.json                     publisher "Upstream17", themes x2
+    ├── themes/warmday-{light,dark}.json ~500 workbench keys + 16 ANSI + 26 tokens
+    ├── icon.png                         split canvas (cream / dark, two suns)
+    ├── assets/swatches-{light,dark}.png
+    ├── assets/preview.{html,png}        side-by-side rendered VS Code window
+    ├── tools/build-themes.py            ONE palette table -> both JSON + contrast report
+    ├── tools/make-assets.py             icon + swatches from the same table
+    ├── README.md                        install / build / contrast table
+    └── CHANGELOG.md
+```
+
+### Verification
+
+| Claim | Evidence |
+|---|---|
+| Manifest validates, image/icon rules pass | `vsce package` → 11 files, 50.02 KB, no warnings |
+| Installed in VS Code (default user-data) | `code --list-extensions` → `upstream17.warmday@0.1.0` |
+| Installed in Antigravity | `~/.antigravity-ide/extensions/upstream17.warmday-0.1.0/` copied from VS Code's dir |
+| Both polarities render correctly | `assets/preview.png` — side-by-side mock editor: cream paper + 橙 + 墨绿 on left, cool night + 橙红 + blue on right; tokens visibly distinct in both; layout intact |
+| Generator is auditable | `python vscode/tools/build-themes.py` re-emits both JSONs and prints the contrast table (all roles ≥ 4.5:1 except the two documented deviations: light numbers 2.08:1 and light comments 4.08:1) |
+
+### Phase 2 publishing — what's left
+
+Not yet done — these require the user's own accounts + explicit go-ahead:
+
+| Step | What it needs | Effort |
+|---|---|---|
+| Microsoft Marketplace publisher | Free MS account + Azure DevOps org + Personal Access Token (`Marketplace ▸ Manage` scope, organization = `All accessible organizations`) | ~20 min, once |
+| `vsce login Upstream17 && vsce publish` | The PAT above; no review gate for themes | seconds |
+| Eclipse Foundation account + Open VSX namespace | Free, sign the publisher agreement | ~5 min |
+| `ovsx publish warmday-0.1.0.vsix` | Same `publisher.name` (`Upstream17.warmday`) on both registries is required by Open VSX ("Preserving Identity") | seconds |
+| GitHub repository | Push `v0.1.0` so the listing's `repository.url` and README links resolve. PATs retire 2026-12-01; Entra ID is the future-proof path. | minutes |
+
+`warmday` is not yet taken on either registry (verified 2026-09-15, gallery API +
+`https://open-vsx.org/api/-/search?query=warmday`). `v0.0.10` Hermes state is
+unchanged.
 
 ### The shape (user requirement: "统一叫 warmday，不要后缀，保留双极性")
 
