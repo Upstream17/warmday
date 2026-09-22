@@ -1,0 +1,61 @@
+{
+  "name": "warmday",
+  "displayName": "WarmDay",
+  "description": "暖日 WarmDay — cream paper light theme and a cool lamplight dark theme, one warm palette in two moods. Inspired by a Google Antigravity window; not affiliated with Google.",
+  "version": "0.1.0",
+  "publisher": "Upstream17",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color theme",
+    "light theme",
+    "dark theme",
+    "warm",
+    "cream",
+    "paper",
+    "burnt orange",
+    "antigravity",
+    "beige",
+    "minimal",
+    "warm light",
+    "warm dark",
+    "eyecare"
+  ],
+  "galleryBanner": {
+    "color": "#FAF4E5",
+    "theme": "light"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Upstream17/warmday.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Upstream17/warmday/issues"
+  },
+  "homepage": "https://github.com/Upstream17/warmday#readme",
+  "contributes": {
+    "themes": [
+      {
+        "label": "WarmDay Light",
+        "uiTheme": "vs",
+        "path": "./themes/warmday-light.json"
+      },
+      {
+        "label": "WarmDay Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/warmday-dark.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "python tools/build-themes.py",
+    "package": "vsce package"
+  }
+}

@@ -5,6 +5,26 @@
 
 ---
 
+## Handoff — read this first (next session)
+
+**State**: all work is on disk in this repo and installed into `$HERMES_HOME`, but **nothing is
+committed** — `git status` shows modified `CHANGELOG.md` / `STATUS.md` /
+`desktop-plugin/warmday-theme/plugin.js` / `hermes/install.{sh,ps1}` / `hermes/warmday.yaml` and a
+deleted `hermes/warmday-dark.yaml`.
+
+1. **Start Phase 2** (below): build `vscode/` — that is the publishable artifact and the whole
+   point of the project. Everything Hermes-side is done and verified.
+2. **Open asks for the user** (do not decide these yourself):
+   - commit + tag `v0.0.9` / `v0.0.10`? (repo convention is one tag per version)
+   - `display.interface: cli → tui`? (only way to get real light-terminal adaptation; the classic
+     CLI is now authored dark, which is correct for this machine)
+   - restart the desktop app once so the installer plugin writes the desktop card.
+3. **Do not re-investigate**: the CLI-vs-TUI polarity split, the `background:`-pins-polarity trap,
+   and the `listAllThemes()` precedence lever are all documented below with file:line-level
+   evidence. Re-deriving them is how the last session burned a day.
+
+---
+
 ## Current state
 
 > **v0.0.10: ONE theme named `warmday` (no suffix), readable on each surface it actually serves. Phase 2 (VS Code extension) next.**

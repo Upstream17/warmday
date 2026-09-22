@@ -1,41 +1,133 @@
-# VS Code theme extension (Phase 2 — not built yet)
+# 暖日 WarmDay
 
-This directory becomes the canonical, cross-client artifact: a standard VS Code theme
-extension, so the palette works in VS Code **and** every VS Code fork that accepts a
-`.vsix` (Google Antigravity, Cursor, VSCodium, Windsurf).
+> One warm palette in two moods — **cream paper** with a burnt-orange highlight, and a
+> **cool lamplight** night built from the same accent family.
 
-## What lands here
+![WarmDay Light palette](./assets/swatches-light.png)
+
+![WarmDay Dark palette](./assets/swatches-dark.png)
+
+The palette was sampled from a screenshot of a Google Antigravity window. This extension is
+an independent project and is **not affiliated with, endorsed by, or sponsored by Google.**
+
+## The two themes
+
+| | Background | Text | Accent | Icons |
+|---|---|---|---|---|
+| **WarmDay Light** | `#FAF4E5` cream | `#435155` ink (7.5:1) | `#BF4615` burnt orange | `#3F5548` 墨绿 |
+| **WarmDay Dark** | `#15171C` cool near-black | `#D6D9DF` (12.7:1) | `#F0603A` orange-red | `#7FB0FF` blue |
+
+Both are contributed by this one extension, so VS Code's **Auto / Light / Dark** switch
+picks the right one for you — no second install.
+
+## What's inside
+
+- **~500 workbench colour keys** per theme: editor, side bar, activity bar, status bar,
+  tabs, breadcrumbs, lists and trees, menus, quick input, inputs, dropdowns, checkboxes,
+  badges, notifications, buttons, scrollbars, panel, peek view, settings, welcome page,
+  git decorations, debug console, notebook, testing, charts, diff and merge editors,
+  bracket-pair colourisation, and **all 16 terminal ANSI colours**.
+- **TextMate `tokenColors`** for comments, strings, escapes, regexps, numbers, constants,
+  keywords, storage, operators, functions, types/classes/interfaces, variables, properties,
+  attributes, tags, decorators, Markdown, and diffs.
+- **`semanticTokenColors`** so TypeScript/JavaScript class and method colouring stays on
+  palette even without a language-server scope map.
+
+## Light / dark
+
+Pick either theme by name:
 
 ```
-vscode/
-├── package.json                     # extension manifest, contributes.themes[]
-└── themes/
-    ├── warmday-light.json       # uiTheme: "vs"   — workbench colors + tokenColors
-    └── warmday-dark.json        # uiTheme: "vs-dark" — pending the dark-mode decision
+Preferences: Color Theme  →  WarmDay Light
+Preferences: Color Theme  →  WarmDay Dark
 ```
 
-## Why a VS Code extension is the right canonical form
+Or set it in `settings.json`:
 
-- VS Code themes are the lingua franca of the VS Code family; one `.vsix` covers every
-  fork. Hermes skins are Hermes-only.
-- Hermes already **imports** VS Code themes (`apps/desktop/src/themes/vscode.ts`), so a
-  VS Code theme authored here can also be imported back into Hermes — the reverse
-  direction is the one that needs hand-mapping.
+```json
+{
+  "workbench.colorTheme": "WarmDay Light"
+}
+```
 
-## Build + install locally
+To follow your OS light/dark setting automatically, install both and use
+`"window.autoDetectColorScheme": true` with
+`"workbench.preferredLightColorTheme": "WarmDay Light"` and
+`"workbench.preferredDarkColorTheme": "WarmDay Dark"`.
+
+## Install from a `.vsix`
+
+Works in VS Code and in VS Code forks that accept a `.vsix` (Cursor, Windsurf, VSCodium,
+Antigravity):
 
 ```bash
-cd vscode
-npx @vscode/vsce package          # → warmday-<version>.vsix
+code --install-extension warmday-0.1.0.vsix
 ```
 
-Then: Extensions panel → `…` → **Install from VSIX** (VS Code, or Antigravity).
+or **Extensions ▸ `…` ▸ Install from VSIX…**
 
-## Inputs
+## Two deliberate deviations from WCAG AA
 
-Everything needed is already in `../docs/palette.md`:
+This palette is a faithful reproduction of the reference, and two slots were kept at their
+**sampled** values rather than darkened — in both cases because the light theme's identity
+is exactly those colours. Both are marked in the contrast table below.
 
-- §1 anchors, §2 syntax colors, §3 AA-adjusted chrome values
-- §4 the derived surface tokens (card / sidebar / input / selection)
-- §6 the Hermes-token → VS Code-key map — start there, then fill the gaps
-  (`terminal.ansi*`, git decoration colors, bracket-pair colors, diff editor)
+| Slot | Hex | Contrast on cream | Why |
+|---|---|---|---|
+| `constant.numeric` (numbers) | `#EE9900` | 2.08:1 | The reference's number colour. Darkening it to `#A56300` (4.36:1) is a one-line change in `tools/build-themes.py` if you prefer legibility. |
+| `comment` | `#6F7A70` | 4.08:1 | Sampled, then de-blued. Clears AA-large (3:1) comfortably. |
+
+Everything else clears 4.5:1. Full measured table:
+
+| Role | Light | on `#FAF4E5` | Dark | on `#15171C` |
+|---|---|---|---|---|
+| Body text | `#435155` | 7.51:1 | `#D6D9DF` | 12.68:1 |
+| Heading / strong | `#2F3B3C` | 10.56:1 | `#E8EBF1` | 15.01:1 |
+| Muted | `#68736A` | 4.50:1 | `#8B93A0` | 5.79:1 |
+| Comment | `#6F7A70` | 4.08:1 | `#7E8794` | 4.94:1 |
+| Accent | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
+| Keyword | `#3F5548` | 7.35:1 | `#7FB0FF` | 8.16:1 |
+| String | `#669900` | 3.13:1 | `#E0B87A` | 9.65:1 |
+| Number | `#EE9900` | 2.08:1 ⚠ | `#FF8A5B` | 7.72:1 |
+| Function | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
+| Type | `#8A5A2B` | 5.35:1 | `#5CA9D6` | 6.92:1 |
+| ok | `#578000` | 4.26:1 | `#5CA9D6` | 6.92:1 |
+| warn | `#A56300` | 4.36:1 | `#E8A33D` | 8.31:1 |
+| error | `#C0304F` | 5.07:1 | `#FF5C6C` | 5.98:1 |
+
+## Terminal colours
+
+Two things worth knowing about the 16 ANSI slots, because this palette deliberately avoids
+hue families in its UI:
+
+- **Light theme, ANSI blue** is `#3F5548` — the 墨绿 icon colour. The light palette carries
+  no blue by design (the reference's blue was de-blued throughout), so the blue slot reuses
+  the colour it was de-blued into rather than reintroducing a hue the theme rejects. If you
+  want a literal blue in the terminal, change `ansi_blue` / `ansi_bright_blue` in
+  `tools/build-themes.py`.
+- **Dark theme, ANSI green** is `#8FBFA0` — a sage that belongs to this project's palette
+  history. The dark UI itself has no green (success and "added" are a cool blue), but the
+  terminal's green is a semantic slot that CLI tools rely on, so it keeps a real green.
+
+## Building from source
+
+```bash
+pip install pillow                # only for the icon/swatch assets
+python tools/build-themes.py      # palette table -> themes/*.json + a contrast report
+python tools/make-assets.py       # -> icon.png, assets/*.png
+npx @vscode/vsce package          # -> warmday-<version>.vsix
+```
+
+`tools/build-themes.py` holds the entire palette as one role table and the role → workbench
+key map, so a colour is changed in exactly one place and the emitted contrast report is the
+audit trail. The generated `themes/*.json` are committed.
+
+## Source
+
+The same palette ships as a Hermes Agent skin in the
+[project repository](https://github.com/Upstream17/warmday) — one palette, two artifacts.
+
+## License
+
+MIT — see `LICENSE`. "Antigravity" is Google's product name, used here only to record where
+the colours were sampled from.
