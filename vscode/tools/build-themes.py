@@ -65,10 +65,22 @@ PALETTE = {
         "warn": "#A56300",        # adjusted — 4.36:1
         "error": "#C0304F",       # adjusted — 5.07:1
         # syntax
+        #  NOTE (v0.1.1) — three fixes, chosen by maximising the WORST CIE76 dE
+        #  across the seven syntax roles, not by eye:
+        #   * `kw` left the muted 墨绿 #3F5548. It measured H145 S0.26 V0.33 against
+        #     body ink #435155 at H193 S0.21 V0.33 — same lightness, same
+        #     saturation — and the pair scored dE 11.5, which is why `def` and a
+        #     parameter read as one block. #1C7A4A keeps the green (the original
+        #     intent) at dE 42.7 from the ink. The 墨绿 #3F5548 stays as the
+        #     workbench ICON colour, which is what it was always for.
+        #   * `comment` is now a muted green (the user's call: comments read green
+        #     in both polarities). #57755B beats #4E7355 by lifting the weakest
+        #     pair from dE 19.7 to 23.2. Italic does the rest.
+        #   New hexes for this artifact: #1C7A4A, #57755B.
         "str": "#669900",         # sampled, verbatim
         "num": "#EE9900",         # sampled, verbatim — 2.08:1 (fidelity over AA)
-        "kw": "#3F5548",          # de-blued from sampled #0077AA
-        "comment": "#6F7A70",     # de-blued from #708090 — 4.08:1
+        "kw": "#1C7A4A",          # deep saturated green — dE 42.7 from body ink
+        "comment": "#57755B",     # muted green, italic
         "func": "#BF4615",        # accent — functions carry the brand colour
         "type": "#8A5A2B",        # shell_dollar — warm brown, 5.35:1
         "shell": "#8A5A2B",
@@ -125,12 +137,27 @@ PALETTE = {
         "warn": "#E8A33D",
         "error": "#FF5C6C",
         # syntax
+        #  NOTE (v0.1.1): dark carried only TWO hues — keyword #7FB0FF and type
+        #  #5CA9D6 were both blue (dE 21.9); function #F0603A and number #FF8A5B
+        #  were both orange (dE 17.3). Sampled from the user's Python screenshot
+        #  the file rendered as blue + orange + white and nothing else.
+        #  Fixes, picked by maximising the WORST pair over all seven roles:
+        #   * `type` -> #E8A33D amber, an EXISTING project hex (ui_warn). Moving it
+        #     to teal scored the same worst-pair but cost an extra new hex and
+        #     collided with the green comment, so amber wins.
+        #   * `num` -> #D291C8 plum, off the function orange (dE 84.5 -> was 17.3,
+        #     now 71.1) and off the keyword blue (dE 38.2).
+        #   * `comment` -> #8FBFA0, the project's own dark-side sage, italic —
+        #     the user's "comments stay green" call, and it now holds in both
+        #     polarities.
+        #  New hex for this artifact: #D291C8. Worst pair overall: 26.2
+        #  (type amber vs string tan — same hue, separated by chroma).
         "str": "#E0B87A",
-        "num": "#FF8A5B",
+        "num": "#D291C8",          # plum — was #FF8A5B (dE 17.3 from func)
         "kw": "#7FB0FF",
-        "comment": "#7E8794",
+        "comment": "#8FBFA0",      # project sage, italic
         "func": "#F0603A",
-        "type": "#5CA9D6",
+        "type": "#E8A33D",         # amber (existing hex) — was #5CA9D6 (blue pair)
         "shell": "#E0B87A",
         # diff
         "diff_add_line": "#1A2430",
@@ -642,7 +669,7 @@ KEYMAP: list[tuple[str, object]] = [
     ("charts.yellow", "warn"),
     ("charts.orange", "accent"),
     ("charts.green", "ok"),
-    ("charts.purple", "type"),
+    ("charts.purple", "num"),
     ("notebook.cellBorderColor", "border"),
     ("notebook.cellEditorBackground", "bg"),
     ("notebook.focusedCellBorder", "accent"),
@@ -723,24 +750,34 @@ TOKEN_COLORS = [
     {"name": "String escape", "scope": ["constant.character.escape", "constant.character.entity"],
      "role": "accent_strong"},
     {"name": "Regular expression", "scope": ["string.regexp"], "role": "str"},
-    {"name": "Number, constant", "scope": ["constant.numeric", "constant.language", "constant.other"],
+    {"name": "Number, constant", "scope": ["constant.numeric", "constant.language",
+                                           "constant.language.boolean", "constant.other",
+                                           "constant.language.python"],
      "role": "num"},
-    {"name": "Keyword, storage", "scope": ["keyword", "storage", "storage.type", "storage.modifier",
-                                          "keyword.control", "keyword.operator.new",
-                                          "punctuation.definition.keyword"],
+    {"name": "Keyword, storage", "scope": ["keyword", "storage", "storage.type",
+                                          "storage.modifier", "keyword.control",
+                                          "keyword.operator.new", "punctuation.definition.keyword",
+                                          "storage.type.function"],
      "role": "kw"},
-    {"name": "Operator", "scope": ["keyword.operator", "punctuation.separator", "punctuation.terminator"],
+    {"name": "Operator", "scope": ["keyword.operator", "punctuation.separator",
+                                   "punctuation.terminator"],
      "role": "muted_fg"},
-    {"name": "Function", "scope": ["entity.name.function", "support.function", "meta.function-call"],
+    {"name": "Function", "scope": ["entity.name.function", "support.function",
+                                   "support.function.builtin", "meta.function-call",
+                                   "meta.function-call.generic"],
      "role": "func"},
     {"name": "Type, class, interface", "scope": ["entity.name.type", "entity.name.class",
                                                  "support.class", "support.type",
+                                                 "support.type.exception",
                                                  "entity.name.struct", "entity.name.enum",
                                                  "entity.name.namespace", "entity.name.module",
-                                                 "storage.type.annotation"],
+                                                 "storage.type.annotation",
+                                                 "meta.type.annotation", "variable.annotation"],
      "role": "type"},
-    {"name": "Variable and parameter", "scope": ["variable", "variable.parameter", "variable.other",
-                                                 "entity.name.variable", "meta.definition.variable"],
+    {"name": "Variable and parameter", "scope": ["variable", "variable.parameter",
+                                                 "variable.other", "variable.other.readwrite",
+                                                 "entity.name.variable", "meta.definition.variable",
+                                                 "meta.function.parameters"],
      "role": "fg"},
     {"name": "Property, field", "scope": ["variable.other.property", "variable.other.object.property",
                                           "entity.name.tag.yaml", "support.type.property-name"],
@@ -792,6 +829,44 @@ def ratio(fg: str, bg: str) -> float:
     a_, b_ = luminance(fg), luminance(bg)
     hi, lo = max(a_, b_), min(a_, b_)
     return (hi + 0.05) / (lo + 0.05)
+
+
+def _hsv(hex6: str) -> tuple[float, float, float]:
+    """(hue 0-360, saturation 0-1, value 0-1)."""
+    r, g, b = (int(hex6[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    mx, mn = max(r, g, b), min(r, g, b)
+    d = mx - mn
+    if d == 0:
+        hue = 0.0
+    elif mx == r:
+        hue = 60 * (((g - b) / d) % 6)
+    elif mx == g:
+        hue = 60 * ((b - r) / d + 2)
+    else:
+        hue = 60 * ((r - g) / d + 4)
+    return hue, (d / mx if mx else 0.0), mx
+
+
+def _lab(hex6: str) -> tuple[float, float, float]:
+    """sRGB -> CIE L*a*b* (D65)."""
+    def f(c: float) -> float:
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    r, g, b = (f(int(hex6[i:i + 2], 16) / 255) for i in (1, 3, 5))
+    x = r * 0.4124 + g * 0.3576 + b * 0.1805
+    y = r * 0.2126 + g * 0.7152 + b * 0.0722
+    z = r * 0.0193 + g * 0.1192 + b * 0.9505
+
+    def g_(t: float) -> float:
+        return t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+
+    fx, fy, fz = g_(x / 0.95047), g_(y / 1.0), g_(z / 1.08883)
+    return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
+
+
+def _de(a: tuple[float, float, float], b: tuple[float, float, float]) -> float:
+    """CIE76 colour difference. < ~20 means two tokens can read as one colour."""
+    return sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
 
 
 # ---------------------------------------------------------------------------
@@ -875,9 +950,35 @@ def report(kind: str) -> None:
           f"{ratio(pal['fg'], pal['panel_bg']):5.2f}:1")
     print(f"  {'text on accent_bg':26s} {pal['fg_strong']} on {pal['accent_bg']}  "
           f"{ratio(pal['fg_strong'], pal['accent_bg']):5.2f}:1")
-    # selection text sanity
-    print(f"  {'number on editor bg (fidelity)':26s} {pal['num']}  "
-          f"{ratio(pal['num'], pal['bg']):5.2f}:1  <- documented deviation")
+
+    # ---- syntax separation audit ----------------------------------------
+    # v0.1.0 shipped with `def` (kw) and a parameter (fg) at the SAME lightness
+    # and the SAME saturation — dE 11.5 — so they rendered as one block of dark
+    # slate; and the dark theme had two blues (dE 21.9) and two oranges (dE 17.3).
+    # All of it was invisible in a contrast table, because every hex cleared AA.
+    # Legibility is a CONTRAST question; distinguishability is a HUE CHROMATICITY
+    # question. This prints both.
+    print(f"  --- syntax separation (CIE76 dE between every role pair) ---")
+    roles = [("var", "fg"), ("kw", "kw"), ("str", "str"), ("num", "num"),
+             ("func", "func"), ("type", "type"), ("comment", "comment")]
+    labs = {name: _lab(pal[role]) for name, role in roles}
+    for name, role in roles:
+        h, s, v = _hsv(pal[role])
+        print(f"    {name:8s} {pal[role]}  H{h:5.0f} S{s:.2f} V{v:.2f}")
+    worst = (999.0, None)
+    warn = []
+    for i, (na, _) in enumerate(roles):
+        for nb, _ in roles[i + 1:]:
+            d = _de(labs[na], labs[nb])
+            if d < worst[0]:
+                worst = (d, (na, nb))
+            if d < 20.0:
+                warn.append(f"    WEAK  {na:8s} vs {nb:8s}  dE {d:5.1f}")
+    print("\n".join(warn) if warn else "    every role pair is dE >= 20")
+    print(f"    weakest pair: {worst[1][0]} vs {worst[1][1]}  dE {worst[0]:.1f} "
+          f"(the number that decides whether two tokens are separable)")
+
+
 
 
 def main() -> None:

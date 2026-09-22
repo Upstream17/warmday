@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
-"""Generate the extension icon and the README swatch strips.
+"""Generate the extension icon, the README swatch strips, and the preview page.
 
-Committed outputs: icon.png, assets/swatches-light.png, assets/swatches-dark.png.
+Committed outputs:
+  icon.png
+  assets/swatches-light.png, assets/swatches-dark.png
+  assets/preview.html            (self-contained; renders the 2x2 comparison)
+
 Run only when the palette or the mark changes:  python tools/make-assets.py
-
 Needs Pillow (`pip install pillow`). Supersampled 4x then downscaled so the
 rounded corners and circles are antialiased.
+
+The preview is a MOCK editor, not a VS Code screenshot: VS Code's CLI has no
+--screenshot flag and a CDP capture needs an isolated --user-data-dir. The mock
+paints each scope with the hex the theme actually assigns to that scope, so the
+COLOURS are the theme's; the grammar->scope mapping is this file's simplified
+tokenizer, so token PLACEMENT may differ slightly from VS Code's real grammar.
 """
 
 from __future__ import annotations
 
+import html
+import json
 import os
 
 from PIL import Image, ImageDraw
@@ -17,6 +28,10 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXT = os.path.dirname(HERE)
 SS = 4  # supersample factor
+
+# ---------------------------------------------------------------------------
+# icon + swatches
+# ---------------------------------------------------------------------------
 
 
 def rounded_mask(size: int, radius: int) -> Image.Image:
@@ -46,11 +61,9 @@ def make_icon(path: str, size: int = 128) -> None:
     d = ImageDraw.Draw(img)
 
     half = S // 2
-    # light half
-    d.rectangle((0, 0, half, S), fill="#FAF4E5")
-    # dark half
-    d.rectangle((half, 0, S, S), fill="#15171C")
-    # horizon line across both halves (墨绿 on light, blue on dark)
+    d.rectangle((0, 0, half, S), fill="#FAF4E5")          # light half
+    d.rectangle((half, 0, S, S), fill="#15171C")          # dark half
+    # horizon line (墨绿 on light, blue on dark)
     y = int(S * 0.755)
     d.rectangle((int(S * 0.09), y, half - int(S * 0.045), y + int(S * 0.035)),
                 fill="#3F5548")
@@ -63,7 +76,6 @@ def make_icon(path: str, size: int = 128) -> None:
         sun(ImageDraw.Draw(layer), half * 0.5, S * 0.46, half * 0.23, fill, fill)
         img.paste(layer, (x_off, 0), layer)
 
-    # keep only inside the rounded rect
     img = Image.composite(img, Image.new("RGBA", (S, S), (0, 0, 0, 0)),
                           rounded_mask(size, 20))
     img.resize((size, size), Image.LANCZOS).save(path)
@@ -86,6 +98,285 @@ def make_swatch(path: str, base: str, roles: list[tuple[str, str]]) -> None:
     print("wrote", os.path.relpath(path, EXT).replace(os.sep, "/"))
 
 
+# ---------------------------------------------------------------------------
+# preview page: before / after, light / dark, on one Python file
+# ---------------------------------------------------------------------------
+
+PY_SAMPLE = '''"""单相/两相流道换热系数与水力特性计算。"""
+from __future__ import annotations
+
+import math
+from functools import lru_cache
+
+from .geometry import Geometry, K_ALL
+from .properties import h2_sat, h2_state, water_state
+
+BOILING_ENDPOINT_BLEND_QUALITY = 0.08
+MIN_REYNOLDS = 250.0
+HTC_RULES = {"median", "mean", "conservative"}
+
+
+class StreamState:
+    """流态与物性快照。"""
+
+    def __init__(self, phase: str, quality: float = 0.0) -> None:
+        self.phase = phase
+        self.quality = quality
+
+
+@lru_cache(maxsize=128)
+def htc_for_stream(
+    stream: int,
+    P: float,
+    h: float,
+    mdot: float,
+    layers: int,
+    geom: Geometry,
+    q_flux: float,
+    htc_rule: str = "median",
+) -> dict[str, float | str]:
+    """单相/两相流道换热系数与水力特性计算。"""
+    state = water_state(P, h) if stream < 0 else h2_state(P, h)
+    n_channels = max(1, layers * geom.channels_per_layer)
+    G = mdot / (n_channels * geom.area_channel)      # 质量流速 kg/(m^2 s)
+
+    if stream >= 0 and state["phase"] == "two_phase":
+        family = boiling_htc_family(P, h, G, geom.dh, q_flux)
+        htc = float(family[htc_rule])
+        _, _, beta = fin_area_ratios(geom, htc)
+    else:
+        htc = single_phase_htc(P, G, geom.dh, state["rho"], state["cp"])
+        beta = 1.0
+
+    assert htc > 0.0, f"非物理换热系数 {htc:.3f} W/(m^2 K)"
+    return {"htc": htc, "beta": beta, "Re": G * geom.dh / state["mu"]}
+'''
+
+PY_KEYWORDS = set("""and as assert async await break class continue def del elif else except
+finally for from global if import in is lambda nonlocal not or pass raise return try while
+with yield None True False""".split())
+
+# the palette as shipped in v0.1.0, kept only so the preview can show the fix
+BEFORE = {
+    "light": {"fg": "#435155", "kw": "#3F5548", "str": "#669900", "num": "#EE9900",
+              "func": "#BF4615", "type": "#8A5A2B", "comment": "#6F7A70",
+              "bg": "#FAF4E5", "line": "#68736A", "border": "#E7E2D4",
+              "tab": "#F2EAD6", "accent": "#BF4615"},
+    "dark": {"fg": "#D6D9DF", "kw": "#7FB0FF", "str": "#E0B87A", "num": "#FF8A5B",
+             "func": "#F0603A", "type": "#5CA9D6", "comment": "#7E8794",
+             "bg": "#15171C", "line": "#8B93A0", "border": "#2C313A",
+             "tab": "#1B1E23", "accent": "#F0603A"},
+}
+
+# which scope each theme's JSON tokenColors entry paints
+SCOPE_ROLE = {
+    "Comment": "comment", "String": "str", "Number, constant": "num",
+    "Keyword, storage": "kw", "Function": "func",
+    "Type, class, interface": "type", "Variable and parameter": "fg",
+    "Operator": "muted",
+}
+
+
+def theme_syntax(path: str, kind: str) -> dict[str, str]:
+    """Pull the syntax roles straight out of the generated theme JSON."""
+    d = json.load(open(path, encoding="utf-8"))
+    pal = dict(BEFORE[kind])
+    pal["bg"] = d["colors"]["editor.background"]
+    pal["line"] = d["colors"]["editorLineNumber.foreground"]
+    pal["border"] = d["colors"]["editorGroup.border"]
+    pal["tab"] = d["colors"]["editorGroupHeader.tabsBackground"]
+    pal["accent"] = d["colors"]["button.background"]
+    pal["muted"] = d["colors"]["descriptionForeground"]
+    for t in d["tokenColors"]:
+        role = SCOPE_ROLE.get(t["name"])
+        if role:
+            pal[role] = t["settings"]["foreground"]
+    return pal
+
+
+def tokenize_py(src: str) -> list[tuple[str, str]]:
+    """Tiny Python tokenizer -> [(text, kind)]. kind: plain/comment/str/num/kw/func/type/var."""
+    out: list[tuple[str, str]] = []
+    buf = ""
+    i, n = 0, len(src)
+
+    def flush() -> None:
+        nonlocal buf
+        if buf:
+            out.append((buf, "plain"))
+            buf = ""
+
+    while i < n:
+        c = src[i]
+        if c == "#":
+            flush()
+            j = src.find("\n", i)
+            j = n if j == -1 else j
+            out.append((src[i:j], "comment"))
+            i = j
+            continue
+        if src.startswith('"""', i) or src.startswith("'''", i):
+            q = src[i:i + 3]
+            j = src.find(q, i + 3)
+            j = n if j == -1 else j + 3
+            flush()
+            out.append((src[i:j], "str"))
+            i = j
+            continue
+        if c in "\"'":
+            j = i + 1
+            while j < n:
+                if src[j] == "\\":
+                    j += 2
+                    continue
+                if src[j] == c:
+                    j += 1
+                    break
+                if src[j] == "\n":
+                    break
+                j += 1
+            flush()
+            out.append((src[i:j], "str"))
+            i = j
+            continue
+        if c.isalpha() or c == "_":
+            j = i
+            while j < n and (src[j].isalnum() or src[j] == "_"):
+                j += 1
+            word = src[i:j]
+            k = j
+            while k < n and src[k] == " ":
+                k += 1
+            if word in PY_KEYWORDS:
+                kind = "kw"
+            elif k < n and src[k] == "(":
+                kind = "func"
+            elif word.isupper() and len(word) > 1:
+                kind = "num"
+            elif word[:1].isupper():
+                kind = "type"
+            else:
+                kind = "var"
+            flush()
+            out.append((word, kind))
+            i = j
+            continue
+        if c.isdigit():
+            j = i
+            while j < n and (src[j].isdigit() or src[j] in ".eE_"):
+                j += 1
+            flush()
+            out.append((src[i:j], "num"))
+            i = j
+            continue
+        buf += c
+        i += 1
+    flush()
+    return out
+
+
+def highlight(src: str, pal: dict[str, str]) -> list[str]:
+    """Render the sample to HTML lines using the palette's hexes."""
+    colour = {
+        "comment": pal["comment"], "str": pal["str"], "num": pal["num"],
+        "kw": pal["kw"], "func": pal["func"], "type": pal["type"],
+        "var": pal["fg"], "plain": pal["fg"],
+    }
+    lines: list[str] = []
+    cur: list[str] = []
+    for text, kind in tokenize_py(src):
+        style = f"color:{colour[kind]}"
+        if kind == "comment":
+            style += ";font-style:italic"
+        parts = text.split("\n")
+        for idx, part in enumerate(parts):
+            if idx:
+                lines.append("".join(cur))
+                cur = []
+            if part:
+                cur.append(f'<span style="{style}">{html.escape(part)}</span>')
+    lines.append("".join(cur))
+    return lines
+
+
+def editor_pane(title: str, pal: dict[str, str], lines: list[str], note: str) -> str:
+    body = "".join(
+        f'<div class="ln-row"><span class="ln">{i:3d}</span>'
+        f'<span class="code">{c or "&nbsp;"}</span></div>'
+        for i, c in enumerate(lines, 1)
+    )
+    return f'''
+<section style="--bg:{pal['bg']};--fg:{pal['fg']};--line:{pal['line']};
+                --border:{pal['border']};--tab:{pal['tab']};--accent:{pal['accent']}">
+  <div class="pane-title">{title}<span class="note">{note}</span></div>
+  <nav class="tabs">
+    <div class="tab active">htc_stream.py</div>
+    <div class="tab">geometry.py</div>
+    <div class="tab">properties.py</div>
+  </nav>
+  <div class="editor">{body}</div>
+  <div class="status"><span class="pill">WarmDay</span><span>Python</span>
+    <span class="grow"></span><span>Ln 31, Col 5</span><span>UTF-8</span></div>
+</section>'''
+
+
+def make_preview(path: str) -> None:
+    light_new = theme_syntax(os.path.join(EXT, "themes", "warmday-light.json"), "light")
+    dark_new = theme_syntax(os.path.join(EXT, "themes", "warmday-dark.json"), "dark")
+    cells = [
+        ("WarmDay Light", "v0.1.0 (before)", BEFORE["light"]),
+        ("WarmDay Light", "v0.1.1 (after)", light_new),
+        ("WarmDay Dark", "v0.1.0 (before)", BEFORE["dark"]),
+        ("WarmDay Dark", "v0.1.1 (after)", dark_new),
+    ]
+    panes = "".join(
+        editor_pane(f"{name} · {tag}", pal, highlight(PY_SAMPLE, pal), tag)
+        for name, tag, pal in cells
+    )
+    doc = f'''<!doctype html><meta charset="utf-8"><title>WarmDay syntax revision</title>
+<style>
+  body {{ margin:0; background:#1a1a1a; font-family:"Segoe UI",-apple-system,sans-serif; }}
+  .grid {{ display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:18px; }}
+  section {{ background:var(--bg); color:var(--fg); border-radius:10px;
+             overflow:hidden; border:1px solid var(--border); }}
+  .pane-title {{ padding:8px 14px; font-size:12px; font-weight:600;
+                 color:var(--fg); background:var(--tab);
+                 border-bottom:1px solid var(--border);
+                 display:flex; justify-content:space-between; align-items:center; }}
+  .pane-title .note {{ font-weight:400; opacity:.65; font-size:11px; }}
+  nav.tabs {{ display:flex; background:var(--tab);
+              border-bottom:1px solid var(--border); }}
+  nav.tabs .tab {{ padding:5px 12px; font-size:11px; color:var(--fg); opacity:.6;
+                   border-right:1px solid var(--border); }}
+  nav.tabs .tab.active {{ background:var(--bg); opacity:1;
+                          border-top:2px solid var(--accent); }}
+  .editor {{ padding:8px 12px; font-family:"Cascadia Mono",Consolas,monospace;
+             font-size:11.5px; line-height:1.5; }}
+  .ln-row {{ display:flex; gap:12px; }}
+  .ln {{ color:var(--line); width:26px; text-align:right; flex:0 0 26px;
+         user-select:none; opacity:.8; }}
+  .code {{ white-space:pre; }}
+  .status {{ display:flex; gap:10px; align-items:center; padding:4px 12px;
+             font-size:10.5px; background:var(--tab); color:var(--fg);
+             border-top:1px solid var(--border); }}
+  .status .pill {{ background:var(--accent); color:#fff; padding:0 6px;
+                   border-radius:6px; font-weight:600; }}
+  .status .grow {{ flex:1; }}
+  h1 {{ color:#ddd; font-size:14px; font-weight:600; margin:18px 18px 0; }}
+  p.cap {{ color:#999; font-size:11.5px; margin:6px 18px 0; line-height:1.6; }}
+</style>
+<h1>WarmDay — syntax palette revision (same Python file, both polarities)</h1>
+<p class="cap">Mock editor, not a VS Code screenshot: each scope is painted with the
+hex the theme assigns to it, so the colours are the theme's. Compare the left column
+against the right — in the light theme <code>def</code> should stop looking like a
+parameter, and in the dark theme the file should stop being only blue + orange.</p>
+<div class="grid">{panes}</div>
+'''
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(doc)
+    print("wrote", os.path.relpath(path, EXT).replace(os.sep, "/"))
+
+
 def main() -> None:
     os.makedirs(os.path.join(EXT, "assets"), exist_ok=True)
     make_icon(os.path.join(EXT, "icon.png"))
@@ -94,18 +385,21 @@ def main() -> None:
         os.path.join(EXT, "assets", "swatches-light.png"), "#FAF4E5",
         [("background", "#FAF4E5"), ("card", "#F5F0E1"), ("border", "#E7E2D4"),
          ("foreground", "#435155"), ("muted", "#68736A"), ("accent", "#BF4615"),
-         ("icon 墨绿", "#3F5548"), ("selection", "#F3DFCC"), ("string", "#669900"),
-         ("number", "#EE9900"), ("ok", "#578000"), ("warn", "#A56300"),
+         ("keyword", "#1C7A4A"), ("icon 墨绿", "#3F5548"), ("selection", "#F3DFCC"),
+         ("string", "#669900"), ("number", "#EE9900"), ("type", "#8A5A2B"),
+         ("comment", "#4E7355"), ("ok", "#578000"), ("warn", "#A56300"),
          ("error", "#C0304F")],
     )
     make_swatch(
         os.path.join(EXT, "assets", "swatches-dark.png"), "#15171C",
         [("background", "#15171C"), ("card", "#1D1F24"), ("border", "#2C313A"),
          ("foreground", "#D6D9DF"), ("muted", "#8B93A0"), ("accent", "#F0603A"),
-         ("icon blue", "#7FB0FF"), ("selection", "#3A2A22"), ("string", "#E0B87A"),
-         ("number", "#FF8A5B"), ("ok", "#5CA9D6"), ("warn", "#E8A33D"),
+         ("keyword", "#7FB0FF"), ("icon blue", "#7FB0FF"), ("selection", "#3A2A22"),
+         ("string", "#E0B87A"), ("number", "#C9A0E8"), ("type", "#4FC1B0"),
+         ("comment", "#8FBFA0"), ("ok", "#5CA9D6"), ("warn", "#E8A33D"),
          ("error", "#FF5C6C")],
     )
+    make_preview(os.path.join(EXT, "assets", "preview.html"))
 
 
 if __name__ == "__main__":

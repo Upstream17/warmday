@@ -27,9 +27,27 @@ deleted `hermes/warmday-dark.yaml`.
 
 ## Current state
 
-> **v0.1.0: VS Code theme extension shipped. `warmday-0.1.0.vsix` (50 KB) builds clean,
-> installs into VS Code and Antigravity, and renders both polarities correctly.**
-> Hermes skin + desktop plugin unchanged from v0.0.10.
+> **v0.1.1: VS Code theme extension, syntax palette revised after the user's own Python
+> screenshot.** `warmday-0.1.1.vsix` (57.6 KB) builds clean and is installed in VS Code and
+> Antigravity. Hermes skin + desktop plugin unchanged from v0.0.10.
+
+### v0.1.1 — what changed and why (the user's screenshot was the spec)
+
+| Defect (measured by pixel-sampling the user's screenshots) | Fix |
+|---|---|
+| Light: `def` and a parameter looked like one colour. keyword `#3F5548` vs ink `#435155` = **ΔE 11.5** (same V, same S) | keyword → **`#1C7A4A`** (ΔE 42.7). Still green — the slot's original intent — just actually saturated |
+| Dark: the file was blue + orange + white. `type` vs `kw` ΔE 21.9; `num` vs `func` ΔE 17.3 | `type` → **`#E8A33D`** amber, `num` → **`#D291C8`** plum. Six hue families instead of two |
+| Comments were cool grey in dark, grey-green in light | Both **green** (user's call): light `#57755B`, dark `#8FBFA0`, italic |
+
+**Process fix**: `tools/build-themes.py` now prints a **CIE76 ΔE separation table** next to
+the contrast table and names the weakest role pair. v0.1.0 passed every contrast check while
+shipping two tokens that rendered identically — contrast asks "can I read it", ΔE asks "can
+I tell it apart". Both themes now report **every pair ΔE ≥ 20** (weakest: light 23.2, dark
+26.2).
+
+Three hexes are new to the project (`#1C7A4A`, `#57755B`, `#D291C8`) and are labelled in the
+generator. Everything else is a user-given, sampled, or already-existing project hex.
+`#3F5548` 墨绿 remains the light **workbench icon** colour; only the token keyword slot moved.
 
 ### What's in the repo
 

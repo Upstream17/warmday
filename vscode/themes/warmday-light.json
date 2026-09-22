@@ -400,7 +400,7 @@
     "symbolIcon.functionForeground": "#BF4615",
     "symbolIcon.interfaceForeground": "#8A5A2B",
     "symbolIcon.keyForeground": "#435155",
-    "symbolIcon.keywordForeground": "#3F5548",
+    "symbolIcon.keywordForeground": "#1C7A4A",
     "symbolIcon.methodForeground": "#BF4615",
     "symbolIcon.moduleForeground": "#8A5A2B",
     "symbolIcon.namespaceForeground": "#8A5A2B",
@@ -438,7 +438,7 @@
     "charts.yellow": "#A56300",
     "charts.orange": "#BF4615",
     "charts.green": "#578000",
-    "charts.purple": "#8A5A2B",
+    "charts.purple": "#EE9900",
     "notebook.cellBorderColor": "#E7E2D4",
     "notebook.cellEditorBackground": "#FAF4E5",
     "notebook.focusedCellBorder": "#BF4615",
@@ -510,7 +510,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#6F7A70",
+        "foreground": "#57755B",
         "fontStyle": "italic"
       }
     },
@@ -549,7 +549,9 @@
       "scope": [
         "constant.numeric",
         "constant.language",
-        "constant.other"
+        "constant.language.boolean",
+        "constant.other",
+        "constant.language.python"
       ],
       "settings": {
         "foreground": "#EE9900"
@@ -564,10 +566,11 @@
         "storage.modifier",
         "keyword.control",
         "keyword.operator.new",
-        "punctuation.definition.keyword"
+        "punctuation.definition.keyword",
+        "storage.type.function"
       ],
       "settings": {
-        "foreground": "#3F5548"
+        "foreground": "#1C7A4A"
       }
     },
     {
@@ -586,7 +589,9 @@
       "scope": [
         "entity.name.function",
         "support.function",
-        "meta.function-call"
+        "support.function.builtin",
+        "meta.function-call",
+        "meta.function-call.generic"
       ],
       "settings": {
         "foreground": "#BF4615"
@@ -599,11 +604,14 @@
         "entity.name.class",
         "support.class",
         "support.type",
+        "support.type.exception",
         "entity.name.struct",
         "entity.name.enum",
         "entity.name.namespace",
         "entity.name.module",
-        "storage.type.annotation"
+        "storage.type.annotation",
+        "meta.type.annotation",
+        "variable.annotation"
       ],
       "settings": {
         "foreground": "#8A5A2B"
@@ -615,8 +623,10 @@
         "variable",
         "variable.parameter",
         "variable.other",
+        "variable.other.readwrite",
         "entity.name.variable",
-        "meta.definition.variable"
+        "meta.definition.variable",
+        "meta.function.parameters"
       ],
       "settings": {
         "foreground": "#435155"
@@ -722,7 +732,7 @@
         "markup.quote"
       ],
       "settings": {
-        "foreground": "#6F7A70",
+        "foreground": "#57755B",
         "fontStyle": "italic"
       }
     },
@@ -807,10 +817,10 @@
     "property": "#435155",
     "variable.readonly": "#EE9900",
     "property.readonly": "#EE9900",
-    "keyword": "#3F5548",
-    "modifier": "#3F5548",
+    "keyword": "#1C7A4A",
+    "modifier": "#1C7A4A",
     "operator": "#68736A",
-    "comment": "#6F7A70",
+    "comment": "#57755B",
     "string": "#669900",
     "number": "#EE9900",
     "regexp": "#669900",

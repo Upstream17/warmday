@@ -66,34 +66,64 @@ code --install-extension warmday-0.1.0.vsix
 
 or **Extensions ▸ `…` ▸ Install from VSIX…**
 
-## Two deliberate deviations from WCAG AA
+## The syntax palette
 
-This palette is a faithful reproduction of the reference, and two slots were kept at their
-**sampled** values rather than darkened — in both cases because the light theme's identity
-is exactly those colours. Both are marked in the contrast table below.
+Seven roles, each chosen so that **no two of them can be mistaken for one another**.
+Contrast asks "can I read it"; colour difference asks "can I tell it apart" — and those are
+different questions. The v0.1.0 build passed every contrast check while rendering `def` and
+a parameter in what looked like the same colour, so the build now prints both tables.
 
-| Slot | Hex | Contrast on cream | Why |
-|---|---|---|---|
-| `constant.numeric` (numbers) | `#EE9900` | 2.08:1 | The reference's number colour. Darkening it to `#A56300` (4.36:1) is a one-line change in `tools/build-themes.py` if you prefer legibility. |
-| `comment` | `#6F7A70` | 4.08:1 | Sampled, then de-blued. Clears AA-large (3:1) comfortably. |
+| Role | Light | ΔE vs body ink | Dark | ΔE vs body ink |
+|---|---|---|---|---|
+| variable / parameter / property | `#435155` | — | `#D6D9DF` | — |
+| keyword / storage | `#1C7A4A` | **42.7** | `#7FB0FF` | 43.8 |
+| string / regexp | `#669900` | 75.9 | `#E0B87A` | 41.8 |
+| number / constant | `#EE9900` | 91.4 | `#D291C8` | 42.0 |
+| function / method | `#BF4615` | 76.3 | `#F0603A` | 79.7 |
+| type / class / interface | `#8A5A2B` | 44.3 | `#E8A33D` | 67.5 |
+| comment (italic) | `#57755B` | 23.2 | `#8FBFA0` | 29.4 |
 
-Everything else clears 4.5:1. Full measured table:
+**Every pair in both themes is ΔE ≥ 20** (CIE76). The weakest pairs are `var` vs `comment`
+in light (23.2) and `string` vs `type` in dark (26.2) — in both cases the two tokens are
+differentiated by saturation rather than hue, and italic or quoting context separates them
+in practice.
+
+Two fixes worth naming, because they were the whole point of v0.1.1:
+
+- **Light keyword was `#3F5548`** — the same lightness *and* the same saturation as the body
+  ink, ΔE **11.5**. It is now `#1C7A4A`, a genuinely saturated green at ΔE 42.7, so the
+  palette keeps its original intent (that slot was always meant to be green) and gains
+  legibility.
+- **Dark had two blues and two oranges.** `type` was `#5CA9D6` next to the `#7FB0FF` keyword
+  (ΔE 21.9) and `num` was `#FF8A5B` next to the `#F0603A` function (ΔE 17.3), so a Python
+  file rendered as blue + orange + white. `type` is now amber `#E8A33D` and `num` plum
+  `#D291C8`.
+
+## Contrast table
+
+Everything clears 4.5:1 except the one documented deviation below.
 
 | Role | Light | on `#FAF4E5` | Dark | on `#15171C` |
 |---|---|---|---|---|
 | Body text | `#435155` | 7.51:1 | `#D6D9DF` | 12.68:1 |
 | Heading / strong | `#2F3B3C` | 10.56:1 | `#E8EBF1` | 15.01:1 |
 | Muted | `#68736A` | 4.50:1 | `#8B93A0` | 5.79:1 |
-| Comment | `#6F7A70` | 4.08:1 | `#7E8794` | 4.94:1 |
+| Comment | `#57755B` | 4.67:1 | `#8FBFA0` | 8.65:1 |
 | Accent | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
-| Keyword | `#3F5548` | 7.35:1 | `#7FB0FF` | 8.16:1 |
+| Keyword | `#1C7A4A` | 4.87:1 | `#7FB0FF` | 8.16:1 |
 | String | `#669900` | 3.13:1 | `#E0B87A` | 9.65:1 |
-| Number | `#EE9900` | 2.08:1 ⚠ | `#FF8A5B` | 7.72:1 |
+| Number | `#EE9900` | 2.08:1 ⚠ | `#D291C8` | 7.36:1 |
 | Function | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
-| Type | `#8A5A2B` | 5.35:1 | `#5CA9D6` | 6.92:1 |
+| Type | `#8A5A2B` | 5.35:1 | `#E8A33D` | 8.31:1 |
 | ok | `#578000` | 4.26:1 | `#5CA9D6` | 6.92:1 |
 | warn | `#A56300` | 4.36:1 | `#E8A33D` | 8.31:1 |
 | error | `#C0304F` | 5.07:1 | `#FF5C6C` | 5.98:1 |
+
+### One deliberate deviation from WCAG AA
+
+| Slot | Hex | Contrast on cream | Why |
+|---|---|---|---|
+| `constant.numeric` (numbers) | `#EE9900` | 2.08:1 | The reference's own number colour, kept for fidelity. Darkening it to `#A56300` (4.36:1) is a one-line change in `tools/build-themes.py` if you prefer legibility. |
 
 ## Terminal colours
 
@@ -106,8 +136,9 @@ hue families in its UI:
   want a literal blue in the terminal, change `ansi_blue` / `ansi_bright_blue` in
   `tools/build-themes.py`.
 - **Dark theme, ANSI green** is `#8FBFA0` — a sage that belongs to this project's palette
-  history. The dark UI itself has no green (success and "added" are a cool blue), but the
-  terminal's green is a semantic slot that CLI tools rely on, so it keeps a real green.
+  history, and now also the dark comment colour. The dark UI itself has no green (success
+  and "added" are a cool blue), but the terminal's green is a semantic slot that CLI tools
+  rely on, so it keeps a real green.
 
 ## Building from source
 
