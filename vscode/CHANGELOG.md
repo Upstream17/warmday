@@ -5,6 +5,43 @@ All notable changes to the **WarmDay** VS Code theme extension.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] — 2026-09-22
+
+Light number colour darkened out of the AA deviation it had carried since v0.1.0.
+
+### Changed
+
+- **Light `number` / `constant.numeric`: `#EE9900` → `#A35C00`.** The reference's own
+  amber had been kept verbatim as a documented fidelity-over-AA deviation at **2.08:1**.
+  The user called it ("数字确实有点亮，可以暗化"). This is the same colour at
+  V 0.93 → 0.64, hue 39° → 34° (a 5° drift), now **4.68:1 — it clears AA**.
+
+### Side effect, stated rather than hidden
+
+At that value the light number sits ΔE **3.8** from the light `warn` (`#A56300`) — a
+number and a warning squiggle now wear nearly the same amber. `warn` was left alone: it
+is a colour the user did not ask about, and moving it out of the amber family to restore
+the separation would be a larger, unrequested change.
+
+The alternative that fixes it is `#806C00` (olive, hue 51°): ΔE 22.9 from `warn`, worst
+pair 24.9 instead of 22.3 — but it is a hue change rather than a darkening, so it was not
+taken without asking. One word and it is a one-line change.
+
+### Not fixed (still AA-large, all pre-existing)
+
+Light `string` 3.13:1, `ok` 4.26:1, `warn` 4.36:1. All are sampled or previously adjusted
+values that the user has not asked to move.
+
+### Also
+
+- The light theme now has **no** colour below AA-large.
+- Light theme's weakest role pair is now `number` vs `type` at ΔE **22.3** (still above the
+  20 floor); dark is unchanged at 26.2 (`string` vs `type`).
+- Corrected four wrong ΔE cells that v0.1.2 shipped in `README.md` — the keyword row
+  carried the keyword-vs-comment value (106.0) instead of keyword-vs-ink (59.1), and the
+  type row carried type-vs-function (35.8) instead of type-vs-ink (44.3). All ΔE figures in
+  the docs are now copied from the build output.
+
 ## [0.1.2] — 2026-09-22
 
 Light keyword leaves the green family; both themes' comments are now real, saturated green.

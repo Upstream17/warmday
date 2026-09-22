@@ -84,10 +84,24 @@ PALETTE = {
         #  Effect: the light theme's weakest pair goes 23.2 -> 34.8, and the new
         #  bottleneck is func #BF4615 vs type #8A5A2B at 35.8 — two pre-existing
         #  user-given colours, i.e. nothing left to fix.
+        #   * `num` -> #A35C00. The user's own #EE9900 was kept verbatim through
+        #     v0.1.2 as a fidelity-over-AA deviation at 2.08:1; the user called
+        #     it ("数字确实有点亮，可以暗化"). This is that same amber at
+        #     V 0.93 -> 0.64 (H39 -> H34, a 5-degree drift) which clears AA at
+        #     4.68:1. The number is therefore no longer the light theme's worst
+        #     offender — but the light theme is NOT all-AA: string #669900 (3.13),
+        #     ok #578000 (4.26) and warn #A56300 (4.36) still sit in AA-large
+        #     territory and are all pre-existing sampled/adjusted values.
+        #     SIDE EFFECT, deliberate and reported: at this value the number sits
+        #     dE 3.8 from the light `warn` #A56300 — i.e. a number and a warning
+        #     squiggle now wear the same amber. The olive alternative #806C00
+        #     (H51) separates them at dE 22.9 and scores a better worst pair
+        #     (24.9 vs 22.3), but it is a hue change rather than a darkening, so
+        #     it was not taken without asking.
         #  (v0.1.1 had moved `kw` to #1C7A4A and `comment` to #57755B.)
-        #  New hexes for this artifact: #9B3D8F, #337A55.
+        #  New hexes for this artifact: #9B3D8F, #337A55, #A35C00.
         "str": "#669900",         # sampled, verbatim
-        "num": "#EE9900",         # sampled, verbatim — 2.08:1 (fidelity over AA)
+        "num": "#A35C00",         # sampled #EE9900 darkened — 4.68:1 (was 2.08:1)
         "kw": "#9B3D8F",          # plum — was #1C7A4A (green); dE 106 from comment
         "comment": "#337A55",     # vivid deep green — H149 = the 墨绿 hue, italic
         "func": "#BF4615",        # accent — functions carry the brand colour

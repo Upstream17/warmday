@@ -76,21 +76,24 @@ a parameter in what looked like the same colour, so the build now prints both ta
 | Role | Light | ΔE vs body ink | Dark | ΔE vs body ink |
 |---|---|---|---|---|
 | variable / parameter / property | `#435155` | — | `#D6D9DF` | — |
-| keyword / storage | `#9B3D8F` | **106.0** | `#7FB0FF` | 43.8 |
+| keyword / storage | `#9B3D8F` | 59.1 | `#7FB0FF` | 43.8 |
 | string / regexp | `#669900` | 75.9 | `#E0B87A` | 41.8 |
-| number / constant | `#EE9900` | 91.4 | `#D291C8` | 42.0 |
+| number / constant | `#A35C00` | 66.5 | `#D291C8` | 40.9 |
 | function / method | `#BF4615` | 76.3 | `#F0603A` | 79.7 |
-| type / class / interface | `#8A5A2B` | 35.8 | `#E8A33D` | 67.5 |
-| comment (italic) | `#337A55` | 34.8 | `#5FC98C` | 29.4 |
+| type / class / interface | `#8A5A2B` | 44.3 | `#E8A33D` | 67.5 |
+| comment (italic) | `#337A55` | 34.8 | `#5FC98C` | 52.6 |
 
-**Every pair in both themes is ΔE ≥ 26** (CIE76). The weakest pairs are `var` vs
-`comment` in light (34.8) and `string` vs `type` in dark (26.2) — in both cases the two
-tokens are differentiated by saturation rather than hue, and italic or quoting context
-separates them in practice. The light theme's new keyword (`#9B3D8F` plum) and the dark
-theme's numeral (`#D291C8` plum) are within one hue degree of each other — the plum family
-now reads across both polarities.
+Every number in this table is printed by `tools/build-themes.py` on each run — copy them
+from the build output, never retype them by hand.
 
-Two fixes worth naming, because they were the whole point of the v0.1.1 + v0.1.2 cycle:
+**Every pair in both themes is ΔE ≥ 22** (CIE76). The weakest pairs are light `num` vs
+`type` (22.3) and dark `string` vs `type` (26.2) — in both cases the two tokens are
+differentiated by saturation rather than hue, and italic or quoting context separates
+them in practice. The light theme's keyword (`#9B3D8F` plum) and the dark theme's numeral
+(`#D291C8` plum) are within one hue degree of each other — the plum family now reads
+across both polarities.
+
+Three fixes worth naming, because they were the whole point of the v0.1.1 → v0.1.3 cycle:
 
 - **Light keyword went green and back out.** v0.1.0 had it as `#3F5548`, the project's
   墨绿 — same lightness and saturation as the body ink (`#435155`), ΔE **11.5**, so `def`
@@ -103,6 +106,11 @@ Two fixes worth naming, because they were the whole point of the v0.1.1 + v0.1.2
   panel, weak for the colour a reader's eye scans first. Both are now a deeper, properly
   saturated green on the same hue (H149 light, H145 dark) as the project's 墨绿 brand.
   Light `#337A55`, dark `#5FC98C`.
+- **The light number colour now clears AA.** `#EE9900` was kept verbatim through v0.1.2
+  as a fidelity-over-AA deviation at **2.08:1**. It is now `#A35C00` — the same amber at
+  V 0.93 → 0.64 (hue 39° → 34°) — at **4.68:1**. Side effect: it now sits ΔE 3.8 from the
+  light `warn` colour, so a number and a warning squiggle wear nearly the same amber. The
+  olive `#806C00` avoids that (ΔE 22.9 from warn, better worst pair) but shifts the hue.
 - **Dark had two blues and two oranges.** `type` was `#5CA9D6` next to the `#7FB0FF` keyword
   (ΔE 21.9) and `num` was `#FF8A5B` next to the `#F0603A` function (ΔE 17.3), so a Python
   file rendered as blue + orange + white. `type` is now amber `#E8A33D` and `num` plum
@@ -121,18 +129,26 @@ Everything clears 4.5:1 except the one documented deviation below.
 | Accent | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
 | Keyword | `#9B3D8F` | 5.53:1 | `#7FB0FF` | 8.16:1 |
 | String | `#669900` | 3.13:1 | `#E0B87A` | 9.65:1 |
-| Number | `#EE9900` | 2.08:1 ⚠ | `#D291C8` | 7.36:1 |
+| Number | `#A35C00` | 4.68:1 | `#D291C8` | 7.36:1 |
 | Function | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
 | Type | `#8A5A2B` | 5.35:1 | `#E8A33D` | 8.31:1 |
 | ok | `#578000` | 4.26:1 | `#5CA9D6` | 6.92:1 |
 | warn | `#A56300` | 4.36:1 | `#E8A33D` | 8.31:1 |
 | error | `#C0304F` | 5.07:1 | `#FF5C6C` | 5.98:1 |
 
-### One deliberate deviation from WCAG AA
+### Contrast
 
-| Slot | Hex | Contrast on cream | Why |
-|---|---|---|---|
-| `constant.numeric` (numbers) | `#EE9900` | 2.08:1 | The reference's own number colour, kept for fidelity. Darkening it to `#A56300` (4.36:1) is a one-line change in `tools/build-themes.py` if you prefer legibility. |
+Every syntax role clears 4.5:1 **except** the light theme's string colour, which is
+sampled from the reference and kept: `string` 3.13:1. Three more light values sit in
+AA-large territory — `ok` 4.26:1, `warn` 4.36:1 — both pre-existing adjusted values.
+
+The number colour, which was the light theme's worst offender at **2.08:1** through
+v0.1.2, now clears AA at **4.68:1**.
+
+One consequence worth stating: at that value the light number (`#A35C00`) sits ΔE **3.8**
+from the light `warn` (`#A56300`) — a number and a warning squiggle now wear nearly the
+same amber. If that matters, the olive `#806C00` separates them at ΔE 22.9 and scores a
+better worst pair (24.9 vs 22.3), at the cost of shifting the hue from 34° to 51°.
 
 ## Terminal colours
 

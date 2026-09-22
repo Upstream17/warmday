@@ -356,9 +356,9 @@ def make_preview(path: str) -> None:
     dark_new = theme_syntax(os.path.join(EXT, "themes", "warmday-dark.json"), "dark")
     cells = [
         ("WarmDay Light", "v0.1.0 (what you first saw)", BEFORE["light"]),
-        ("WarmDay Light", "v0.1.2 (now)", light_new),
+        ("WarmDay Light", "v0.1.3 (now)", light_new),
         ("WarmDay Dark", "v0.1.0 (what you first saw)", BEFORE["dark"]),
-        ("WarmDay Dark", "v0.1.2 (now)", dark_new),
+        ("WarmDay Dark", "v0.1.3 (now)", dark_new),
     ]
     panes = "".join(
         editor_pane(f"{name} · {tag}", pal, highlight(PY_SAMPLE, pal), tag)
@@ -399,8 +399,9 @@ def make_preview(path: str) -> None:
 <h1>WarmDay — syntax palette revision (same Python file, both polarities)</h1>
 <p class="cap">Mock editor, not a VS Code screenshot: each scope is painted with the
 hex the theme assigns to it, so the colours are the theme's. Compare the left column
-against the right. Light: <code>def</code> is now plum instead of green, and comments
-are a real saturated green. Dark: numbers are plum and types amber, and comments are
+against the right. Light: <code>def</code> is now plum instead of green, comments
+are a real saturated green, and numbers are a darker amber (2.08:1 → 4.68:1).
+Dark: numbers are plum and types amber, and comments are
 no longer a grey sage. (v0.1.1, not shown, was the intermediate step that fixed the
 light keyword/ink collision with a green keyword — the user read it as the wrong
 colour family, which is what v0.1.2 answers.)</p>

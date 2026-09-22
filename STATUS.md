@@ -27,9 +27,34 @@ deleted `hermes/warmday-dark.yaml`.
 
 ## Current state
 
-> **v0.1.2: VS Code theme extension, syntax palette revised after the user's feedback
-> on the v0.1.1 build.** `warmday-0.1.2.vsix` (57.3 KB) builds clean and is installed in
-> VS Code and Antigravity. Hermes skin + desktop plugin unchanged from v0.0.10.
+> **v0.1.3: VS Code theme extension. Light number colour darkened out of the AA
+> deviation it had carried since v0.1.0.** `warmday-0.1.3.vsix` (58.8 KB) builds clean and
+> is installed in VS Code and Antigravity. Hermes skin + desktop plugin unchanged from
+> v0.0.10 (user: sync is not urgent).
+
+### v0.1.3 — what changed
+
+| Item | Before | After |
+|---|---|---|
+| Light `number` / `constant.numeric` | `#EE9900` at **2.08:1** — the one syntax role below AA, kept as a documented fidelity deviation since v0.1.0 | **`#A35C00`** at **4.68:1** — the same amber at V 0.93 → 0.64, hue 39° → 34° |
+
+User's words: "数字确实有点亮，可以暗化".
+
+**Reported side effect, not hidden**: the new number sits ΔE **3.8** from the light `warn`
+`#A56300`, so a number and a warning squiggle now wear nearly the same amber. `warn` was
+left alone (it is not a colour the user asked to move). The alternative `#806C00` (olive,
+hue 51°) separates them (ΔE 22.9) and scores a better worst pair (24.9 vs 22.3) — it is a
+one-line change if that coupling ever matters.
+
+**Light theme's weakest role pair: 34.8 → 22.3** (`number` vs `type`; still above the 20
+floor). Dark unchanged at 26.2 (`string` vs `type`).
+
+### Corrections in this release
+
+Four ΔE figures that v0.1.2 shipped in `vscode/README.md` were the wrong pair — the
+keyword row carried keyword-vs-comment (106.0) instead of keyword-vs-ink (59.1), and the
+type row carried type-vs-function (35.8) instead of type-vs-ink (44.3). All ΔE figures in
+the docs are now copied verbatim from the build output, and the README says so.
 
 ### v0.1.2 — what changed and why (in the user's words)
 
