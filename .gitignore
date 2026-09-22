@@ -6,6 +6,7 @@ desktop.ini
 # VS Code extension build output
 *.vsix
 vscode/node_modules/
+__pycache__/
 
 # Scratch
 *.log

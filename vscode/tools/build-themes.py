@@ -100,8 +100,22 @@ PALETTE = {
         #     it was not taken without asking.
         #  (v0.1.1 had moved `kw` to #1C7A4A and `comment` to #57755B.)
         #  New hexes for this artifact: #9B3D8F, #337A55, #A35C00.
+        #
+        #  v0.1.4 — `num` leaves amber for purple: #A35C00 -> #A932C7.
+        #  The user rejected the olive-gold family outright ("你这个橄榄金不好看")
+        #  and asked for red/purple. True red is not available at this hue budget:
+        #  near the light `error` #C0304F a red collapses — #8C2A38 (H351) measures
+        #  dE 19.4 from it, #8F2733 (H353) only 17.8, so a red number would read as
+        #  an error squiggle. Purple has the room (H288 S0.75 V0.78, 4.82:1) and is
+        #  the only family that also puts real distance between a number and `warn`:
+        #  dE 3.8 -> 119. That retires the v0.1.3 side effect where a number and a
+        #  warning squiggle wore the same amber.
+        #  Accepted cost: 4.82:1 is the lowest of the seven syntax roles, and the
+        #  light theme's bottleneck MOVES — weakest pair goes from 22.3 (num vs type)
+        #  to 32.6 (kw vs num), i.e. the number stops being the weak link and the
+        #  plum keyword becomes it. Net: every pair still clears dE 20.
         "str": "#669900",         # sampled, verbatim
-        "num": "#A35C00",         # sampled #EE9900 darkened — 4.68:1 (was 2.08:1)
+        "num": "#A932C7",         # v0.1.4 purple — replaces the amber #A35C00
         "kw": "#9B3D8F",          # plum — was #1C7A4A (green); dE 106 from comment
         "comment": "#337A55",     # vivid deep green — H149 = the 墨绿 hue, italic
         "func": "#BF4615",        # accent — functions carry the brand colour
@@ -987,7 +1001,13 @@ def report(kind: str) -> None:
     labs = {name: _lab(pal[role]) for name, role in roles}
     for name, role in roles:
         h, s, v = _hsv(pal[role])
-        print(f"    {name:8s} {pal[role]}  H{h:5.0f} S{s:.2f} V{v:.2f}")
+        # dE-vs-ink and dE-vs-warn are printed because the docs quote them; they
+        # used to be retyped by hand from a matrix nobody printed, which shipped
+        # four wrong cells in the v0.1.2 README. Paste, never retype.
+        d_ink = _de(labs[name], labs["var"])
+        d_warn = _de(labs[name], _lab(pal["warn"]))
+        print(f"    {name:8s} {pal[role]}  H{h:5.0f} S{s:.2f} V{v:.2f}"
+              f"   dE vs ink {d_ink:5.1f}   vs warn {d_warn:5.1f}")
     worst = (999.0, None)
     warn = []
     for i, (na, _) in enumerate(roles):

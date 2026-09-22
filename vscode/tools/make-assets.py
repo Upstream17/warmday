@@ -351,15 +351,34 @@ def editor_pane(title: str, pal: dict[str, str], lines: list[str], note: str) ->
 </section>'''
 
 
+def _contrast(hexv: str, bg: str) -> float:
+    def lum(x: str) -> float:
+        ch = [int(x[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        ch = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in ch]
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+    a, b = lum(hexv), lum(bg)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
+def _version() -> str:
+    """Read the version from package.json so the preview caption cannot drift."""
+    with open(os.path.join(EXT, "package.json"), encoding="utf-8") as fh:
+        return json.load(fh)["version"]
+
+
 def make_preview(path: str) -> None:
     light_new = theme_syntax(os.path.join(EXT, "themes", "warmday-light.json"), "light")
     dark_new = theme_syntax(os.path.join(EXT, "themes", "warmday-dark.json"), "dark")
+    now = f"v{_version()} (now)"
     cells = [
         ("WarmDay Light", "v0.1.0 (what you first saw)", BEFORE["light"]),
-        ("WarmDay Light", "v0.1.3 (now)", light_new),
+        ("WarmDay Light", now, light_new),
         ("WarmDay Dark", "v0.1.0 (what you first saw)", BEFORE["dark"]),
-        ("WarmDay Dark", "v0.1.3 (now)", dark_new),
+        ("WarmDay Dark", now, dark_new),
     ]
+    # Derived, never typed: hexes from the theme files, ratios computed.
+    lo, ln = BEFORE["light"]["num"], light_new["num"]
+    num_line = f"numbers go {lo} → {ln} ({_contrast(lo, '#FAF4E5'):.2f}:1 → {_contrast(ln, '#FAF4E5'):.2f}:1)"
     panes = "".join(
         editor_pane(f"{name} · {tag}", pal, highlight(PY_SAMPLE, pal), tag)
         for name, tag, pal in cells
@@ -399,12 +418,12 @@ def make_preview(path: str) -> None:
 <h1>WarmDay — syntax palette revision (same Python file, both polarities)</h1>
 <p class="cap">Mock editor, not a VS Code screenshot: each scope is painted with the
 hex the theme assigns to it, so the colours are the theme's. Compare the left column
-against the right. Light: <code>def</code> is now plum instead of green, comments
-are a real saturated green, and numbers are a darker amber (2.08:1 → 4.68:1).
-Dark: numbers are plum and types amber, and comments are
-no longer a grey sage. (v0.1.1, not shown, was the intermediate step that fixed the
-light keyword/ink collision with a green keyword — the user read it as the wrong
-colour family, which is what v0.1.2 answers.)</p>
+against the right. Light: <code>def</code> is plum instead of green, comments are a
+real saturated green, and {num_line}. Dark: numbers are plum and types amber, and
+comments are no longer a grey sage. (v0.1.1, not shown, was the intermediate step that
+fixed the light keyword/ink collision with a green keyword — the user read it as the
+wrong colour family, which is what v0.1.2 answers. v0.1.4 moved the light number off
+amber because an amber number and the amber warning colour were dE 3.8 apart.)</p>
 <div class="grid">{panes}</div>
 '''
     with open(path, "w", encoding="utf-8", newline="\n") as fh:

@@ -5,6 +5,60 @@ All notable changes to the **WarmDay** VS Code theme extension.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4] — 2026-09-22
+
+Light number leaves amber for purple, which retires the warning-colour collision v0.1.3 introduced.
+
+### Changed
+
+- **Light `number` / `constant.numeric`: `#A35C00` → `#A932C7`.** The user rejected the
+  amber/olive family outright ("你这个橄榄金不好看") and asked for red or purple. Red has no
+  room here: next to the light `error` `#C0304F` a red collapses — `#8C2A38` (H351) measures
+  ΔE **19.4** from it and `#8F2733` (H353) only **17.8**, so a red number would read as an
+  error squiggle. Purple has the headroom: H288 S0.75 V0.78, **4.82:1**.
+
+### Fixed
+
+- **The v0.1.3 warning collision is gone.** At `#A35C00` the light number sat ΔE **3.8** from
+  the light `warn` (`#A56300`) — a number and a warning squiggle wore the same colour. The
+  purple number sits ΔE **119.3** from `warn`.
+
+### Measured effect
+
+| | v0.1.3 | v0.1.4 |
+|---|---|---|
+| light `number` contrast | 4.68:1 | **4.82:1** |
+| light `number` ΔE vs `warn` | 3.8 | **119.3** |
+| light `number` ΔE vs body ink | 66.5 | **88.0** |
+| light weakest role pair | 22.3 (`num` vs `type`) | **32.6** (`kw` vs `num`) |
+
+Every role pair in both themes still clears ΔE 20. The bottleneck moved rather than closed:
+the light number stops being the weak link and the plum keyword becomes it.
+
+### Known open item (not changed here)
+
+- **Dark `type` and dark `warn` are the same hex** — `#E8A33D`, ΔE **0.0**. In the dark theme
+  a type name and a warning squiggle wear the same amber: the same defect class as the light
+  one fixed above, only total. Light has the milder version — `type` vs `warn` ΔE **23.0**,
+  `func` vs `warn` ΔE **26.4**. Left alone because `warn` is a colour the user has not asked
+  about.
+
+### Also
+
+- The build report now prints a **ΔE-vs-ink** and a **ΔE-vs-warn** column for every role, so
+  the README tables can be pasted instead of retyped. The v0.1.2 README shipped four wrong ΔE
+  cells precisely because that matrix was never printed anywhere.
+- `tools/make-assets.py` now reads the version from `package.json` and computes the preview
+  caption's hexes and ratios from the theme JSON, so the caption and the pane labels cannot
+  drift. The v0.1.3 caption still described the amber number.
+- Corrected a stale line in `README.md`: the dark terminal ANSI green was documented as
+  `#8FBFA0`, but it has been `#5FC98C` since v0.1.2.
+
+### Files
+
+- `warmday-0.1.4.vsix` — installed in VS Code and Antigravity
+- `vscode/assets/compare-v0.1.3-to-v0.1.4.png` — the two-pane side-by-side
+
 ## [0.1.3] — 2026-09-22
 
 Light number colour darkened out of the AA deviation it had carried since v0.1.0.

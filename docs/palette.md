@@ -183,51 +183,54 @@ contrast table alone would have shipped v0.1.0 as "verified".
 ### The revision
 
 Hexes chosen by maximising the **minimum** pairwise ΔE across the seven syntax roles,
-subject to each role clearing 4.5:1 on its own background. After v0.1.3 the bottleneck is
-light `number` `#A35C00` vs `type` `#8A5A2B` at **22.3** — the cost of pulling the number
-down to AA while keeping its amber hue next to a warm brown type. v0.1.2's 34.8 (var vs
-comment) is no longer the binding constraint.
+subject to each role clearing 4.5:1 on its own background. After v0.1.4 the bottleneck is
+light `kw` `#9B3D8F` vs `num` `#A932C7` at **32.6** — the number stopped being the weak link
+and the plum keyword became it. v0.1.3's 22.3 (number vs type) is no longer the binding
+constraint.
 
-| Role | v0.1.0 | v0.1.1 | v0.1.2 | v0.1.3 (now) |
-|---|---|---|---|---|
-| variable / parameter / property | `#435155` | `#435155` | `#435155` | `#435155` (unchanged, user-given) |
-| keyword / storage | `#3F5548` | `#1C7A4A` (green) | `#9B3D8F` (plum) | `#9B3D8F` (unchanged) |
-| string / regexp | `#669900` | `#669900` | `#669900` | `#669900` (unchanged) |
-| number / constant | `#EE9900` | `#EE9900` | `#EE9900` | **`#A35C00`** (AA: 2.08 → 4.68:1) |
-| function / method | `#BF4615` | `#BF4615` | `#BF4615` | `#BF4615` (unchanged) |
-| type / class / interface | `#8A5A2B` | `#8A5A2B` | `#8A5A2B` | `#8A5A2B` (unchanged) |
-| comment (italic) | `#6F7A70` | `#57755B` | `#337A55` | `#337A55` (unchanged) |
+| Role | v0.1.0 | v0.1.1 | v0.1.2 | v0.1.3 | v0.1.4 (now) |
+|---|---|---|---|---|---|
+| variable / parameter / property | `#435155` | `#435155` | `#435155` | `#435155` | `#435155` (unchanged, user-given) |
+| keyword / storage | `#3F5548` | `#1C7A4A` (green) | `#9B3D8F` (plum) | `#9B3D8F` | `#9B3D8F` (unchanged) |
+| string / regexp | `#669900` | `#669900` | `#669900` | `#669900` | `#669900` (unchanged) |
+| number / constant | `#EE9900` | `#EE9900` | `#EE9900` | `#A35C00` (AA: 2.08 → 4.68:1) | **`#A932C7`** (purple, 4.82:1, ΔE 119.3 from `warn`) |
+| function / method | `#BF4615` | `#BF4615` | `#BF4615` | `#BF4615` | `#BF4615` (unchanged) |
+| type / class / interface | `#8A5A2B` | `#8A5A2B` | `#8A5A2B` | `#8A5A2B` | `#8A5A2B` (unchanged) |
+| comment (italic) | `#6F7A70` | `#57755B` | `#337A55` | `#337A55` | `#337A55` (unchanged) |
 
 Dark theme:
 
-| Role | v0.1.0 | v0.1.1 | v0.1.2 | v0.1.3 (now) |
-|---|---|---|---|---|
-| variable / parameter / property | `#D6D9DF` | `#D6D9DF` | `#D6D9DF` | `#D6D9DF` (unchanged) |
-| keyword / storage | `#7FB0FF` | `#7FB0FF` | `#7FB0FF` | `#7FB0FF` (unchanged) |
-| string / regexp | `#E0B87A` | `#E0B87A` | `#E0B87A` | `#E0B87A` (unchanged) |
-| number / constant | `#FF8A5B` | `#D291C8` | `#D291C8` | `#D291C8` (unchanged) |
-| function / method | `#F0603A` | `#F0603A` | `#F0603A` | `#F0603A` (unchanged) |
-| type / class / interface | `#5CA9D6` | `#E8A33D` | `#E8A33D` | `#E8A33D` (unchanged) |
-| comment (italic) | `#7E8794` | `#8FBFA0` | `#5FC98C` | `#5FC98C` (vivid green) |
+| Role | v0.1.0 | v0.1.1 | v0.1.2 | v0.1.3 | v0.1.4 (now) |
+|---|---|---|---|---|---|
+| variable / parameter / property | `#D6D9DF` | `#D6D9DF` | `#D6D9DF` | `#D6D9DF` | `#D6D9DF` (unchanged) |
+| keyword / storage | `#7FB0FF` | `#7FB0FF` | `#7FB0FF` | `#7FB0FF` | `#7FB0FF` (unchanged) |
+| string / regexp | `#E0B87A` | `#E0B87A` | `#E0B87A` | `#E0B87A` | `#E0B87A` (unchanged) |
+| number / constant | `#FF8A5B` | `#D291C8` | `#D291C8` | `#D291C8` | `#D291C8` (unchanged) |
+| function / method | `#F0603A` | `#F0603A` | `#F0603A` | `#F0603A` | `#F0603A` (unchanged) |
+| type / class / interface | `#5CA9D6` | `#E8A33D` | `#E8A33D` | `#E8A33D` | `#E8A33D` (unchanged) |
+| comment (italic) | `#7E8794` | `#8FBFA0` | `#5FC98C` | `#5FC98C` | `#5FC98C` (vivid green) |
 
-Weakest pairs: light `number` vs `type` **22.3**, dark `string` vs `type` **26.2**; every
-other pair is above those. Contrast: keyword 5.53:1, number 4.68:1, comment 4.72:1 (light);
+Weakest pairs: light `kw` vs `num` **32.6**, dark `string` vs `type` **26.2**; every
+other pair is above those. Contrast: keyword 5.53:1, number 4.82:1, comment 4.72:1 (light);
 8.16 / 7.36 / 8.73 / 8.31:1 (dark).
 
 **The light theme is now free of any colour below AA-large**, but it is not all-AA: `string`
 3.13:1, `ok` 4.26:1 and `warn` 4.36:1 remain AA-large, all pre-existing sampled or adjusted
 values.
 
-**Known coupling**: at `#A35C00` the light number sits ΔE **3.8** from the light `warn`
-`#A56300` — a number and a warning squiggle wear nearly the same amber. `#806C00` (olive,
-hue 51°) separates them at ΔE 22.9 with a better worst pair (24.9 vs 22.3) and is the
-one-line alternative if that coupling ever matters.
+**The v0.1.3 coupling is resolved.** At `#A35C00` the light number sat ΔE **3.8** from the
+light `warn` `#A56300` — a number and a warning squiggle wore the same amber. `#A932C7` puts
+ΔE **119.3** between them. The same defect class is **still open elsewhere**: dark `type` and
+dark `warn` are literally the same hex (`#E8A33D`, ΔE **0.0**), and light `type` vs `warn` is
+ΔE **23.0** / `func` vs `warn` ΔE **26.4**. Left alone because `warn` is a colour the user has
+not asked about.
 
 Hexes new to this project (cumulative): `#1C7A4A` (v0.1.1, superseded), `#57755B` (v0.1.1,
 superseded), `#D291C8` (v0.1.1, kept), `#9B3D8F` (v0.1.2, kept), `#337A55` (v0.1.2, kept),
-`#5FC98C` (v0.1.2, kept), `#A35C00` (v0.1.3). Every other value is either the user's own
-colour, a sampled value, or an existing project hex that moved slot (`#E8A33D` was already
-`ui_warn` on the dark side).
+`#5FC98C` (v0.1.2, kept), `#A35C00` (v0.1.3, superseded), `#A932C7` (v0.1.4, kept). Every
+other value is either the user's own colour, a sampled value, or an existing project hex that
+moved slot (`#E8A33D` was already `ui_warn` on the dark side — which is exactly why the dark
+`type`/`warn` collision exists).
 
 ### Why the keyword went green and back out
 
