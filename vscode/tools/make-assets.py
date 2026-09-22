@@ -379,6 +379,8 @@ def make_preview(path: str) -> None:
     # Derived, never typed: hexes from the theme files, ratios computed.
     lo, ln = BEFORE["light"]["num"], light_new["num"]
     num_line = f"numbers go {lo} → {ln} ({_contrast(lo, '#FAF4E5'):.2f}:1 → {_contrast(ln, '#FAF4E5'):.2f}:1)"
+    dnum, dtype = dark_new["num"], dark_new["type"]
+    dark_line = f"numbers are {dnum} and types {dtype}"
     panes = "".join(
         editor_pane(f"{name} · {tag}", pal, highlight(PY_SAMPLE, pal), tag)
         for name, tag, pal in cells
@@ -419,11 +421,13 @@ def make_preview(path: str) -> None:
 <p class="cap">Mock editor, not a VS Code screenshot: each scope is painted with the
 hex the theme assigns to it, so the colours are the theme's. Compare the left column
 against the right. Light: <code>def</code> is plum instead of green, comments are a
-real saturated green, and {num_line}. Dark: numbers are plum and types amber, and
+real saturated green, and {num_line}. Dark: {dark_line}, and
 comments are no longer a grey sage. (v0.1.1, not shown, was the intermediate step that
 fixed the light keyword/ink collision with a green keyword — the user read it as the
 wrong colour family, which is what v0.1.2 answers. v0.1.4 moved the light number off
-amber because an amber number and the amber warning colour were dE 3.8 apart.)</p>
+amber because an amber number and the amber warning colour were dE 3.8 apart. v0.1.5
+moved the dark type off amber because it was the SAME hex as the dark warning colour,
+dE 0.0.)</p>
 <div class="grid">{panes}</div>
 '''
     with open(path, "w", encoding="utf-8", newline="\n") as fh:

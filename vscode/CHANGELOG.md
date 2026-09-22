@@ -5,6 +5,58 @@ All notable changes to the **WarmDay** VS Code theme extension.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.5] — 2026-09-22
+
+Dark `type` leaves amber for violet, breaking a collision where a type name and a warning
+mark were literally the same colour.
+
+### Changed
+
+- **Dark `type` / class / interface: `#E8A33D` → `#9C7BE8`.** `#E8A33D` was already the dark
+  `warn`, so one hex filled two unrelated slots and dark `type` vs `warn` measured ΔE **0.0**
+  — a type name and a warning squiggle wore identical amber. `warn` keeps the amber
+  ("warning = amber" is the universal convention, and the terminal's `ansi_yellow` follows
+  it); `type` is what moves. New value H258 S0.47 V0.91 at **5.47:1**.
+
+### Fixed
+
+- **A syntax token can no longer share a colour with UI chrome unnoticed.** The build's
+  separation audit only compared syntax roles against each other, so a token-vs-`warn`
+  collision was invisible to it — this one survived two releases and was found by a user
+  question. The report now prints, for each of `warn` / `error` / `ok`, the closest syntax
+  token and its ΔE, flagging anything under 20.
+
+### Measured effect
+
+| | v0.1.4 | v0.1.5 |
+|---|---|---|
+| dark `type` contrast | 8.31:1 | **5.47:1** |
+| dark `type` ΔE vs `warn` | **0.0** | **113.8** |
+| dark `type` ΔE vs body ink | 67.5 | 65.8 |
+| dark weakest role pair | 26.2 (`str` vs `type`) | **33.8** (`num` vs `type`) |
+
+Both themes now sit at ΔE ≥ 32 on their weakest pair, and — worth noticing — both
+bottlenecks are now inside the purple region: light plum keyword vs purple number (32.6),
+dark plum number vs violet type (33.8). The amber cluster is gone.
+
+### Found by the new check, not fixed
+
+- **Light `ok` vs light `string` is ΔE 12.6** — below the 20 floor. Both are anchored values
+  (`string #669900` is the user's sampled colour; `ok #578000` is an adjusted one), so this
+  is reported rather than changed. Next tightest, both clearing the floor: light `warn` vs
+  `type` 23.0, dark `warn` vs `str` 26.2.
+
+### Also
+
+- `tools/make-assets.py`'s preview caption now derives the dark line from the theme JSON
+  (`numbers are #D291C8 and types #9C7BE8`). The hand-written version still said "types
+  amber" one revision after that stopped being true.
+
+### Files
+
+- `warmday-0.1.5.vsix` — installed in VS Code and Antigravity
+- `vscode/assets/compare-v0.1.4-to-v0.1.5.png` — the two-pane side-by-side
+
 ## [0.1.4] — 2026-09-22
 
 Light number leaves amber for purple, which retires the warning-colour collision v0.1.3 introduced.

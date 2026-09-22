@@ -180,21 +180,33 @@ PALETTE = {
         #  colour a reader's eye scans first. H145 S0.53 V0.79 at 8.73:1 sits on
         #  the same hue as the light theme's new comment #337A55 (H149) and the
         #  project's 墨绿 (H145), so both polarities now name the same brand
-        #  green. dE 53.4 from the string tan, 72.6 from the type amber.
-        #  Dark's weakest pair stays str #E0B87A vs type #E8A33D at 26.2
-        #  (hue-identical, chroma-separated); no comment candidate moves it, so
-        #  the comment was picked on vividness, not on the metric.
+        #  green. dE 53.4 from the string tan.
         #  (v0.1.1 was the hue-spread fix: the theme carried only TWO families —
         #  kw #7FB0FF and type #5CA9D6 both blue at dE 21.9; func #F0603A and
-        #  num #FF8A5B both orange at dE 17.3. `type` -> #E8A33D amber, an
-        #  EXISTING project hex; `num` -> #D291C8 plum, dE 84.5 from func. The
-        #  file went from blue + orange + white to six hue families.)
+        #  num #FF8A5B both orange at dE 17.3. `num` -> #D291C8 plum, dE 84.5
+        #  from func. The file went from blue + orange + white to six families.)
+        #
+        #  v0.1.5 — `type` leaves amber for violet: #E8A33D -> #9C7BE8.
+        #  v0.1.1 had moved `type` to #E8A33D, "an EXISTING project hex" — and
+        #  THAT was the mistake: #E8A33D is also the dark `warn`. The same hex
+        #  filled two unrelated slots, so dark `type` vs `warn` measured dE 0.0
+        #  and a type name looked exactly like a warning squiggle. `warn` keeps
+        #  the amber ("warning = amber" is the universal convention, and the
+        #  terminal's ansi_yellow follows it); `type` is what moves.
+        #  Violet because every other family was worse HERE: pink/magenta
+        #  collapses against the plum number (dE 15.7-19.7) and teal — including
+        #  VS Code Dark+'s own type colour #4EC9B0 — lands dE 19.5 from the
+        #  comment green, just under the 20 floor. #9C7BE8 (H258 S0.47 V0.91)
+        #  is 5.47:1 and clears every other role by >= 33.8 — which becomes the
+        #  dark theme's new weakest pair (num vs type), up from 26.2.
+        #  Accepted cost: the dark theme now carries two purples — violet `type`
+        #  and plum `num`, dE 33.8 apart. Separated, but the same broad family.
         "str": "#E0B87A",
         "num": "#D291C8",          # plum — was #FF8A5B (dE 17.3 from func)
         "kw": "#7FB0FF",
         "comment": "#5FC98C",      # vivid green — H145, italic; was #8FBFA0
         "func": "#F0603A",
-        "type": "#E8A33D",         # amber (existing hex) — was #5CA9D6 (blue pair)
+        "type": "#9C7BE8",         # v0.1.5 violet — was #E8A33D (== dark `warn`)
         "shell": "#E0B87A",
         # diff
         "diff_add_line": "#1A2430",
@@ -1020,6 +1032,21 @@ def report(kind: str) -> None:
     print("\n".join(warn) if warn else "    every role pair is dE >= 20")
     print(f"    weakest pair: {worst[1][0]} vs {worst[1][1]}  dE {worst[0]:.1f} "
           f"(the number that decides whether two tokens are separable)")
+
+    # v0.1.5 — a syntax role can collide with UI CHROME, not only with another
+    # syntax role, and the matrix above cannot see it. Dark `type` and dark
+    # `warn` were the SAME hex (#E8A33D, dE 0.0) for two releases and it took a
+    # user question to surface it. `warn` is not decoration: it paints the warning
+    # squiggle, the modified-file name in the explorer, the unsaved-change gutter
+    # bar, the level-5 bracket and the Problems marker — so a token wearing it
+    # reads as a diagnostic. Print the closest token per chrome colour every run.
+    print("  --- syntax vs UI chrome (a token must not look like a warning) ---")
+    for uname, urole in (("warn", "warn"), ("error", "error"), ("ok", "ok")):
+        ul = _lab(pal[urole])
+        near = sorted((_de(labs[n], ul), n) for n, _ in roles)
+        d, who = near[0]
+        mark = "   <-- WEAK" if d < 20.0 else ""
+        print(f"    {uname:6s} {pal[urole]}  closest token {who:8s} dE {d:5.1f}{mark}")
 
 
 

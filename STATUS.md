@@ -7,7 +7,7 @@
 
 ## Handoff — read this first (next session)
 
-**State**: the VS Code extension is at **v0.1.4**, built, packaged, installed in VS Code and
+**State**: the VS Code extension is at **v0.1.5**, built, packaged, installed in VS Code and
 Antigravity, committed and tagged. `git status` is clean.
 
 1. **Publishing is the only thing left** in Phase 2 (see "Phase 2 publishing" below). It needs
@@ -16,9 +16,10 @@ Antigravity, committed and tagged. `git status` is clean.
    - register the Microsoft Marketplace publisher + Open VSX namespace, then `vsce publish` /
      `ovsx publish` (both, same `Upstream17.warmday` id)
    - push to a GitHub repo so the listing's `repository.url` resolves
-   - dark `type` and dark `warn` are the same hex (`#E8A33D`, ΔE 0.0) — a real defect of the
-     same class as the light one fixed in v0.1.4, but `warn` is a colour the user has not
-     asked about, so it was left alone. Ask before moving it.
+   - light `ok` `#578000` vs light `string` `#669900` is ΔE **12.6** — below the ΔE 20 floor,
+     and the only such pair left in either theme. Both values are anchored (`string` is the
+     user's sampled reference colour, `ok` is an adjusted one), so it is reported, not fixed.
+     Ask before moving either.
    - Hermes skin sync is deferred ("Hermes 同步可以不急").
 3. **Do not re-investigate**: the CLI-vs-TUI polarity split, the `background:`-pins-polarity
    trap, and the `listAllThemes()` precedence lever are all documented below with
@@ -28,30 +29,46 @@ Antigravity, committed and tagged. `git status` is clean.
 
 ## Current state
 
-> **v0.1.4: VS Code theme extension. Light number colour moved from amber to purple,
-> which retires the warning-colour collision v0.1.3 introduced.** `warmday-0.1.4.vsix`
+> **v0.1.5: VS Code theme extension. Dark `type` moved off amber, breaking a collision where
+> a type name and a warning mark were literally the same colour.** `warmday-0.1.5.vsix`
 > builds clean and is installed in VS Code and Antigravity. Hermes skin + desktop plugin
 > unchanged from v0.0.10 (user: sync is not urgent).
 
-### v0.1.4 — what changed
+### v0.1.5 — what changed
 
 | Item | Before | After |
 |---|---|---|
-| Light `number` / `constant.numeric` | `#A35C00` at 4.68:1 — an amber that sat ΔE **3.8** from the light `warn` `#A56300` | **`#A932C7`** at **4.82:1** (H288 S0.75 V0.78) — ΔE **119.3** from `warn` |
+| Dark `type` / class / interface | `#E8A33D` at 8.31:1 — **the same hex as dark `warn`**, ΔE **0.0** | **`#9C7BE8`** violet at **5.47:1** (H258 S0.47 V0.91) — ΔE **113.8** from `warn` |
 
-User's words: "数字能换成偏红色，紫色的形式吗，你这个橄榄金不好看".
+User's words: "看起来紫罗兰最好看" (picking violet from four rendered candidates).
 
-**Why purple and not red** — measured, not aesthetic. Next to the light `error` `#C0304F`, a
-red collapses: `#8C2A38` (H351) measures ΔE **19.4** from it and `#8F2733` (H353) only
-**17.8**, so a red number would read as an error squiggle. Purple has the headroom.
+**Root cause**: v0.1.1 moved dark `type` to `#E8A33D` described as "an EXISTING project hex".
+That hex is also dark `warn` — so one hex filled two unrelated slots and a type name wore the
+same colour as the warning squiggle, the modified-file name, the unsaved-change gutter bar
+and the Problems marker. `warn` keeps the amber in both polarities ("warning = amber" is the
+universal convention and `ansi_yellow` follows it); `type` is what moves.
 
-**Light theme's weakest role pair: 22.3 → 32.6** (`kw` vs `num`). The bottleneck moved rather
-than closed — the number stops being the weak link and the plum keyword becomes it. Every
-pair in both themes still clears ΔE 20. Dark unchanged at 26.2 (`string` vs `type`).
+**Why violet**: pink/magenta collapses against the plum number (ΔE 15.7–19.7), and teal —
+including VS Code Dark+'s own type colour `#4EC9B0` — measures ΔE **19.5** from this theme's
+comment green, just under the floor. Accepted cost: the dark theme now carries two purples
+(violet type, plum number) at ΔE 33.8.
 
-**Still open, same defect class**: dark `type` and dark `warn` are literally the same hex
-(`#E8A33D`, ΔE **0.0**). Light's milder version: `type` vs `warn` ΔE **23.0**, `func` vs
-`warn` ΔE **26.4**.
+**The audit itself was the real defect.** `tools/build-themes.py` compared syntax roles only
+against each other, so a token-vs-`warn` collision was mathematically invisible — which is
+how a ΔE 0.0 pair shipped for two releases. It now prints the closest syntax token for each
+of `warn` / `error` / `ok` and flags anything under 20.
+
+**Weakest role pair**: dark 26.2 → **33.8** (`num` vs `type`). Light unchanged at 32.6
+(`kw` vs `num`). Both bottlenecks are now inside the purple region; the amber cluster is gone.
+
+### v0.1.4 — what changed (previous)
+
+| Item | Before | After |
+|---|---|---|
+| Light `number` / `constant.numeric` | `#A35C00` at 4.68:1 — an amber that sat ΔE **3.8** from the light `warn` `#A56300` | `#A932C7` at **4.82:1** (H288 S0.75 V0.78) — ΔE **119.3** from `warn` |
+
+User's words: "数字能换成偏红色，紫色的形式吗，你这个橄榄金不好看". Red was not available —
+next to the light `error` `#C0304F` a red collapses (`#8C2A38` ΔE 19.4, `#8F2733` ΔE 17.8).
 
 ### v0.1.3 — what changed (superseded by v0.1.4)
 
@@ -59,8 +76,7 @@ pair in both themes still clears ΔE 20. Dark unchanged at 26.2 (`string` vs `ty
 |---|---|---|
 | Light `number` / `constant.numeric` | `#EE9900` at **2.08:1** — the one syntax role below AA, kept as a documented fidelity deviation since v0.1.0 | `#A35C00` at **4.68:1** — the same amber at V 0.93 → 0.64, hue 39° → 34° |
 
-User's words: "数字确实有点亮，可以暗化". That value sat ΔE 3.8 from the light `warn`
-`#A56300`; v0.1.4 is what answered it.
+User's words: "数字确实有点亮，可以暗化".
 
 ### Corrections carried forward
 
@@ -131,12 +147,12 @@ warmday/
 
 | Claim | Evidence |
 |---|---|
-| Manifest validates, image/icon rules pass | `npx @vscode/vsce package` → clean, no warnings |
-| Installed in VS Code (default user-data) | `code --list-extensions` → `upstream17.warmday@0.1.4` |
-| Installed in Antigravity | `~/.antigravity-ide/extensions/upstream17.warmday-0.1.4/` copied from VS Code's dir |
+| Manifest validates, image/icon rules pass | `npx @vscode/vsce package` → 11 files, no warnings |
+| Installed in VS Code (default user-data) | `code --list-extensions` → `upstream17.warmday@0.1.5` |
+| Installed in Antigravity | `~/.antigravity-ide/extensions/upstream17.warmday-0.1.5/` copied from VS Code's dir (`diff -q` → identical) |
 | Both polarities render | `assets/preview.png` — side-by-side MOCK editor, painted with the theme's own hexes. **It is a mock, not a VS Code screenshot** (see below) |
-| Generator is auditable | `python vscode/tools/build-themes.py` re-emits both JSONs and prints the contrast + ΔE tables; every role pair ΔE ≥ 20 in both polarities |
-| The number colour really changed in the artifact | pixel census of `assets/compare-v0.1.3-to-v0.1.4.png`: `#A35C00` 269 px in the left pane, `#A932C7` 278 px in the right pane |
+| Generator is auditable | `python vscode/tools/build-themes.py` re-emits both JSONs and prints the contrast table, the ΔE matrix, the weakest pair, the per-role ΔE-vs-ink / ΔE-vs-warn columns, and the syntax-vs-chrome check. Every role pair ΔE ≥ 20 in both polarities |
+| The dark `type` colour really changed in the artifact | pixel census of `assets/compare-v0.1.4-to-v0.1.5.png`: `#E8A33D` 547 px (left pane's type + the warn strips in both panes), `#9C7BE8` 151 px (right pane's type only) |
 | The user can see it | the `.vsix` is installed in their VS Code; only they can confirm the rendered result |
 
 **Real VS Code screenshots are impossible in this environment.** `code --screenshot` is not a
@@ -265,4 +281,5 @@ desktop-plugin/warmday-theme/          ← ONE installer (the desktop card, both
 | 2026-09-22 | 2 | `v0.1.2` — light keyword → plum `#9B3D8F`; both comments → real saturated green; swatches became JSON-derived | weakest light pair 23.2 → 34.8 |
 | 2026-09-22 | 2 | `v0.1.3` — light number darkened `#EE9900` → `#A35C00` (2.08 → 4.68:1) | introduced a ΔE 3.8 collision with `warn` |
 | 2026-09-22 | 2 | **`v0.1.4` — light number → purple `#A932C7` (4.82:1), ΔE 119.3 from `warn`; build now prints ΔE-vs-ink / ΔE-vs-warn; preview caption de-drifted** | weakest light pair 22.3 → 32.6; dark `type`/`warn` collision found and left open |
+| 2026-09-22 | 2 | **`v0.1.5` — dark `type` → violet `#9C7BE8` (5.47:1), ΔE 113.8 from `warn` (was 0.0 — the same hex); build now checks tokens against `warn`/`error`/`ok` too** | dark weakest pair 26.2 → 33.8; new check found light `ok` vs `string` 12.6 below the floor |
 | _next_ | 2 | _publishing: Marketplace + Open VSX + GitHub_ | needs the user's accounts |
