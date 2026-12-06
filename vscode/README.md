@@ -7,9 +7,6 @@
 
 ![WarmDay Dark palette](./assets/swatches-dark.png)
 
-The palette was sampled from a screenshot of a Google Antigravity window. This extension is
-an independent project and is **not affiliated with, endorsed by, or sponsored by Google.**
-
 ## The two themes
 
 | | Background | Text | Accent | Icons |
@@ -209,10 +206,9 @@ audit trail. The generated `themes/*.json` are committed.
 
 ## Source
 
-The same palette ships as a Hermes Agent skin in the
-[project repository](https://github.com/Upstream17/warmday) — one palette, two artifacts.
+Source code and build scripts live in the
+[project repository](https://github.com/Upstream17/warmday).
 
 ## License
 
-MIT — see `LICENSE`. "Antigravity" is Google's product name, used here only to record where
-the colours were sampled from.
+MIT — see `LICENSE`.

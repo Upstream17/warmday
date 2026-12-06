@@ -11,6 +11,3 @@ __pycache__/
 # Scratch
 *.log
 *.tmp
-
-# Keep the Hermes runtime cache out of the repo
-.hermes/
