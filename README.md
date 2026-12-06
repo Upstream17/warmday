@@ -3,6 +3,18 @@
 > One warm palette in two moods — **cream paper** (`#FAF4E5`) with a burnt-orange highlight,
 > and a **cool lamplight** dark mode (`#15171C`) built from the same accent family.
 
+### WarmDay Light
+
+![WarmDay Light preview](./vscode/assets/preview-light.png)
+
+![WarmDay Light palette](./vscode/assets/swatches-light.png)
+
+### WarmDay Dark
+
+![WarmDay Dark preview](./vscode/assets/preview-dark.png)
+
+![WarmDay Dark palette](./vscode/assets/swatches-dark.png)
+
 ## What's in this repository
 
 - **VS Code theme extension (`vscode/`)** — Ships both **WarmDay Light** and **WarmDay Dark**
@@ -19,11 +31,11 @@ Search for **`WarmDay`** (`Upstream17.warmday`) in the Extensions panel.
 
 ### From `.vsix` (GitHub Releases or local build)
 
-Download `warmday-0.1.6.vsix` from [Releases](https://github.com/Upstream17/warmday/releases)
+Download `warmday-0.1.7.vsix` from [Releases](https://github.com/Upstream17/warmday/releases)
 (or package locally with `vsce package` inside `vscode/`), then install:
 
 ```bash
-code --install-extension warmday-0.1.6.vsix
+code --install-extension warmday-0.1.7.vsix
 ```
 
 Or in the editor: **Extensions ▸ `…` ▸ Install from VSIX…**

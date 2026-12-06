@@ -6,9 +6,7 @@ node_modules/**
 **/*.vsix
 .gitignore
 
-# development docs kept in the repo but not shipped in the extension:
-#   preview.html / preview.png       the mock editor page and its render
-#   compare-v0.1.0-to-v0.1.1.png     the before/after syntax comparison
+# keep only shipped README assets (swatches + preview-light/dark)
 assets/preview.html
 assets/preview.png
 assets/compare-*.png

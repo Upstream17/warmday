@@ -3,7 +3,11 @@
 > One warm palette in two moods — **cream paper** with a burnt-orange highlight, and a
 > **cool lamplight** night built from the same accent family.
 
+![WarmDay Light preview](./assets/preview-light.png)
+
 ![WarmDay Light palette](./assets/swatches-light.png)
+
+![WarmDay Dark preview](./assets/preview-dark.png)
 
 ![WarmDay Dark palette](./assets/swatches-dark.png)
 
@@ -58,7 +62,7 @@ Works in VS Code and in VS Code forks that accept a `.vsix` (Cursor, Windsurf, V
 Antigravity):
 
 ```bash
-code --install-extension warmday-0.1.6.vsix
+code --install-extension warmday-0.1.7.vsix
 ```
 
 or **Extensions ▸ `…` ▸ Install from VSIX…**

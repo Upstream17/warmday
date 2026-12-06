@@ -5,6 +5,15 @@ All notable changes to the **WarmDay** VS Code theme extension.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.7] — 2026-12-06
+
+Marketplace & README polish release.
+
+### Changed
+
+- Added clean, privacy-safe editor preview screenshots (`assets/preview-light.png` and `assets/preview-dark.png`) and updated swatch strips (`assets/swatches-light.png`, `assets/swatches-dark.png`) to match the v0.1.6 palette.
+- Synced cleaned extension description, keywords, README, and MIT LICENSE for Marketplace / Open VSX publication.
+
 ## [0.1.6] — 2026-12-06
 
 Light syntax refinement: separate `type`, uppercase constants, keywords, and numbers/booleans.
