@@ -61,7 +61,7 @@ Works in VS Code and in VS Code forks that accept a `.vsix` (Cursor, Windsurf, V
 Antigravity):
 
 ```bash
-code --install-extension warmday-0.1.0.vsix
+code --install-extension warmday-0.1.6.vsix
 ```
 
 or **Extensions ▸ `…` ▸ Install from VSIX…**
@@ -76,11 +76,12 @@ a parameter in what looked like the same colour, so the build now prints both ta
 | Role | Light | ΔE vs body ink | Dark | ΔE vs body ink |
 |---|---|---|---|---|
 | variable / parameter / property | `#435155` | — | `#D6D9DF` | — |
-| keyword / storage | `#9B3D8F` | 59.1 | `#7FB0FF` | 43.8 |
+| keyword / storage | `#A932C7` | 88.0 | `#7FB0FF` | 43.8 |
 | string / regexp | `#669900` | 75.9 | `#E0B87A` | 41.8 |
-| number / constant | `#A932C7` | 88.0 | `#D291C8` | 40.9 |
+| number / boolean | `#9E5A00` | 64.9 | `#D291C8` | 40.9 |
+| constant (uppercase) | `#B52B23` | 73.1 | `#D291C8` | 40.9 |
 | function / method | `#BF4615` | 76.3 | `#F0603A` | 79.7 |
-| type / class / interface | `#8A5A2B` | 44.3 | `#9C7BE8` | 65.8 |
+| type / class / interface | `#15856E` | 35.7 | `#9C7BE8` | 65.8 |
 | comment (italic) | `#337A55` | 34.8 | `#5FC98C` | 52.6 |
 
 Every number in this table is printed by `tools/build-themes.py` on each run — copy them
@@ -148,11 +149,12 @@ pre-existing sampled or adjusted values.
 | Muted | `#68736A` | 4.50:1 | `#8B93A0` | 5.79:1 |
 | Comment | `#337A55` | 4.72:1 | `#5FC98C` | 8.73:1 |
 | Accent | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
-| Keyword | `#9B3D8F` | 5.53:1 | `#7FB0FF` | 8.16:1 |
+| Keyword | `#A932C7` | 4.82:1 | `#7FB0FF` | 8.16:1 |
 | String | `#669900` | 3.13:1 | `#E0B87A` | 9.65:1 |
-| Number | `#A932C7` | 4.82:1 | `#D291C8` | 7.36:1 |
+| Number / Boolean | `#9E5A00` | 4.89:1 | `#D291C8` | 7.36:1 |
+| Constant (uppercase) | `#B52B23` | 5.74:1 | `#D291C8` | 7.36:1 |
 | Function | `#BF4615` | 4.66:1 | `#F0603A` | 5.50:1 |
-| Type | `#8A5A2B` | 5.35:1 | `#9C7BE8` | 5.47:1 |
+| Type | `#15856E` | 4.15:1 | `#9C7BE8` | 5.47:1 |
 | ok | `#578000` | 4.26:1 | `#5CA9D6` | 6.92:1 |
 | warn | `#A56300` | 4.36:1 | `#E8A33D` | 8.31:1 |
 | error | `#C0304F` | 5.07:1 | `#FF5C6C` | 5.98:1 |

@@ -114,7 +114,7 @@
     "editorBracketMatch.border": "#BF4615",
     "editorBracketHighlight.foreground1": "#BF4615",
     "editorBracketHighlight.foreground2": "#3F5548",
-    "editorBracketHighlight.foreground3": "#8A5A2B",
+    "editorBracketHighlight.foreground3": "#15856E",
     "editorBracketHighlight.foreground4": "#669900",
     "editorBracketHighlight.foreground5": "#A56300",
     "editorBracketHighlight.foreground6": "#C0304F",
@@ -174,7 +174,7 @@
     "editorOnTypeRename.background": "#BF46152e",
     "editorInlayHint.background": "#4351551a",
     "editorInlayHint.foreground": "#68736A",
-    "editorInlayHint.typeForeground": "#8A5A2B",
+    "editorInlayHint.typeForeground": "#15856E",
     "editorInlayHint.parameterForeground": "#68736A",
     "minimap.background": "#FAF4E5",
     "minimap.selectionHighlight": "#BF461552",
@@ -386,37 +386,37 @@
     "gitDecoration.stageDeletedResourceForeground": "#C0304F",
     "gitDecoration.submoduleResourceForeground": "#68736A",
     "symbolIcon.arrayForeground": "#435155",
-    "symbolIcon.booleanForeground": "#A932C7",
-    "symbolIcon.classForeground": "#8A5A2B",
+    "symbolIcon.booleanForeground": "#9E5A00",
+    "symbolIcon.classForeground": "#15856E",
     "symbolIcon.colorForeground": "#BF4615",
-    "symbolIcon.constantForeground": "#A932C7",
+    "symbolIcon.constantForeground": "#9E5A00",
     "symbolIcon.constructorForeground": "#BF4615",
-    "symbolIcon.enumeratorForeground": "#8A5A2B",
-    "symbolIcon.enumeratorMemberForeground": "#A932C7",
+    "symbolIcon.enumeratorForeground": "#15856E",
+    "symbolIcon.enumeratorMemberForeground": "#9E5A00",
     "symbolIcon.eventForeground": "#A56300",
     "symbolIcon.fieldForeground": "#435155",
     "symbolIcon.fileForeground": "#435155",
     "symbolIcon.folderForeground": "#3F5548",
     "symbolIcon.functionForeground": "#BF4615",
-    "symbolIcon.interfaceForeground": "#8A5A2B",
+    "symbolIcon.interfaceForeground": "#15856E",
     "symbolIcon.keyForeground": "#435155",
-    "symbolIcon.keywordForeground": "#9B3D8F",
+    "symbolIcon.keywordForeground": "#A932C7",
     "symbolIcon.methodForeground": "#BF4615",
-    "symbolIcon.moduleForeground": "#8A5A2B",
-    "symbolIcon.namespaceForeground": "#8A5A2B",
+    "symbolIcon.moduleForeground": "#15856E",
+    "symbolIcon.namespaceForeground": "#15856E",
     "symbolIcon.nullForeground": "#68736A",
-    "symbolIcon.numberForeground": "#A932C7",
-    "symbolIcon.objectForeground": "#8A5A2B",
+    "symbolIcon.numberForeground": "#9E5A00",
+    "symbolIcon.objectForeground": "#15856E",
     "symbolIcon.operatorForeground": "#68736A",
-    "symbolIcon.packageForeground": "#8A5A2B",
+    "symbolIcon.packageForeground": "#15856E",
     "symbolIcon.propertyForeground": "#435155",
     "symbolIcon.referenceForeground": "#68736A",
     "symbolIcon.snippetForeground": "#BF4615",
     "symbolIcon.stringForeground": "#669900",
-    "symbolIcon.structForeground": "#8A5A2B",
+    "symbolIcon.structForeground": "#15856E",
     "symbolIcon.textForeground": "#435155",
-    "symbolIcon.typeParameterForeground": "#8A5A2B",
-    "symbolIcon.unitForeground": "#A932C7",
+    "symbolIcon.typeParameterForeground": "#15856E",
+    "symbolIcon.unitForeground": "#9E5A00",
     "symbolIcon.variableForeground": "#435155",
     "testing.iconPassed": "#578000",
     "testing.iconFailed": "#C0304F",
@@ -438,7 +438,7 @@
     "charts.yellow": "#A56300",
     "charts.orange": "#BF4615",
     "charts.green": "#578000",
-    "charts.purple": "#A932C7",
+    "charts.purple": "#9E5A00",
     "notebook.cellBorderColor": "#E7E2D4",
     "notebook.cellEditorBackground": "#FAF4E5",
     "notebook.focusedCellBorder": "#BF4615",
@@ -460,8 +460,8 @@
     "debugTokenExpression.name": "#435155",
     "debugTokenExpression.value": "#669900",
     "debugTokenExpression.string": "#669900",
-    "debugTokenExpression.boolean": "#A932C7",
-    "debugTokenExpression.number": "#A932C7",
+    "debugTokenExpression.boolean": "#9E5A00",
+    "debugTokenExpression.number": "#9E5A00",
     "debugTokenExpression.error": "#C0304F",
     "inlineChat.background": "#F1ECDE",
     "inlineChat.border": "#E7E2D4",
@@ -545,16 +545,25 @@
       }
     },
     {
-      "name": "Number, constant",
+      "name": "Number, boolean",
       "scope": [
         "constant.numeric",
         "constant.language",
         "constant.language.boolean",
-        "constant.other",
         "constant.language.python"
       ],
       "settings": {
-        "foreground": "#A932C7"
+        "foreground": "#9E5A00"
+      }
+    },
+    {
+      "name": "Constant",
+      "scope": [
+        "constant.other",
+        "variable.other.constant"
+      ],
+      "settings": {
+        "foreground": "#B52B23"
       }
     },
     {
@@ -570,7 +579,7 @@
         "storage.type.function"
       ],
       "settings": {
-        "foreground": "#9B3D8F"
+        "foreground": "#A932C7"
       }
     },
     {
@@ -614,7 +623,7 @@
         "variable.annotation"
       ],
       "settings": {
-        "foreground": "#8A5A2B"
+        "foreground": "#15856E"
       }
     },
     {
@@ -651,7 +660,7 @@
         "meta.attribute"
       ],
       "settings": {
-        "foreground": "#8A5A2B"
+        "foreground": "#15856E"
       }
     },
     {
@@ -797,17 +806,17 @@
     }
   ],
   "semanticTokenColors": {
-    "class": "#8A5A2B",
-    "class.builtin": "#8A5A2B",
-    "class.defaultLibrary": "#8A5A2B",
-    "enum": "#8A5A2B",
-    "enumMember": "#A932C7",
-    "interface": "#8A5A2B",
-    "struct": "#8A5A2B",
-    "type": "#8A5A2B",
-    "typeParameter": "#8A5A2B",
-    "namespace": "#8A5A2B",
-    "module": "#8A5A2B",
+    "class": "#15856E",
+    "class.builtin": "#15856E",
+    "class.defaultLibrary": "#15856E",
+    "enum": "#15856E",
+    "enumMember": "#9E5A00",
+    "interface": "#15856E",
+    "struct": "#15856E",
+    "type": "#15856E",
+    "typeParameter": "#15856E",
+    "namespace": "#15856E",
+    "module": "#15856E",
     "function": "#BF4615",
     "function.builtin": "#BF4615",
     "method": "#BF4615",
@@ -815,14 +824,14 @@
     "variable": "#435155",
     "parameter": "#435155",
     "property": "#435155",
-    "variable.readonly": "#A932C7",
-    "property.readonly": "#A932C7",
-    "keyword": "#9B3D8F",
-    "modifier": "#9B3D8F",
+    "variable.readonly": "#B52B23",
+    "property.readonly": "#B52B23",
+    "keyword": "#A932C7",
+    "modifier": "#A932C7",
     "operator": "#68736A",
     "comment": "#337A55",
     "string": "#669900",
-    "number": "#A932C7",
+    "number": "#9E5A00",
     "regexp": "#669900",
     "decorator": "#A56300",
     "*.deprecated": "#A56300"

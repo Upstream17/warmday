@@ -5,6 +5,18 @@ All notable changes to the **WarmDay** VS Code theme extension.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.6] — 2026-12-06
+
+Light syntax refinement: separate `type`, uppercase constants, keywords, and numbers/booleans.
+
+### Changed
+
+- **Light `type` / class / interface: `#8A5A2B` → `#15856E`** (emerald-teal, `4.15:1`), separating types from burnt-orange functions (`#BF4615`, ΔE 94.4) without introducing heavy blue.
+- **Light uppercase constants (`variable.readonly`, `property.readonly`, `constant.other`): `#A932C7` → `#B52B23`** (brick red, `5.74:1`), splitting constants off from booleans and numbers.
+- **Light `kw` (keywords): `#9B3D8F` → `#A932C7`** (`4.82:1`), adopting the brighter purple.
+- **Light `num` (numbers & `True`/`False`/`None`): `#A932C7` → `#9E5A00`** (caramel amber, `4.89:1`).
+- Updated root `README.md` and `vscode/README.md` for public release.
+
 ## [0.1.5] — 2026-09-22
 
 Dark `type` leaves amber for violet, breaking a collision where a type name and a warning

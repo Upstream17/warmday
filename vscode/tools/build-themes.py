@@ -115,11 +115,12 @@ PALETTE = {
         #  to 32.6 (kw vs num), i.e. the number stops being the weak link and the
         #  plum keyword becomes it. Net: every pair still clears dE 20.
         "str": "#669900",         # sampled, verbatim
-        "num": "#A932C7",         # v0.1.4 purple — replaces the amber #A35C00
-        "kw": "#9B3D8F",          # plum — was #1C7A4A (green); dE 106 from comment
+        "num": "#9E5A00",         # caramel amber (4.89:1) — numbers & True/False/None
+        "const": "#B52B23",       # brick red (5.74:1) — uppercase constants (variable.readonly / constant.other)
+        "kw": "#A932C7",          # brighter purple (4.82:1) — moved from num to kw
         "comment": "#337A55",     # vivid deep green — H149 = the 墨绿 hue, italic
         "func": "#BF4615",        # accent — functions carry the brand colour
-        "type": "#8A5A2B",        # shell_dollar — warm brown, 5.35:1
+        "type": "#15856E",        # emerald-teal (H168, 4.15:1) — brighter Dark+ #4EC9B0 hue on cream paper
         "shell": "#8A5A2B",
         # diff
         "diff_add_line": "#E4EEDA",
@@ -203,6 +204,7 @@ PALETTE = {
         #  and plum `num`, dE 33.8 apart. Separated, but the same broad family.
         "str": "#E0B87A",
         "num": "#D291C8",          # plum — was #FF8A5B (dE 17.3 from func)
+        "const": "#D291C8",        # plum — keep dark constants aligned with num
         "kw": "#7FB0FF",
         "comment": "#5FC98C",      # vivid green — H145, italic; was #8FBFA0
         "func": "#F0603A",
@@ -799,10 +801,12 @@ TOKEN_COLORS = [
     {"name": "String escape", "scope": ["constant.character.escape", "constant.character.entity"],
      "role": "accent_strong"},
     {"name": "Regular expression", "scope": ["string.regexp"], "role": "str"},
-    {"name": "Number, constant", "scope": ["constant.numeric", "constant.language",
-                                           "constant.language.boolean", "constant.other",
-                                           "constant.language.python"],
+    {"name": "Number, boolean", "scope": ["constant.numeric", "constant.language",
+                                          "constant.language.boolean",
+                                          "constant.language.python"],
      "role": "num"},
+    {"name": "Constant", "scope": ["constant.other", "variable.other.constant"],
+     "role": "const"},
     {"name": "Keyword, storage", "scope": ["keyword", "storage", "storage.type",
                                           "storage.modifier", "keyword.control",
                                           "keyword.operator.new", "punctuation.definition.keyword",
@@ -956,7 +960,7 @@ def build(kind: str, label: str, ui_theme: str) -> dict:
         "function": pal["func"], "function.builtin": pal["func"],
         "method": pal["func"], "macro": pal["func"],
         "variable": pal["fg"], "parameter": pal["fg"], "property": pal["fg"],
-        "variable.readonly": pal["num"], "property.readonly": pal["num"],
+        "variable.readonly": pal["const"], "property.readonly": pal["const"],
         "keyword": pal["kw"], "modifier": pal["kw"], "operator": pal["muted_fg"],
         "comment": pal["comment"], "string": pal["str"],
         "number": pal["num"], "regexp": pal["str"], "decorator": pal["warn"],

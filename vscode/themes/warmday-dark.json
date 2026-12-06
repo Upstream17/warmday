@@ -545,13 +545,22 @@
       }
     },
     {
-      "name": "Number, constant",
+      "name": "Number, boolean",
       "scope": [
         "constant.numeric",
         "constant.language",
         "constant.language.boolean",
-        "constant.other",
         "constant.language.python"
+      ],
+      "settings": {
+        "foreground": "#D291C8"
+      }
+    },
+    {
+      "name": "Constant",
+      "scope": [
+        "constant.other",
+        "variable.other.constant"
       ],
       "settings": {
         "foreground": "#D291C8"
